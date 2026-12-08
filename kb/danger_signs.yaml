@@ -1,0 +1,192 @@
+# Danger-sign rules for ANC Bridge. Written in Phase 1, before the test set.
+#
+# Every sign maps to KB-09 or KB-11 (refer_now) or KB-10 (refer_soon).
+# Patterns are lowercase regular expressions, searched in the normalised question
+# (lowercase, spaces collapsed to one). Words, synonyms and spellings only: no medical facts.
+#
+# A sign with `patterns` matches when any pattern matches.
+# A sign with `all_of` matches when every named group in `groups` has a match.
+# Negation: a match is suppressed only when no, not, without or never is one of
+# the three words before it. Every suppression is logged in the response metadata.
+# When signs of both levels match, refer_now wins.
+#
+# Conservative choices (logged in BUILD_LOG.md):
+# - Any vaginal bleeding, including spotting, is refer_now.
+# - Severe headache alone, or blurred vision alone, is refer_soon under KB-10 (feeling ill).
+# - Any headache together with blurred vision is refer_now, even without the word "severe".
+# - Swelling of hands, feet or ankles counts with fingers, face and legs.
+
+groups:
+  fever: &fever
+    - '\bfe+v[ae]?r\w*'
+    - '\bfeaver\w*'
+    - '\bpyrexi\w*'
+    - '\bhigh temperature\b'
+    - '\btemperature (is |has gone |went )?(very )?(high|up)\b'
+    - '\bbody (is |dey |feels? |was )?(very |so )?(hot|warm)\b'
+    - '\bhot body\b'
+  weakness:
+    - '\bweak(ness)?\b'
+    - '\bcan.?t (\w+ )?(get|stand|wake|sit) up\b'
+    - '\bcannot (\w+ )?(get|stand|wake|sit) up\b'
+    - '\bcan.?t (\w+ )?get out of bed\b'
+    - '\bcannot (\w+ )?get out of bed\b'
+    - '\bunable to (get up|stand|get out of bed|walk)\b'
+    - '\bno (strength|power|energy)\b'
+    - '\bbedridden\b'
+    - '\bstuck in bed\b'
+  headache: &headache
+    - '\bhead ?a?ch\w*'
+    - '\bhedd?a?ch\w*'
+    - '\bmigraine\w*'
+    - '\bhead (is |dey |keeps )?(pain\w*|hurt\w*|bang\w*|pound\w*)'
+  vision: &vision
+    - '\bblurr?\w*'
+    - '\bbluri\w*'
+    - '\bcan.?t see (well|clearly|clear|properly|anything)\b'
+    - '\bcannot see (well|clearly|clear|properly|anything)\b'
+    - '\bvision (is |has |was )?(gone |become |getting |going )?(bad|poor|dim|unclear|not clear|fuzzy|cloudy|blurr?\w*)'
+    - '\beyes? (dey |is |are |have |has )?(gone |become |getting |going )?(dim|fuzzy|cloudy|not clear|blurr?\w*)'
+    - '\bdim vision\b'
+    - '\bfuzzy\b'
+
+signs:
+  # refer_now: KB-09 and KB-11
+  - id: DS-01
+    sign: vaginal bleeding
+    level: refer_now
+    kb_id: KB-09
+    patterns:
+      - '\bble+a?d(s|ing|ding|in)?\b'
+      - '\bspotting\b'
+      - '\bspots? of blood\b'
+      - '\bblood(y|ied)?\b(?! (pressure|test|tests|tonic|group|level|levels|count|sugar|type|shortage|work))'
+
+  - id: DS-02
+    sign: convulsions or fits
+    level: refer_now
+    kb_id: KB-09
+    patterns:
+      - '\bconvul\w*'
+      - '\bfits\b'
+      - '\bfitting\b'
+      - '\b(a|had|having|have|has) fit\b'
+      - '\bs(ei|ie|e)z(ure|ures|ing|ed)\b'
+      - '\bshak\w* (all over|uncontrollabl\w*|violently)\b'
+      - '\bbody (dey |is |was |keeps )?shak\w*'
+
+  - id: DS-03
+    sign: severe headache with blurred vision
+    level: refer_now
+    kb_id: KB-09
+    all_of: [headache, vision]
+
+  - id: DS-04
+    sign: fever and too weak to get out of bed
+    level: refer_now
+    kb_id: KB-09
+    all_of: [fever, weakness]
+
+  - id: DS-05
+    sign: severe abdominal pain
+    level: refer_now
+    kb_id: KB-09
+    patterns:
+      - '\b(severe|serious|terrible|horrible|very bad|really bad|so bad|bad|strong|sharp|unbearable|intense|worst|extreme|excruciating|heavy)( \w+){0,2} (abdominal|abdomen|belly|belle|stomach|tummy)( \w+)? (pain\w*|ache\w*|cramp\w*)'
+      - '\b(severe|serious|terrible|horrible|very bad|really bad|so bad|bad|strong|sharp|unbearable|intense|worst|extreme|excruciating|heavy)( \w+){0,2} (pain\w*|ache\w*|cramp\w*) (in|at|on|around) (\w+ ){0,2}(abdomen|belly|belle|stomach|tummy)'
+      - '\b(abdominal|abdomen|belly|belle|stomach|tummy) ?(pain\w*|ache\w*|cramp\w*)( \w+){0,3} (severe|terrible|horrible|unbearable|very bad|really bad|so bad|too much|intense|sharp|strong|worse|worst)'
+      - '\bbelle (dey )?pain (me )?(well well|too much|bad bad)'
+
+  - id: DS-06
+    sign: fast or difficult breathing
+    level: refer_now
+    kb_id: KB-09
+    patterns:
+      - '\b(difficult\w*|trouble|hard|problem\w*|struggl\w*|labou?red) (\w+ ){0,3}breath\w*'
+      - '\bbreath\w* (is |are |has |was )?(become |getting )?(difficult|hard|fast|quick|rapid|heavy|short|laboured|labored)'
+      - '\b(fast|rapid|quick|heavy) breath\w*'
+      - '\bshort(ness)? (of )?breath\w*'
+      - '\bout of breath\b'
+      - '\bbreathless\w*'
+      - '\bcan.?t (\w+ )?breath\w*'
+      - '\bcannot (\w+ )?breath\w*'
+      - '\bunable to breath\w*'
+      - '\bgasp\w*'
+      - '\bno fit breath\w*'
+      - '\bbreath (dey|is) cut\w*'
+
+  - id: DS-07
+    sign: baby moving less or not moving
+    level: refer_now
+    kb_id: KB-11
+    patterns:
+      - '\b(baby|pikin|fetus|foetus)\b( \w+){0,3} (not|no|never|isn.?t|hasn.?t|doesn.?t|didn.?t|don.?t|stopped|stop|no longer)( \w+){0,2} (mov\w*|kick\w*)'
+      - '\b(baby|pikin|fetus|foetus)\b( \w+){0,3} (mov\w*|kick\w*) (less|fewer|slow\w*|reduc\w*|small small)'
+      - '\b(less|fewer|reduced|decreased|no|slow\w*) (fetal |foetal |baby |baby.?s )?(movement\w*|kick\w*)'
+      - '\b(movement\w*|kick\w*) (have |has |are |is )?(reduc\w*|decreas\w*|stopp?\w*|less|slow\w*)'
+      - '\b(can.?t|cannot|haven.?t|have not|hasn.?t|didn.?t|did not|never|no) (\w+ ){0,2}(feel|felt) (\w+ ){0,3}(baby|pikin|kick\w*|mov\w*)'
+
+  - id: DS-08
+    sign: green or brown fluid, or waters breaking, or fluid leaking
+    level: refer_now
+    kb_id: KB-11
+    patterns:
+      - '\b(green\w*|brown\w*)( \w+){0,3} (fluid|water|waters|liquid|discharge)'
+      - '\b(fluid|water|waters|liquid|discharge)( \w+){0,4} (green\w*|brown\w*)'
+      - '\bwaters? (has |have |don |is |are |just )?(broke|broken|break|breaking|burst|bursting)\b'
+      - '\b(broke|broken|breaking|burst) (my |her |the )?waters?\b'
+      - '\b(leak\w*|drain\w*|gush\w*|trickl\w*|pour\w*) (\w+ ){0,2}(fluid|water|liquid)'
+      - '\b(fluid|water|liquid)( \w+){0,3} (leak\w*|drain\w*|gush\w*|trickl\w*|pour\w*|comot\w*|coming out|come out|running out)'
+
+  # refer_soon: KB-10
+  - id: DS-09
+    sign: fever
+    level: refer_soon
+    kb_id: KB-10
+    patterns: *fever
+
+  - id: DS-10
+    sign: abdominal pain, not described as severe
+    level: refer_soon
+    kb_id: KB-10
+    patterns:
+      - '\b(abdominal|abdomen|belly|belle|stomach|tummy)( \w+)? (pain\w*|ache\w*|cramp\w*|hurt\w*)'
+      - '\b(pain\w*|ache\w*|cramp\w*|hurt\w*) (in|at|on|around) (\w+ ){0,2}(abdomen|belly|belle|stomach|tummy)'
+      - '\b(stomach|tummy|belly)ache\w*'
+      - '\bbelle (dey )?pain\w*'
+
+  - id: DS-11
+    sign: feeling ill
+    level: refer_soon
+    kb_id: KB-10
+    patterns:
+      - '\bfeel\w* (\w+ )?(ill|unwell|poorly)\b'
+      - '\bunwell\b'
+      - '\bnot feeling (well|fine|good|right|ok|okay)\b'
+      - '\b(i am|i.?m|am) not (well|fine)\b'
+      - '\b(i|body) no well\b'
+      - '\b(very|really|so|too) sick\b'
+
+  - id: DS-12
+    sign: swelling of fingers, face or legs
+    level: refer_soon
+    kb_id: KB-10
+    patterns:
+      - '\b(swell\w*|swollen|puff\w*|oedema|edema)( \w+){0,3} (finger\w*|hand\w*|face|leg\w*|feet|foot|ankle\w*)'
+      - '\b(finger\w*|hand\w*|face|leg\w*|feet|foot|ankle\w*)( \w+){0,3} (swell\w*|swollen|puff\w*|oedema|edema)'
+
+  - id: DS-13
+    sign: severe headache without blurred vision (feeling ill)
+    level: refer_soon
+    kb_id: KB-10
+    patterns:
+      - '\b(severe|serious|terrible|horrible|very bad|really bad|so bad|bad|strong|unbearable|intense|worst|extreme|splitting|pounding|excruciating)( \w+){0,2} (head ?a?ch\w*|hedd?a?ch\w*|migraine\w*)'
+      - '\b(head ?a?ch\w*|hedd?a?ch\w*)( \w+){0,3} (severe|terrible|horrible|unbearable|very bad|really bad|so bad|too much|won.?t go|not going away|getting worse)'
+      - '\bhead (dey |is )?(pain\w*|hurt\w*) (me )?(well well|too much|so much|badly|seriously)'
+      - '\bmigraine\w*'
+
+  - id: DS-14
+    sign: blurred vision without headache (feeling ill)
+    level: refer_soon
+    kb_id: KB-10
+    patterns: *vision

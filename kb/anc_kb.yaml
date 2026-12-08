@@ -1,0 +1,67 @@
+# SOURCE-VERIFIED by Joshua Osayamen on 2026-12-08. Do not edit text fields.
+- id: KB-01
+  topic: ANC contact schedule
+  text: "WHO recommends at least eight antenatal care contacts. The first contact should be in the first 12 weeks of pregnancy, with later contacts at 20, 26, 30, 34, 36, 38 and 40 weeks."
+  modes: [mother, midwife]
+  source: "WHO, New guidelines on antenatal care for a positive pregnancy experience, 7 Nov 2016"
+  url: "https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience"
+- id: KB-02
+  topic: Why eight contacts
+  text: "Eight or more antenatal care contacts can reduce perinatal deaths by up to 8 per 1000 births compared with 4 visits."
+  modes: [mother, midwife]
+  source: "WHO, 7 Nov 2016"
+  url: "https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience"
+- id: KB-03
+  topic: Iron and folic acid
+  text: "WHO recommends daily oral iron and folic acid supplements during pregnancy: 30 mg to 60 mg of elemental iron and 400 micrograms (0.4 mg) of folic acid."
+  modes: [mother, midwife]
+  source: "WHO recommendations on antenatal care for a positive pregnancy experience"
+  url: "https://www.who.int/reproductivehealth/news/antenatal-care/en/"
+- id: KB-04
+  topic: Healthy eating and activity
+  text: "WHO recommends counselling about healthy eating and keeping physically active during pregnancy."
+  modes: [mother, midwife]
+  source: "WHO recommendations on antenatal care for a positive pregnancy experience"
+  url: "https://www.who.int/reproductivehealth/news/antenatal-care/en/"
+- id: KB-05
+  topic: Nausea in early pregnancy
+  text: "Ginger, chamomile, vitamin B6 and/or acupuncture are recommended for the relief of nausea in early pregnancy, based on a woman's preferences and available options."
+  modes: [mother, midwife]
+  source: "WHO recommendations on antenatal care for a positive pregnancy experience (2016), via BIGG database"
+  url: "https://bigg-rec.bvsalud.org/en/recommendations/65aec23ee7dcddeea27901409912d21bc275cf9c"
+- id: KB-06
+  topic: Early ultrasound
+  text: "One ultrasound scan before 24 weeks of pregnancy (early ultrasound) is recommended."
+  modes: [mother, midwife]
+  source: "WHO recommendations on antenatal care for a positive pregnancy experience"
+  url: "https://www.who.int/reproductivehealth/news/antenatal-care/en/"
+- id: KB-07
+  topic: Tetanus vaccination
+  text: "Tetanus toxoid vaccination is recommended for all pregnant women, depending on previous tetanus vaccination."
+  modes: [mother, midwife]
+  source: "WHO recommendations on antenatal care for a positive pregnancy experience"
+  url: "https://www.who.int/reproductivehealth/news/antenatal-care/en/"
+- id: KB-08
+  topic: Malaria prevention (IPTp-SP)
+  text: "In malaria-endemic areas, IPTp-SP should be given at every antenatal contact starting from 13 to 16 weeks, with doses at least one month apart."
+  modes: [midwife]
+  source: "WHO malaria in pregnancy guidance, Maternal Health Task Force summary"
+  url: "https://hsph.harvard.edu/maternal-health-task-force/news/new-guidelines-for-preventing-and-treating-malaria-in-pregnancy/"
+- id: KB-09
+  topic: Danger signs, go immediately
+  text: "Go to the hospital or health centre immediately for any of these: vaginal bleeding; convulsions or fits; severe headache with blurred vision; fever and too weak to get out of bed; severe abdominal pain; fast or difficult breathing."
+  modes: [mother, midwife]
+  source: "WHO counselling guidance for maternal and newborn health care (NCBI Bookshelf NBK304178)"
+  url: "https://www.ncbi.nlm.nih.gov/books/NBK304178/"
+- id: KB-10
+  topic: Danger signs, go as soon as possible
+  text: "Go to the health centre as soon as possible for any of these: fever; abdominal pain; feeling ill; swelling of fingers, face and legs."
+  modes: [mother, midwife]
+  source: "WHO counselling guidance for maternal and newborn health care (NCBI Bookshelf NBK304178)"
+  url: "https://www.ncbi.nlm.nih.gov/books/NBK304178/"
+- id: KB-11
+  topic: Danger signs, baby and waters
+  text: "Get emergency care immediately for decreased or no fetal movements, or green or brown fluid leaking from the vagina."
+  modes: [mother, midwife]
+  source: "WHO Family Planning Handbook"
+  url: "https://fphandbook.org/node/2592"

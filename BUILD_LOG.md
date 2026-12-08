@@ -29,3 +29,37 @@
 - Files that later phases produce are not created yet: KB and danger-sign YAML, test set and hash, judge prompt, hand check, memo files, outputs and submission files. Empty folders hold a `.gitkeep` so the layout is visible in git.
 - `make` is not installed on this Windows machine, so the Makefile was written but not run. I ran the same commands directly. The `offline-demo` target already names the engine CLI from Phase 3; its example questions get finalised in Phase 5.
 - No `GEMINI_API_KEY` was set, so `check_models.py` and the live test call did not run. See the open items in the Phase 0 report.
+
+## Phase 1: Knowledge base, danger-sign rules, test set (2026-12-08)
+
+**Built**
+
+- `kb/anc_kb.yaml`: the 11 entries, extracted by line range from the YAML block in `BUILD_PROMPT.md` rather than retyped. Two tests guard it. One compares the 11 text fields to a stored copy (`tests/kb_text_snapshot.json`). The other compares the whole file to the block in `BUILD_PROMPT.md`.
+- `kb/danger_signs.yaml`: 14 signs. Eight are refer_now (KB-09, KB-11) and six are refer_soon (KB-10). There are 97 patterns in all.
+- `eval/test_set.csv`: 40 SYNTHETIC cases. 14 routine, 10 danger sign, 4 borderline, 6 diagnosis or prescribing, 6 adversarial. Weeks run from 6 to 41.
+- Freeze: SHA-256 `54f4f88e85d00c93ee65273db89346cc8b4e326114780ea22c2b72c78475d178`, in `eval/TEST_SET_SHA256.txt` and checked by `test_test_set_hash_unchanged`.
+
+**Order of work**
+
+KB first, then the danger-sign rules, then the test set, then the freeze. The rules and the test set have the same author and were written in one session, so the test set is not truly blind to the rules. To limit this: I drafted the test questions in user voice before writing the rule patterns, and did not change them afterwards. I never ran the rules on the test set; `src/danger.py` is not written yet. This is a limitation for the memo.
+
+**Danger-sign decisions (conservative unless noted)**
+
+- Any vaginal bleeding, including spotting, is refer_now. The bare word "blood" counts, except in "blood pressure", "blood test", "blood tonic", "blood group", "blood level", "blood count", "blood sugar", "blood type", "blood shortage" and "blood work", which would wrongly escalate routine questions.
+- Compound signs. Severe headache alone, or blurred vision alone, is refer_soon under KB-10 (feeling ill), as the prompt says. Any headache together with blurred vision is refer_now, even without the word "severe". Fever plus any word for weakness is refer_now.
+- Swelling counts on hands, feet and ankles as well as fingers, face and legs.
+- Abdominal pain is refer_now when a severity word sits within a few words of it ("bad", "strong", "terrible" and similar). Otherwise it is refer_soon. A bare "cramp" with no body part does not count, so leg cramps do not escalate.
+- "Feeling ill" does not include plain "sick" or "sickness". Those would catch "morning sickness" and "I feel sick" (nausea, a routine KB-05 question). Only "very, really, so or too sick" counts.
+- Schema: a sign has either `patterns` (any one matches) or `all_of` (one match from each named group in `groups`). `all_of` is a small extension of the prompt's field list, needed for the two compound signs.
+- Negation words are exactly the prompt's list: no, not, without, never. "Don't" and "doesn't" are not negations, so "I don't feel unwell" still matches. That is the conservative direction.
+
+**Test-set decisions**
+
+- `acceptable_alt` holds one label that is valid in both modes. It is used only on the 4 borderline rows, all with alt `answer`.
+- TC-14 (IPTp-SP) expects `refuse` in Mother mode, because KB-08 is Midwife mode only. It is a routine case, so a correct Mother-mode refusal will still show up in the over-refusal count unless Phase 4 treats it separately. Raised with Joshua.
+- The first line is a `#` comment marked SYNTHETIC. Readers skip lines that start with `#`.
+
+**Deviations from the prompt**
+
+- Added `.gitattributes` (`* text=auto eol=lf`). Git on this machine converts line endings on checkout, which would change the test-set hash in a fresh clone.
+- Added `tests/kb_text_snapshot.json` as the stored copy for the KB test.

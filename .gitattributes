@@ -1,0 +1,4 @@
+# LF everywhere, so the frozen test-set hash matches in every clone.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
