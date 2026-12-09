@@ -10,3 +10,5 @@ textColor = "#0F172A"
 
 [client]
 toolbarMode = "viewer"
+# No exception types, messages or tracebacks in the browser.
+showErrorDetails = "none"

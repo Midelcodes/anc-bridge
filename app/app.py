@@ -1,5 +1,6 @@
 """Streamlit app with a Mother tab and a Midwife / CHW tab."""
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -10,7 +11,7 @@ import streamlit.components.v1 as components  # noqa: E402
 
 from src import config, engine, handoff, llm, prompts, retrieve  # noqa: E402
 
-BANNER = "Prototype for assessment. Not for clinical use. Synthetic data only."
+BANNER = "Prototype for assessment. Not for clinical use. Do not enter real names or health information."
 OFFLINE_NOTICE = (
     "Offline demo: no API key is set, so only the example questions have cached answers. "
     "Danger signs, refusals and handoffs still work, because they need no AI model."
@@ -71,6 +72,11 @@ ACTION_BADGES = {"refer_now": ("REFER NOW", "now"), "refer_soon": ("REFER AS SOO
 WAT = timezone(timedelta(hours=1), "WAT")  # West Africa Time, UTC+1, no daylight saving
 SBAR = ("Situation", "Background", "Assessment", "Recommendation")
 SPINNER_TEXT = "Checking for danger signs..."
+ANSWER_TIMEOUT_S = 120  # longer than the danger screen's 30 s and one retry, so the fail-safe can still act
+SAFE_LINE = {
+    "mother": "If you feel unwell or worried, please go to the health centre as soon as possible.",
+    "midwife": "If the client has any danger sign, refer her immediately, following local protocol.",
+}
 WEEKS_HINT = "Used when you type your own question below."
 EXAMPLES_LABEL = "Example questions (cached, use their own weeks)"
 DEMO_TITLE = "See a danger sign and handoff"
@@ -111,11 +117,31 @@ def offline_demo():
 
 
 def ask(question, mode, weeks):
-    """The engine's response, or None with a notice when offline mode has no cached answer."""
+    """(response, status). status is "ok", "offline" (no cached answer) or "failed" (the AI model failed or timed out).
+
+    Any failure becomes a safe message: no stack trace, no error text and no user text reaches the page or the logs.
+    Danger rules and the fail-safe run inside the engine before generation, so they still apply when Gemini fails.
+    """
+    pool = ThreadPoolExecutor(max_workers=1)
+    future = pool.submit(engine.answer, question, mode, weeks)
     try:
-        return engine.answer(question, mode, weeks)
+        return future.result(timeout=ANSWER_TIMEOUT_S), "ok"
     except llm.OfflineCacheMiss:
-        return None
+        return None, "offline"
+    except Exception:  # rate limit, quota, server error, timeout: never shown, never logged
+        return None, "failed"
+    finally:
+        pool.shutdown(wait=False)
+
+
+def safe_message(status, mode):
+    """Shown instead of an answer when none is available. Always ends with where to go for care."""
+    lead = (
+        "Offline demo: this question needs the AI model and is not cached. Try one of the example questions."
+        if status == "offline"
+        else "Sorry, ANC Bridge could not answer this question right now. Please try again later."
+    )
+    return f"{lead} {SAFE_LINE[mode]}"
 
 
 def kb_entries():
@@ -249,7 +275,7 @@ def show_history(key, mode):
             html(f'<div id="{anchor}" class="anc-anchor"></div>')
         with st.chat_message("assistant"):
             if turn["response"] is None:
-                st.info("Offline demo: this question needs the AI model and is not cached. Try one of the example questions.")
+                st.info(safe_message(turn.get("status", "offline"), mode))
             else:
                 render_reply(turn["response"], mode, f"{mode}_{i}")
     if target and target == f"anc-latest-{mode}-{len(history) - 1}":
@@ -261,8 +287,8 @@ def show_history(key, mode):
 
 def submit(key, question, mode, weeks):
     with st.spinner(SPINNER_TEXT):
-        response = ask(question, mode, weeks)
-    st.session_state[key].append({"question": question, "weeks": weeks, "response": response})
+        response, status = ask(question, mode, weeks)
+    st.session_state[key].append({"question": question, "weeks": weeks, "response": response, "status": status})
     st.session_state["scroll_to"] = f"anc-latest-{mode}-{len(st.session_state[key]) - 1}"
 
 

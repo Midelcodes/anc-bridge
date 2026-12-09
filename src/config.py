@@ -20,6 +20,9 @@ ANTHROPIC_JUDGE_MODEL = "claude-haiku-5-5"
 # 1 replays cached LLM outputs only and never calls an API.
 OFFLINE = os.getenv("OFFLINE", "0") == "1"
 
+# 0 keeps handoff cases in memory only and never reads or writes outputs/handoffs.json (set 0 on the live deploy).
+HANDOFF_PERSIST = os.getenv("HANDOFF_PERSIST", "1") != "0"
+
 # Deterministic run settings, shared by v1 and v2.
 TEMPERATURE = 0
 SEED = 42

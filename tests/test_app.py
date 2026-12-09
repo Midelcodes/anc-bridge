@@ -26,7 +26,7 @@ def _text(at):
 def test_banner_tabs_and_offline_notice(offline_app):
     at = offline_app
     assert not at.exception
-    assert at.error[0].value == "Prototype for assessment. Not for clinical use. Synthetic data only."
+    assert at.error[0].value == "Prototype for assessment. Not for clinical use. Do not enter real names or health information."
     assert [t.label for t in at.tabs] == ["Mother", "Midwife / CHW"]
     assert any("Offline demo" in i.value for i in at.info)
 

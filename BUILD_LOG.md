@@ -465,3 +465,21 @@ Runs: v1 and v2.1-final from branch `v2.1` (`python -m eval.run --version <v> --
 
 - KB-08 link: `kb/anc_kb.yaml` and every hash are unchanged. A note from Joshua was added under the KB table in the README and in `COMPLIANCE.md`: the original source no longer resolves, and the recommendation is consistent with WHO guidelines for malaria (13 Aug 2025), with the BIGG source link. Before adding it, I checked that the link resolves (HTTP 200) and that its text says IPTp-SP should start as early as possible in the second trimester and not before week 13, with doses at least one month apart. The COMPLIANCE rows are now "Met with note"; no row is Not met.
 - Memo: "and no API call on the danger path" became "and no API call when a rule finds a go-now sign" (accurate for v2.1-final refer_soon matches, which make one screen call). Rebuilt: 2 pages, number check passed, 1069 words including captions.
+
+## Live-key deploy safeguards (2026-12-09)
+
+Requested by Joshua before setting a live Gemini key on Railway. No change to the danger rules, prompts, KB, eval, results or any hash. Since `v2.1-final`, `src/` differs only in handoff storage (6 lines in `src/config.py` and `src/handoff.py`); how codes and referral notes are built, and every engine decision, are unchanged.
+
+1. **`HANDOFF_PERSIST`** (default 1). With 0, handoff cases live in memory only: `outputs/handoffs.json` is never read or written. Read in `src/config.py`, used only in `handoff._load_file` and `handoff._save_file`. Tests: memory-only lookups still work and the file is untouched; the default still writes; codes and notes are built the same either way; config reads the variable.
+2. **No user text in logs.** Audit: the only `print` calls in `src/` and `app/` are in the engine's command-line tool, which is not used by the app; nothing logs questions, answers or the key. The app now catches every failure, so no exception (with its message) reaches Streamlit's log, and `.streamlit/config.toml` sets `showErrorDetails = "none"` as a second guard. Test: questions, answers and the key never appear in captured stdout or stderr from the engine or the app.
+3. **Graceful failure.** `app/app.py` runs each answer in a worker thread with a 120 s cap and turns any failure into a safe message ending "If you feel unwell or worried, please go to the health centre as soon as possible." (Midwife: "If the client has any danger sign, refer her immediately, following local protocol."). It never shows a stack trace. Tested against simulated 429 rate limit, 429 quota exhausted, 500 and timeout:
+   - danger rules still escalate with 0 Gemini calls;
+   - when the screen fails, the fail-safe escalates soon;
+   - when generation fails, the safe message shows with no exception, no error text and no key on the page.
+4. **Banner:** "Prototype for assessment. Not for clinical use. Do not enter real names or health information." The two tests that pin the banner were updated.
+5. **README "Live demo" section:** Gemini free tier, prompts may be used by Google, do not enter real data, handoffs kept in memory only. `HANDOFF_PERSIST=0` was added to the deploy variables and to `.env.example`.
+6. **The key is never rendered:** it is not displayed anywhere in the app, error paths show only fixed text, and the tests check that the key is absent from the page and from logs.
+
+Checks: 199 tests pass; the test-set and held-out hashes match their records; KB tests pass. Headless with `HANDOFF_PERSIST=0` and no key: health ok, banner shown, demo handoff works, `outputs/handoffs.json` not written, and the demo question not in the server log.
+
+Open (not changed, flagged to Joshua): with a live key, `src/llm.py` writes every new LLM call, including the user's question in the prompt, to `outputs/cache/` on the server's disk. On Railway the disk is ephemeral, but this is still stored user text.

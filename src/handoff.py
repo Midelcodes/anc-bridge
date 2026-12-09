@@ -17,12 +17,14 @@ _cases = {}  # in memory; mirrored to outputs/handoffs.json for the demo
 
 def _load_file():
     path = config.HANDOFFS_PATH
-    if not path.exists():
+    if not config.HANDOFF_PERSIST or not path.exists():  # memory only: the file is never read
         return {}
     return json.loads(path.read_text(encoding="utf-8")).get("cases", {})
 
 
 def _save_file():
+    if not config.HANDOFF_PERSIST:  # memory only: the file is never written
+        return
     path = config.HANDOFFS_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     cases = {**_load_file(), **_cases}

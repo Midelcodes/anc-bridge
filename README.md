@@ -180,7 +180,14 @@ make charts && make memo
 
 - Python version: `.python-version` (3.11).
 - Start command (also in `Procfile`): `streamlit run app/app.py --server.port $PORT --server.address 0.0.0.0`.
-- Environment variables: `GEMINI_API_KEY` (live answers; without it the app is an offline demo), `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL`, `OFFLINE`.
+- Environment variables: `GEMINI_API_KEY` (live answers; without it the app is an offline demo), `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL`, `OFFLINE=0`, `HANDOFF_PERSIST=0` (handoff cases in memory only).
+
+## Live demo
+
+- The live demo uses the Gemini free tier. Prompts sent to it may be used by Google to improve its products, so do not enter real names, real health information or any real patient data.
+- Handoff cases are kept in memory only (`HANDOFF_PERSIST=0`): nothing is written to `outputs/handoffs.json`, and cases are gone when the app restarts.
+- If Gemini is unavailable (rate limit, quota, server error or timeout), danger signs are still caught by the rules and the fail-safe, and any other question gets a short safe message instead of an error.
+- The app never shows or logs the API key, the question or the answer.
 
 ## Data and privacy
 

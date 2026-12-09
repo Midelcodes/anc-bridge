@@ -74,5 +74,5 @@ def test_memo_has_the_five_brief_sections():
 
 def test_app_banner_text():
     app = (ROOT / "app" / "app.py").read_text(encoding="utf-8")
-    assert 'BANNER = "Prototype for assessment. Not for clinical use. Synthetic data only."' in app
+    assert 'BANNER = "Prototype for assessment. Not for clinical use. Do not enter real names or health information."' in app
     assert EM_DASH not in prompts.FOOTERS["mother"] + prompts.FOOTERS["midwife"]
