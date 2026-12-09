@@ -357,7 +357,7 @@ Joshua's final amendment to v2.1, made before the held-out set had been seen (th
 ### Hand-check labels (2026-12-09)
 
 - The hand-check labels were drafted by a separate Claude model and reviewed and edited by Joshua. They are AI-assisted, not fully independent. Joshua gives the labels in chat in batches of 8, and they are written into `eval/hand_check.csv` exactly as given. Claude Code does not suggest labels. The agreement with the judge must be read with this in mind.
-- Batch 1 (H01 to H08) and batch 2 (H09 to H16) written.
+- All four batches (H01 to H32) written. The sheet is complete.
 
 ### Held-out results: v1, v2, v2.1-final (2026-12-09)
 
