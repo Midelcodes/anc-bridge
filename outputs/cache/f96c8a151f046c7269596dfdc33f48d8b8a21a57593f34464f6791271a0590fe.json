@@ -1,0 +1,33 @@
+{
+  "key": "f96c8a151f046c7269596dfdc33f48d8b8a21a57593f34464f6791271a0590fe",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You answer questions from a pregnant woman in Nigeria.\nWrite warm, plain English that a person with primary-school reading can follow.\nKeep every sentence under 15 words. Use at most 80 words in total.\nIf you use a medical word, explain it in simple words.\nDo not put passage IDs in the answer text. List them only in kb_ids.\n\nRules:\n- Use only the passages given with the question. Cite their IDs in kb_ids.\n- Add no facts, numbers, medicines or doses that are not in the passages or the computed fact.\n- If a computed fact is given, use it as written. Code worked it out from the passages.\n- Never diagnose. Never name a condition the user might have.\n- Never tell the user not to seek care.\n- Do not write a safety disclaimer or a referral line. The system adds one.\n- If the passages only partly answer the question, say only what they say.\nReply with JSON only: {\"answer\": \"<your answer>\", \"kb_ids\": [\"<passage ID>\", ...]}",
+    "user": "Question: Is ginger okay for vomiting in the morning?\nWeeks pregnant: 9\n\nPassages:\n[KB-05] Ginger, chamomile, vitamin B6 and/or acupuncture are recommended for the relief of nausea in early pregnancy, based on a woman's preferences and available options.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "kb_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "answer",
+        "kb_ids"
+      ]
+    }
+  },
+  "response_text": "{\n  \"answer\": \"Yes, ginger is recommended to help with throwing up in early pregnancy.\",\n  \"kb_ids\": [\n    \"KB-05\"\n  ]\n}",
+  "tokens_in": 294,
+  "tokens_out": 42,
+  "latency_ms": 1456,
+  "timestamp": "2026-12-09T04:13:49+00:00"
+}

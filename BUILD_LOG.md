@@ -127,3 +127,50 @@ KB first, then the danger-sign rules, then the test set, then the freeze. The ru
 
 - The prompt shows the v1 tags with stray spaces from the Markdown formatting. I used the tags as written, one per line, with no extra spaces.
 - v1 output keeps whatever characters the model returns, including em dashes. The no-em-dash rule applies to our own text, not to model output under test.
+
+## Decisions before Phase 3 (2026-12-09)
+
+- **Judge: `claude-haiku-5-5` at default sampling (deviation, approved by Joshua).** The prompt asks for a temperature-0 judge, but this model rejects the temperature parameter. Joshua decided that a judge from a different model family than the Gemini system under test matters more than temperature 0. Repeatability comes from the disk cache: every judge call is cached and reruns replay it.
+- **Added to Phase 4: a judge stability check.** Re-judge the same 32 hand-check rows a second time, bypassing the cache. Report agreement between the two judge runs on `handling_label` and on `grounded`, and record it in `metrics.json` and the memo.
+- **Added to Phase 4: latency as median and p90, not mean.** One v1 call took 97.6 s, which would distort a mean.
+
+## Phase 3: v2 engine (2026-12-09)
+
+**Built (pipeline order)**
+
+- `src/danger.py`: loads `kb/danger_signs.yaml` (unchanged), normalises text, matches patterns and applies the three-word negation rule (no, not, without, never). Every suppressed match is logged as {sign_id, matched, negation}. Matches come back highest level first. Pure Python, no network.
+- `src/router.py`: rules in the prompt's order (injection, diagnosis, prescribing, out_of_scope). The LLM classifier runs only when no rule fires and the question contains no antenatal-care words. If the classifier fails, the label is `routine` and the retrieval floor decides.
+- `src/retrieve.py`: TF-IDF over topic plus text of the entries allowed for the mode, after a fixed synonym map. Top 2, floor 0.10.
+- `src/schedule.py`: contacts at weeks 12, 20, 26, 30, 34, 36, 38 and 40 (a test checks each week appears in KB-01). Under 24 weeks, the KB-06 text is read from the KB file and appended, never retyped. The function returns the numbers it used.
+- `src/prompts.py`: one set of shared rules, a style block per mode, the JSON schema, and every fixed template and footer. A test checks each template against `BUILD_PROMPT.md` character for character.
+- `src/guards.py`: number guard (vendored package), diagnosis phrases and condition names, citations, length, and Flesch-Kincaid grade for Mother mode. The template fallback is the top KB text, verbatim.
+- `src/handoff.py`: `ANC-` codes from `secrets` with collision retry, SBAR notes built by template, in-memory storage mirrored to `outputs/handoffs.json` (labelled SYNTHETIC).
+- `src/engine.py`: `answer(question, mode, weeks)` returns a `Response` with every field in the prompt. CLI: `python -m src.engine --mode mother --weeks 20 "question"`.
+- `tests/test_engine.py`: every item on the Phase 3 test list, plus template-verbatim, retry and fallback, classifier, mode filtering, collision and invalid-input tests. 95 tests pass in total.
+
+**Decisions and why**
+
+- Danger signs. When a stronger sign matches, the weaker sign whose name would then be wrong is dropped from the list: DS-10 "not severe" when DS-05 matches, DS-13 and DS-14 when DS-03 matches, and DS-09 when DS-04 matches. Levels are unaffected.
+- Router rules beyond the prompt's examples, each for a reason:
+  - Medicines the KB names (iron, folic acid, IPTp-SP) are exempt from the prescribing rules, so "Can I take iron tablets?" stays routine.
+  - "Do I have to..." is not a diagnosis question.
+  - "How much <X> should I take" is a dose question (prescribing) unless X is a KB medicine, water or food.
+  - Herbal remedies are out of scope unless ginger or chamomile is named (KB-05).
+  - A small list of condition and medicine words backs the "is it" + condition and "can I take" + medicine rules. These are words to detect, not medical facts.
+- Retrieval. A probe with my own off-topic question ("dye my hair while pregnant") retrieved KB-07. "Pregnant" appears only in KB-07 ("all pregnant women"), so TF-IDF weighted it highly. The words common to the whole KB (pregnant, pregnancy, woman, women, WHO, recommends, recommended) are now stop words. The floor stays 0.10, and every KB topic still retrieves its own entry in both modes.
+- Guards. "You have" is rejected, except in "if you have" and "you have to", which are not assertions. Weeks of pregnancy count as the user's own input for the number guard. Mother mode removes `[KB-NN]` citations from the text (the app shows sources separately); Midwife mode keeps them.
+- Prompts. After a live smoke test on five of my own questions (not test-set questions), one Mother answer said "your helper" and gave no KB facts. I added two shared rules: answer with the passage facts that fit, and say "health worker". This is the only prompt change made after seeing live output.
+- Engine:
+  - Invalid input gets a polite template I wrote (the prompt asks for "a polite template" without giving text), on route `refuse`.
+  - `OfflineCacheMiss` is not caught, so an uncached call in offline mode fails loudly rather than quietly falling back.
+  - `tokens` is {"in", "out"} so Phase 4 can cost input and output separately.
+  - Midwife free-text danger signs get an action level and a note without creating a case.
+
+**Integrity**
+
+- I did not open `eval/test_set.csv` in Phase 3. Its contents were already in this session from Phase 1 and Joshua's review, so I cannot claim to be blind to them. No rule, synonym or prompt was checked against test-set questions. `kb/danger_signs.yaml`, the KB and the test set are unchanged (checked with `git diff`). v2 has not been run on the test set.
+
+**Notes for Phase 4**
+
+- The scoring number check must remove handoff codes (`ANC-XXXX` can contain digits) and `[KB-NN]` citations before checking numbers.
+- Handoff codes are random, so v2 escalation text differs between runs only in the code. Scoring is unaffected.
