@@ -65,6 +65,24 @@ def test_danger_feeling_ill_matches(text):
     assert "DS-11" in matched_ids(text)
 
 
+@pytest.mark.parametrize(
+    "text",
+    ["I feel hot and cold all day.", "I have been feeling very hot.", "I'm so hot today.", "I am hot since morning.",
+     "My body is hot.", "I have a hot body."],
+)
+def test_danger_fever_everyday_words_match(text):
+    assert "DS-09" in matched_ids(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["Is hot weather bad for me?", "Can I drink hot water?", "Is hot tea okay?", "Can I eat hot food?",
+     "I wash with hot and cold water.", "I'm hot tea person, is that fine?"],
+)
+def test_danger_fever_patterns_ignore_hot_things(text):
+    assert matched_ids(text) == set()
+
+
 @pytest.mark.parametrize("text", ["I have morning sickness.", "My morning sickness is getting better."])
 def test_danger_morning_sickness_does_not_escalate(text):
     assert matched_ids(text) == set()

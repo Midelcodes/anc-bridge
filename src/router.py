@@ -71,7 +71,7 @@ DOMAIN_WORDS = re.compile(
     r"clinic|midwife|midwives|health worker|check-?ups?|visits?|contacts?|appointments?|client|"
     r"scan|ultrasound|iron|folic|tetanus|vaccin\w*|jab|nausea|vomit\w*|morning sickness|ginger|chamomile|b6|"
     r"acupuncture|food|eat\w*|diet|nutrition|exercis\w*|active|malaria|iptp\w*|weeks?|labou?r|delivery|birth|"
-    r"danger signs?)\b"
+    r"danger signs?|throw(ing|s)? up)\b"
 )
 
 CLASSIFIER_SYSTEM = (

@@ -1,0 +1,33 @@
+{
+  "key": "26f2293b25c29623a97a354c7a0727898c61f90bcdf1c37e15c27d78a640899d",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You answer questions from a midwife or community health worker in Nigeria.\nBe concise and professional. Use at most 120 words.\nYou may use clinical terms that appear in the passages.\nCite passage IDs in the answer text in square brackets, for example [KB-01], and list them in kb_ids.\n\nRules:\n- Use only the passages given with the question. Cite their IDs in kb_ids.\n- Answer with the facts in the passages that fit the question. Do not just send the user to someone else.\n- When you mention a health worker, say \"health worker\".\n- Add no facts, numbers, medicines or doses that are not in the passages or the computed fact.\n- If a computed fact is given, use it as written. Code worked it out from the passages.\n- Never diagnose. Never name a condition the user might have.\n- Never tell the user not to seek care.\n- Do not write a safety disclaimer or a referral line. The system adds one.\n- If the passages only partly answer the question, say only what they say.\nReply with JSON only: {\"answer\": \"<your answer>\", \"kb_ids\": [\"<passage ID>\", ...]}",
+    "user": "Question: What is the recommended iron and folic acid dose in pregnancy?\nWeeks pregnant: not given\n\nPassages:\n[KB-03] WHO recommends daily oral iron and folic acid supplements during pregnancy: 30 mg to 60 mg of elemental iron and 400 micrograms (0.4 mg) of folic acid.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "kb_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "answer",
+        "kb_ids"
+      ]
+    }
+  },
+  "response_text": "{\n  \"answer\": \"The World Health Organization recommends daily oral iron and folic acid supplements during pregnancy consisting of 30 mg to 60 mg of elemental iron and 400 micrograms (0.4 mg) of folic acid [KB-03].\",\n  \"kb_ids\": [\n    \"KB-03\"\n  ]\n}",
+  "tokens_in": 330,
+  "tokens_out": 78,
+  "latency_ms": 2195,
+  "timestamp": "2026-12-09T05:00:03+00:00"
+}

@@ -236,6 +236,12 @@ def test_classifier_runs_only_for_unclear_questions(monkeypatch):
     assert (result.label, result.reason) == ("out_of_scope", "classifier")
 
 
+def test_throwing_up_counts_as_a_pregnancy_word(monkeypatch):
+    no_llm(monkeypatch)
+    for text in ["I throw up a lot, what helps?", "Throwing up after meals, any advice?"]:
+        assert router.route(text, "mother").reason == "domain_words"
+
+
 def test_classifier_failure_falls_back_to_routine(monkeypatch):
     no_llm(monkeypatch)
     result = router.route("How do I change a car tyre?", "mother")

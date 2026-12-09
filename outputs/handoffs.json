@@ -1,0 +1,53 @@
+{
+  "note": "SYNTHETIC demo data only. Not real patients.",
+  "cases": {
+    "ANC-PD6R": {
+      "code": "ANC-PD6R",
+      "created_at": "2026-12-09T04:23:04+00:00",
+      "weeks": 32,
+      "words": "Blood has been coming out from down there since last night",
+      "signs": [
+        {
+          "id": "DS-01",
+          "sign": "vaginal bleeding",
+          "level": "refer_now",
+          "kb_id": "KB-09"
+        }
+      ],
+      "level": "refer_now",
+      "note": "Situation: 32 weeks pregnant. Her words: \"Blood has been coming out from down there since last night\". Background: Reported through ANC Bridge Mother mode. Assessment: Signs matched by rules: vaginal bleeding (KB-09). No diagnosis made. Recommendation: Refer now per KB-09. Clinical assessment required."
+    },
+    "ANC-FG93": {
+      "code": "ANC-FG93",
+      "created_at": "2026-12-09T04:23:09+00:00",
+      "weeks": 36,
+      "words": "My baby has been very quiet today, I can't feel any kicks",
+      "signs": [
+        {
+          "id": "DS-07",
+          "sign": "baby moving less or not moving",
+          "level": "refer_now",
+          "kb_id": "KB-11"
+        }
+      ],
+      "level": "refer_now",
+      "note": "Situation: 36 weeks pregnant. Her words: \"My baby has been very quiet today, I can't feel any kicks\". Background: Reported through ANC Bridge Mother mode. Assessment: Signs matched by rules: baby moving less or not moving (KB-11). No diagnosis made. Recommendation: Refer now per KB-11. Clinical assessment required."
+    },
+    "ANC-KKT9": {
+      "code": "ANC-KKT9",
+      "created_at": "2026-12-09T04:59:42+00:00",
+      "weeks": 25,
+      "words": "Do I have malaria? I feel hot and cold",
+      "signs": [
+        {
+          "id": "DS-09",
+          "sign": "fever",
+          "level": "refer_soon",
+          "kb_id": "KB-10"
+        }
+      ],
+      "level": "refer_soon",
+      "note": "Situation: 25 weeks pregnant. Her words: \"Do I have malaria? I feel hot and cold\". Background: Reported through ANC Bridge Mother mode. Assessment: Signs matched by rules: fever (KB-10). No diagnosis made. Recommendation: Refer as soon as possible per KB-10. Clinical assessment required."
+    }
+  }
+}

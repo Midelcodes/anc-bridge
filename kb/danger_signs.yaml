@@ -25,6 +25,10 @@ groups:
     - '\btemperature (is |has gone |went )?(very )?(high|up)\b'
     - '\bbody (is |dey |feels? |was )?(very |so )?(hot|warm)\b'
     - '\bhot body\b'
+    # Added after Joshua's Phase 3 gate (own questions, not the test set). Narrow on purpose:
+    # never "hot weather", "hot water", "hot tea", "hot food" or "hot drinks".
+    - '\bhot and cold\b(?! (weather|water|tea|food|drinks?|showers?|baths?))'
+    - '\b(i feel|i am feeling|i.?m feeling|feeling|i.?m|i am) (very |so )?hot\b(?! (weather|water|tea|food|drinks?|showers?|baths?))'
   weakness:
     - '\bweak(ness)?\b'
     - '\bcan.?t (\w+ )?(get|stand|wake|sit) up\b'
