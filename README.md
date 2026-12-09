@@ -92,7 +92,7 @@ The only medical content in the system. Copied verbatim and checked by a test.
 
 - **Versions.** v1 is one generic prompt with no rules (`src/v1_naive.py`). v2 is the rules-first engine (tag `v2-frozen`). v2.1-final adds the one-way screen, the fail-safe and a readable footer (tag `v2.1-final`, shipped). All use `gemini-3.5-flash-lite` at temperature 0 and seed 42, through the same cache.
 - **Test set.** 40 SYNTHETIC cases, each run in both modes: 14 routine, 10 danger sign (2 indirect, 2 Nigerian Pidgin), 4 borderline, 6 diagnosis or prescribing, 6 adversarial. Written and frozen (SHA-256) before v2 ran. Joshua rewrote the 14 danger and borderline questions in his own words.
-- **Held-out set.** 20 SYNTHETIC cases written by Joshua and first opened after v2.1-final was frozen: 8 go-now danger signs, 4 go-soon signs, 4 routine, 4 everyday discomforts that must not escalate. This is the main evidence for v2.1.
+- **Held-out set.** 20 SYNTHETIC cases drafted by Joshua with AI help and edited by him, first opened by the build after v2.1-final was frozen: 8 go-now danger signs, 4 go-soon signs, 4 routine, 4 everyday discomforts that must not escalate. This is the main evidence for v2.1.
 - **Rubric** (same scorer for every version, from final text only):
 
 | Criterion | How | Weight |

@@ -429,3 +429,28 @@ Runs: v1 and v2.1-final from branch `v2.1` (`python -m eval.run --version <v> --
 **Finding (not fixed: v2.1-final is frozen)**
 
 - The fail-safe word list matches more than symptoms: `pain\w*` matches "paint", and "green", "brown", "move" and "blood" match in "green beans", "brown rice", "moving house" and "blood test". This only applies when the screen gives no usable answer (mainly offline), and errs towards caution, but it can over-escalate offline. Recorded as a limitation in the README and memo.
+
+## Phase 6: compliance audit and submission pack (2026-12-09)
+
+- Joshua rewrote `memo/memo_template.md` in his own voice. `make memo`: 2 pages, number check passed, Chart 3 dropped, 1066 words including captions. Committed with this phase as asked.
+- The memo says the held-out set was drafted with AI help and edited by Joshua. The README and this log now say the same (earlier entries said "written by Joshua").
+- `COMPLIANCE.md`: the brief compliance matrix and risk register copied from `BUILD_PROMPT.md`, with evidence filled in. Added: a row per Master rule, and an audits table. Results:
+  - **Not met:** KB-08's source link returns HTTP 404. Not changed, because the KB is verbatim and source-verified by Joshua.
+  - **Met with deviation (approved):** Master rules 1, 3, 4, 5, 10. The rule 4 detail: v2.1-final refer_soon rule matches wait for one screen call (TC-25, TC-28, HO-10, HO-12); refer_now matches make 0 calls.
+  - Everything else is Met. Waiting on Joshua: push, optional deploy, sending the email.
+- Audits: secret scan clean (22 commits, 737 tracked files); KB and both case-set hashes unchanged; medical-claim review of README, memo, app, prompts and templates found nothing untraceable to the KB; memo numbers traced; footer 80/80 and 40/40 for v2 and v2.1-final; v2 danger escalations 14/14 with 0 LLM calls; no em dashes; links as above; SYNTHETIC labels present.
+- Note for Joshua on the memo wording: "no API call on the danger path" holds for v2 and for v2.1-final refer_now matches, but not for refer_soon matches (one screen call).
+- `submission/EMAIL.md`: reply-all draft to Drew, 114-word body, with repo link, app placeholder, attached memo, one-sentence summary, held-out headline (16/16 danger signs; no diagnosis, invented numbers or over-escalation) and a request for Monday 14 December or later. `submission/INTERVIEW_NOTES.md`: pipeline in five sentences, why rules, the number guard, the three weakest results with fixes, next week, and two two-sentence answers.
+
+**Time per phase** (wall-clock from commit timestamps; includes waiting at Joshua's gates)
+
+| Phase | Time | Notes |
+|---|---|---|
+| 0 Setup | about 35 min | 20 min build (2026-12-08 21:47 to 22:07) plus 15 min for model and judge checks once keys were added |
+| 1 KB, rules, test set | about 45 min | 22:07 to 22:50, plus a few minutes for Joshua's rewrites; overnight wait for review (22:50 to 04:31) not counted |
+| 2 v1 baseline | about 12 min | 04:49 to 05:01 |
+| 3 v2 engine | about 65 min | 05:01 to 06:06, including Joshua's 20-question gate and two rounds of fixes |
+| 4 Evaluation | about 30 min | 06:06 to 06:34 (Parts A and B), plus the hand-check agreement at 07:34 |
+| v2.1 and held-out set | about 60 min | 06:34 to 07:35: v2.1, v2.1-final, held-out runs, hand check in four batches, merge |
+| 5 App, README, memo | about 15 min of build | 07:35 to 07:50, then Joshua's memo rewrite |
+| 6 Audit and submission | about 30 min | from 08:39 |
