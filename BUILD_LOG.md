@@ -85,3 +85,17 @@ KB first, then the danger-sign rules, then the test set, then the freeze. The ru
 - `kb/danger_signs.yaml` was last changed (the blood-donation exclusion) before Joshua's questions arrived. It has not been changed since and will not be changed in response to them. The rules have not been run on the test set.
 - New SHA-256: `905ba09b9b65e05c84a8e0adf2a1e1b7c6be80b0478a1a4019446ea17994da0f`. This replaces `54f4f88e85d00c93ee65273db89346cc8b4e326114780ea22c2b72c78475d178`, which was never used for any v1 or v2 run.
 - From here the test set is frozen. `test_test_set_hash_unchanged` fails on any change.
+
+## Phase 0 completion (2026-12-09)
+
+**Key incident**
+
+- Joshua had put a real Gemini key into `.env.example` in the working copy. That change was never staged or committed. I copied it to `.env`, which line 1 of `.gitignore` ignores (`git check-ignore -v .env` confirms), and restored `.env.example` from the Phase 0 commit, with blank placeholders.
+- History scan: 4 commits, the `.env.example` log and all 44 tracked files. The real key value appears 0 times. Generic patterns found 0 hits: `AIza...`, `AQ....`, `sk-ant-...`, and non-empty `GEMINI_API_KEY=` or `ANTHROPIC_API_KEY=` assignments.
+- The pre-commit scan now also checks the `AQ.` key format. Before, that format was only caught by the non-empty `*_API_KEY=` rule.
+
+**Phase 0 checks finished**
+
+- `scripts/check_models.py`: 29 Gemini models available. `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite` and `gemini-3.6-flash` are all present. `ANTHROPIC_API_KEY` is empty, so the judge is `gemini-3.6-flash`.
+- Live call: `generate('Reply with one word.', 'Say ok.')` returned "Okay." from `gemini-3.5-flash-lite` (10 tokens in, 2 out, 6236 ms) and was cached. The same call again returned `cached=True`. With `OFFLINE=1` it replayed the same text from the cache. An uncached call with `OFFLINE=1` raised `OfflineCacheMiss` without calling the API.
+- The cache file holds the request, response, tokens, latency and timestamp. It has no key in it, and it is committed so offline mode works from a clean clone.

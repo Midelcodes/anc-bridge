@@ -42,6 +42,6 @@ def put(key, request, response_text, tokens_in, tokens_out, latency_ms, cache_di
     path = _path(key, cache_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
     tmp.replace(path)
     return record

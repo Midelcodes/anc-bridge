@@ -1,0 +1,16 @@
+{
+  "key": "9ebebde96016d0aa73b1a70503552e9d7a4bc33a1bceaf955872b5b7467158c8",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "Reply with one word.",
+    "user": "Say ok.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Okay.",
+  "tokens_in": 10,
+  "tokens_out": 2,
+  "latency_ms": 6236,
+  "timestamp": "2026-12-09T03:39:59+00:00"
+}
