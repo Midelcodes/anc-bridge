@@ -67,7 +67,7 @@ FOOTERS = {
         "This is general WHO information. It is not a diagnosis. Talk to your health worker at your next visit. "
         "Go to the nearest health facility now if you bleed or have fits. Go now if you have a bad headache with "
         "blurry eyes. Go now for strong belly pain. Go now for fever with weakness, or trouble breathing. "
-        "Go now if your baby moves less, or fluid leaks."
+        "Go now if your baby moves less, or green or brown fluid leaks."
     ),
     "midwife": (
         "Decision support only, based on WHO guidance (sources cited). Clinical assessment and local protocols take "

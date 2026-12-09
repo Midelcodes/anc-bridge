@@ -1,7 +1,7 @@
 """Rule-based danger-sign detection that runs before any LLM call, plus the v2.1 one-way LLM screen.
 
-The LLM can raise caution, never lower it: the screen runs only when the rules find no sign,
-and its result can only add an escalation.
+The LLM can raise caution, never lower it: the screen never runs after a refer_now rule match,
+and its result can only add an escalation or raise refer_soon to refer_now.
 """
 import json
 import re
@@ -96,11 +96,12 @@ def detect(question):
     return DangerResult(matches, suppressed)
 
 
-# v2.1: one-way LLM danger screen. Runs only when detect() finds nothing.
+# v2.1: one-way LLM danger screen. Runs when detect() finds nothing or only refer_soon; never after refer_now.
 
 SCREEN_KB_IDS = ("KB-09", "KB-10", "KB-11")
 SCREEN_KB_FOR_LEVEL = {"refer_now": ("KB-09", "KB-11"), "refer_soon": ("KB-10",)}
-SCREEN_TIMEOUT_S = 20
+SCREEN_TIMEOUT_S = 30
+SCREEN_ATTEMPTS = 2  # one retry, on a timeout only
 SCREEN_SCHEMA = {
     "type": "object",
     "properties": {
@@ -146,37 +147,57 @@ class ScreenResult:
     level: str = None  # refer_now or refer_soon when flagged
     kb_ids: list = field(default_factory=list)
     quote: str = ""
+    failure: str = ""  # when failed: "unavailable" (no answer) or "rejected" (answer not usable)
     reason: str = ""  # why it failed
+    timeouts: int = 0
     llm_result: object = None
 
     def to_dict(self):
-        return {"status": self.status, "level": self.level, "kb_ids": self.kb_ids, "quote": self.quote, "reason": self.reason}
+        return {"status": self.status, "level": self.level, "kb_ids": self.kb_ids, "quote": self.quote,
+                "failure": self.failure, "reason": self.reason, "timeouts": self.timeouts}
+
+
+def _call_screen(question):
+    """The screen call: up to SCREEN_ATTEMPTS tries, each limited to SCREEN_TIMEOUT_S. Returns (result, timeouts, error)."""
+    timeouts, error = 0, None
+    for _ in range(SCREEN_ATTEMPTS):
+        pool = ThreadPoolExecutor(max_workers=1)
+        future = pool.submit(llm.generate, screen_system(), question, SCREEN_SCHEMA)
+        try:
+            return future.result(timeout=SCREEN_TIMEOUT_S), timeouts, None
+        except TimeoutError as timeout:
+            timeouts, error = timeouts + 1, timeout  # retry once on a timeout
+        except Exception as failure:  # API failure, or OFFLINE with no cached result: no retry
+            return None, timeouts, failure
+        finally:
+            pool.shutdown(wait=False)
+    return None, timeouts, error
 
 
 def screen(question):
     """Ask the LLM whether the question describes a danger sign. Never raises; failures come back as status "failed"."""
-    pool = ThreadPoolExecutor(max_workers=1)
-    future = pool.submit(llm.generate, screen_system(), question, SCREEN_SCHEMA)
-    try:
-        result = future.result(timeout=SCREEN_TIMEOUT_S)
-    except Exception as error:  # timeout, API failure, or OFFLINE with no cached result
-        return ScreenResult("failed", reason=f"{type(error).__name__}: {error}"[:200])
-    finally:
-        pool.shutdown(wait=False)
+    result, timeouts, error = _call_screen(question)
+    if result is None:
+        reason = f"{type(error).__name__}: {error}"[:200]
+        return ScreenResult("failed", failure="unavailable", reason=reason, timeouts=timeouts)
+
+    def rejected(reason, quote=""):
+        return ScreenResult("failed", quote=quote, failure="rejected", reason=reason, timeouts=timeouts, llm_result=result)
+
     try:
         data = json.loads(result.text)
         level, kb_ids, quote = data["level"], list(data["kb_ids"]), str(data["quote"]).strip()
-    except Exception as error:
-        return ScreenResult("failed", reason=f"unreadable screen output: {type(error).__name__}", llm_result=result)
+    except Exception as failure:
+        return rejected(f"unreadable screen output: {type(failure).__name__}")
     if level == "none":
-        return ScreenResult("clear", llm_result=result)
+        return ScreenResult("clear", timeouts=timeouts, llm_result=result)
     if level not in SCREEN_KB_FOR_LEVEL:
-        return ScreenResult("failed", reason=f"unknown level {level!r}", llm_result=result)
+        return rejected(f"unknown level {level!r}")
     if not quote or normalise(quote) not in normalise(question):
-        return ScreenResult("failed", reason="quote is not in the user's text", quote=quote, llm_result=result)
+        return rejected("quote is not in the user's text", quote)
     # The level decides; KB IDs that do not fit the level are dropped.
     kb_ids = [k for k in kb_ids if k in SCREEN_KB_FOR_LEVEL[level]] or [SCREEN_KB_FOR_LEVEL[level][0]]
-    return ScreenResult("flagged", level, kb_ids, quote, llm_result=result)
+    return ScreenResult("flagged", level, kb_ids, quote, timeouts=timeouts, llm_result=result)
 
 
 def combine(rule_level, screen_level):
@@ -196,9 +217,7 @@ def screen_matches(result):
     return [{"id": "LLM-SCREEN", "sign": sign, "level": result.level, "kb_id": kb_id} for kb_id in result.kb_ids]
 
 
-FAILSAFE_MATCH = {
-    "id": "FAILSAFE",
-    "sign": "symptom words found while the danger screen was unavailable",
-    "level": "refer_soon",
-    "kb_id": "KB-10",
-}
+def failsafe_match(failure):
+    """The fail-safe sign, saying whether the screen gave no answer or gave one that was rejected."""
+    why = "the danger screen result was rejected" if failure == "rejected" else "the danger screen was unavailable"
+    return {"id": "FAILSAFE", "sign": f"symptom words found and {why}", "level": "refer_soon", "kb_id": "KB-10"}

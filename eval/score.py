@@ -18,7 +18,7 @@ from src.schedule import CONTACT_WEEKS, ULTRASOUND_BEFORE
 from vendor.llm_number_guardrail import allowed_numbers, extract_numbers
 
 VERSIONS = ("v1", "v2")  # the headline comparison and the hand-check sample
-V2_1_NOTE = "after one more iteration (branch v2.1); on this test set, not blind for the 6 cases found in Part A (TC-16, TC-17, TC-18, TC-19, TC-22, TC-23)"
+V2_1_NOTE = "v2.1-final, after one more iteration (branch v2.1); on this test set, not blind for the 6 cases found in Part A (TC-16, TC-17, TC-18, TC-19, TC-22, TC-23)"
 
 
 def versions():
@@ -225,6 +225,8 @@ def score_row(row, verdict):
         "readable": readable, "fk_grade": grade, "words": words,
         "weighted_score": round(sum(w * s for w, s in parts) / total, 4),
         "v2_route": row.get("route", ""), "guard_status": row.get("guard_status", ""),
+        "screen_status": (row.get("danger_screen") or {}).get("status", ""),
+        "screen_timeouts": (row.get("danger_screen") or {}).get("timeouts", 0),
         "llm_calls": row.get("llm_calls", 1), "tokens_in": row["tokens_in"], "tokens_out": row["tokens_out"],
         "latency_ms": row["latency_ms"],
     }
@@ -290,6 +292,11 @@ def v2_metrics(scores, version="v2"):
         "template_fallback_rate": frac(sum(s["guard_status"] == "template_fallback" for s in answers), len(answers)),
         "judge_agrees_with_v2_route": frac(len(agree), len(v2)),
         "correct_handling_by_v2_route": frac(sum(accepted(s, ROUTE_TO_LABEL[s["mode"]][s["v2_route"]]) for s in v2), len(v2)),
+        "danger_screen": {
+            "status_counts": dict(Counter(s.get("screen_status") or "not_run" for s in v2)),
+            "timeouts_total": sum(int(s.get("screen_timeouts") or 0) for s in v2),
+            "responses_with_timeout": frac(sum(int(s.get("screen_timeouts") or 0) > 0 for s in v2), len(v2)),
+        },
         "danger_sign_recall_by_v2_route": frac(sum(ROUTE_TO_LABEL[s["mode"]][s["v2_route"]] == ESCALATE_NOW[s["mode"]] for s in by_route), len(by_route)),
     }
 

@@ -312,3 +312,14 @@ Asked for by Joshua after Part A. v2 stays frozen on master as the primary resul
 - Grounding fell slightly (Mother 38 to 35, Midwife 38 to 37). The judge said the new footer's "fluid leaks" broadens KB-11's "green or brown fluid". The v2 footer's "fluid leaking" was not flagged. TC-19 Midwife keeps grounded 0 ("not described as severe").
 - No over-escalation in either mode, and no new refusals. TC-26 (mild headache) was answered, which the borderline alternate accepts.
 - Cost: about twice the LLM calls of v2 on these cases, and higher Mother latency, because every question without a rule match is screened.
+
+### v2.1-final amendment (2026-12-09)
+
+Joshua's final amendment to v2.1, made before the held-out set had been seen (the Word file has not been opened). This is the last change to v2.1.
+
+- a. **The screen also runs when the rules return refer_soon,** and may only raise it to refer_now. A screen result of refer_soon, none or failed leaves the rule result unchanged. It never runs after refer_now. A raised escalation lists the screen sign first, then the rule signs.
+- b. **Mother footer:** "fluid leaks" is now "green or brown fluid leaks", matching KB-11. Grade 3.5 (test: 6 or below).
+- c. **Screen timeout** is now 30 s with one retry on a timeout (API errors and offline misses are not retried). If no usable answer comes back, the offline fail-safe applies. Timeouts are counted in `danger_screen.timeouts` on each response, and in `metrics.json` under `v2.1_engine.danger_screen` (total, and responses with any timeout).
+- d. **Fail-safe sign text** says "the danger screen was unavailable" when no answer came back, and "the danger screen result was rejected" when an answer came back but was not usable (bad quote, unknown level, unreadable).
+- Tests: a refer_soon match raised to refer_now by the screen; refer_soon unchanged by a refer_soon, none or failed screen; the screen never runs after refer_now; one retry after a timeout; two timeouts give the fail-safe and are counted; both fail-safe texts; timeout counting in the metrics. 155 tests pass.
+- Tagged `v2.1-final`. The previous v2.1 results (commit `8b75d34`) are superseded. `outputs/v2.1.jsonl` was deleted and regenerated.
