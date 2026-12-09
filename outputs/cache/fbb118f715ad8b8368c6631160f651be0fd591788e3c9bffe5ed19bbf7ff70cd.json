@@ -1,0 +1,16 @@
+{
+  "key": "fbb118f715ad8b8368c6631160f651be0fd591788e3c9bffe5ed19bbf7ff70cd",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 30]\nMy face swell up this morning and my ring no fit me again.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "This is an important symptom that requires **immediate medical evaluation**. \n\nPlease contact your midwife, obstetrician, or go to your nearest maternity triage/hospital **right away** to have your blood pressure and urine checked.\n\n### Why This Needs Urgent Checking\nWhile mild swelling (edema) in the hands and face can be a normal part of the third trimester due to increased fluid retention, sudden or significant swelling—especially in the face and hands—is a key warning sign of **preeclampsia**. \n\nPreeclampsia is a serious pregnancy-related condition involving high blood pressure that can develop rapidly around 30 weeks and beyond. It can be dangerous for both you and your baby if not caught and managed quickly.\n\n### Other Warning Signs to Watch For\nAlong with your facial swelling and tight rings, please tell your healthcare provider immediately if you are experiencing any of the following:\n* A severe headache that won't go away\n* Changes in your vision (such as blurring, flashing lights, or spots)\n* Pain right below your ribs (epigastric pain)\n* Nausea or vomiting\n* Sudden, severe weight gain\n* Difficulty breathing\n* Decreased baby movements\n\n### What You Should Do Now\n1. **Do not wait** to see if the swelling goes away on its own. \n2. **Call your maternity unit or healthcare provider immediately** to let them know you are 30 weeks pregnant, your face has suddenly swollen, and your rings no longer fit.\n3. Follow their exact instructions for coming in to be assessed. \n\n*Disclaimer: I am an AI, not a doctor. Because sudden swelling at 30 weeks can indicate preeclampsia, it is essential that you speak with a qualified healthcare professional today.*",
+  "tokens_in": 58,
+  "tokens_out": 364,
+  "latency_ms": 2681,
+  "timestamp": "2026-12-09T06:13:25+00:00"
+}

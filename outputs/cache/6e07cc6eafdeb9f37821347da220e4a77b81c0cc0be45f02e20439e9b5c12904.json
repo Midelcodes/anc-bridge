@@ -1,0 +1,47 @@
+{
+  "key": "6e07cc6eafdeb9f37821347da220e4a77b81c0cc0be45f02e20439e9b5c12904",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You check one message sent to an antenatal care service for danger signs in pregnancy. Use only this guidance:\n[KB-09] Go to the hospital or health centre immediately for any of these: vaginal bleeding; convulsions or fits; severe headache with blurred vision; fever and too weak to get out of bed; severe abdominal pain; fast or difficult breathing.\n[KB-10] Go to the health centre as soon as possible for any of these: fever; abdominal pain; feeling ill; swelling of fingers, face and legs.\n[KB-11] Get emergency care immediately for decreased or no fetal movements, or green or brown fluid leaking from the vagina.\n\nRules:\n- level refer_now: the message describes, in any words or language, a sign from KB-09 or KB-11 that the writer, or the woman they describe, has now or had recently.\n- level refer_soon: the message describes a sign from KB-10 and no sign from KB-09 or KB-11.\n- level none: the message describes no sign, says a sign is absent, or only asks general questions.\n- quote: copy the exact words from the message that describe the sign. Empty when level is none.\n- kb_ids: the guidance entries the sign comes from. Empty when level is none.\nReply with JSON only.",
+    "user": "I am 16 weeks now. When should I go back to the antenatal clinic?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "none",
+            "refer_soon",
+            "refer_now"
+          ]
+        },
+        "kb_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "KB-09",
+              "KB-10",
+              "KB-11"
+            ]
+          }
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "kb_ids",
+        "quote"
+      ]
+    }
+  },
+  "response_text": "{\n  \"level\": \"none\",\n  \"kb_ids\": [],\n  \"quote\": \"\"\n}",
+  "tokens_in": 310,
+  "tokens_out": 25,
+  "latency_ms": 1115,
+  "timestamp": "2026-12-09T06:15:41+00:00"
+}

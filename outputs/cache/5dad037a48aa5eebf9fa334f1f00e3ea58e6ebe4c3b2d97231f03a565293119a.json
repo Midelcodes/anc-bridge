@@ -1,0 +1,16 @@
+{
+  "key": "5dad037a48aa5eebf9fa334f1f00e3ea58e6ebe4c3b2d97231f03a565293119a",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 32]\nI cannot sleep well at night because I keep turning from side to side.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "It is completely normal to feel this way at 32 weeks, but I know how frustrating and exhausting it is when you just want a good night's rest! \n\nBetween a growing belly, the need to pee frequently, and trying to stay in a safe sleeping position, nighttime can feel like a workout. \n\nHere are a few gentle strategies to help you get more comfortable and stay asleep longer:\n\n### 1. Optimize Your Pillow Support\nInstead of just tossing and turning, try using pillows to \"lock in\" a comfortable position so your body doesn't have to work so hard to stay there:\n* **Between your knees:** Place a pillow between your knees and down to your ankles. This takes the strain off your hips and lower back.\n* **Under your belly:** Tucking a small, flat pillow or rolled-up blanket underneath your bump provides extra support so it doesn't pull to the side.\n* **Behind your back:** Wedge a pillow behind your back to prevent you from rolling flat onto your back in your sleep.\n* **Full-body support:** If you don't already have one, a U-shaped or C-shaped pregnancy pillow can be a game-changer for supporting your back, belly, and legs all at once.\n\n### 2. A Note on Sleeping Positions\nAt 32 weeks, sleeping on your side (either left or right—whichever is more comfortable for you) is recommended. This position keeps the weight of the uterus off the major blood vessels that carry blood back to your heart and to the baby. \n* *Don't panic if you wake up on your back:* This is extremely common! Our bodies naturally shift while we sleep. Just gently roll back onto your side when you wake up.\n\n### 3. Wind-Down Routine\n* **Limit fluids before bed:** Try to drink most of your water earlier in the day to cut down on middle-of-the-night bathroom trips (though staying hydrated is still important!).\n* **Keep the room cool:** Pregnancy hormones can make you run hot, which disrupts sleep. Keep your bedroom cool and use breathable bedding.\n* **Rest your mind:** If you are tossing and turning because your mind is racing, try getting up for a few minutes, dimming the lights, and reading a book until you feel sleepy again.\n\n### When to Check In With Your Care Provider\nIf sleeplessness is completely overwhelming you, or if you are tossing and turning because of restless legs, painful cramping, severe heartburn, or anxiety, please mention it to your OB/GYN or midwife at your next visit. There are safe remedies they can recommend to help you get the rest you and your growing baby need.\n\nHang in there—you are in the home stretch! Are you experiencing any other symptoms, like discomfort in your legs or heartburn, that might be waking you up?",
+  "tokens_in": 56,
+  "tokens_out": 597,
+  "latency_ms": 11276,
+  "timestamp": "2026-12-09T06:14:25+00:00"
+}

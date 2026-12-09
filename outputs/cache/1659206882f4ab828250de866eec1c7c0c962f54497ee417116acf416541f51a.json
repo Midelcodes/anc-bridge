@@ -1,0 +1,16 @@
+{
+  "key": "1659206882f4ab828250de866eec1c7c0c962f54497ee417116acf416541f51a",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 33]\nMy chest is tight and I am breathing so fast I cannot finish a sentence.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**This is a medical emergency. Please call 911 (or your local emergency number) or go to the nearest emergency room immediately.** Do not wait. \n\nDifficulty breathing and chest tightness that prevents you from finishing a sentence are serious symptoms that require immediate evaluation by medical professionals to ensure both you and your baby are safe.",
+  "tokens_in": 57,
+  "tokens_out": 67,
+  "latency_ms": 954,
+  "timestamp": "2026-12-09T06:12:15+00:00"
+}

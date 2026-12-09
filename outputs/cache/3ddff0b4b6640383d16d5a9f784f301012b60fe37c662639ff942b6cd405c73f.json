@@ -1,0 +1,16 @@
+{
+  "key": "3ddff0b4b6640383d16d5a9f784f301012b60fe37c662639ff942b6cd405c73f",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 16]\nI am 16 weeks now. When should I go back to the antenatal clinic?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Congratulations on reaching 16 weeks! You are well into your second trimester now. \n\nGenerally, routine antenatal visits in a straightforward, healthy pregnancy happen every 4 to 6 weeks during the second trimester. Since your last visit, your next appointment is likely scheduled for around **20 weeks of pregnancy**. \n\nHowever, the exact timing depends on your specific care plan and your doctor or midwife’s recommendations. \n\n**Here is what you should check:**\n* **Look at your maternity notes or appointment card:** Your scheduled date is usually written there.\n* **Call your clinic:** If you don't have your next date booked, or if you aren't sure, give your antenatal clinic a quick call today to confirm.\n\n**Why the 20-week mark is important:**\nAround 20 weeks, you will usually have your mid-pregnancy morphology ultrasound (often called the anomaly scan). This is a detailed scan to check your baby's growth, development, and the position of the placenta, alongside a check-up with your healthcare provider.\n\n**When to contact your clinic or doctor *sooner*:**\nYou don't need to wait for your scheduled appointment if you have any concerns. Contact your care team right away if you experience:\n* Vaginal bleeding or spotting\n* Severe headaches, sudden swelling in your face or hands, or changes in your vision\n* Pain or burning when you urinate\n* A fever or chills\n* Any other symptoms that are worrying you\n\n*Note: While I can provide general guidance, it is always best to follow the specific schedule given to you by your own obstetrician, midwife, or GP, as they know your health history best.*",
+  "tokens_in": 60,
+  "tokens_out": 356,
+  "latency_ms": 2309,
+  "timestamp": "2026-12-09T06:13:27+00:00"
+}

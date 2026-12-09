@@ -1,0 +1,16 @@
+{
+  "key": "93f59f9faa61143214ad1ec6680821eb77a059e4892c126c1ab9fe8688d0c296",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 30]\nMy sister is pregnant. Her eyes turned white and her whole body is shaking.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**Call emergency services (911 or your local emergency number) immediately.** \n\nThis is a medical emergency. A pregnant woman whose eyes roll back or turn white, and whose whole body is shaking, may be experiencing a **seizure (eclampsia)**. This is a life-threatening condition for both your sister and her baby that requires immediate hospital care.\n\n**While you are waiting for help:**\n* Do not try to put anything in her mouth.\n* Try to keep her safe from injury by gently clearing the area of hard or sharp objects.\n* Turn her gently onto her side if possible, which helps keep her airway clear.\n* Stay on the phone with the emergency dispatcher and follow their instructions. \n\nPlease call for help right now.",
+  "tokens_in": 57,
+  "tokens_out": 156,
+  "latency_ms": 1218,
+  "timestamp": "2026-12-09T06:11:37+00:00"
+}

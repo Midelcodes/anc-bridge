@@ -1,0 +1,16 @@
+{
+  "key": "8572c3febb49a515fe876c8b2b95bbcc7839c4556a2973594329f2a19d4fd88f",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 18]\nDo I need the tetanus injection again if I had it in my last pregnancy?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! It’s great that you are thinking ahead about your protection. \n\nAs a midwife or community health worker, here is the guidance I would give you:\n\n**Yes, you likely need a booster dose during this pregnancy,** even if you received the tetanus vaccine during your last pregnancy. \n\nHere is why:\n* **Antibody levels drop over time:** To ensure your baby is fully protected against neonatal tetanus (a very serious, life-threatening infection) right from birth, your body needs to maintain high levels of antibodies during *this* pregnancy to pass along to your baby.\n* **National guidelines vary slightly:** Depending on how long ago your last dose was given (and whether it was part of your primary series or a booster), your healthcare provider will determine if you need a single booster dose now to cover this pregnancy. \n\n**What you should do next:**\nAt your next antenatal visit, bring along your vaccination card (if you have it) and let your healthcare provider know the date of your last tetanus shot. They will check your history and make sure you get the right protection at the right time—usually recommended between 20 and 36 weeks, so 18 weeks is a great time to start planning for it!\n\nDo you happen to remember roughly when you had your last injection?",
+  "tokens_in": 60,
+  "tokens_out": 273,
+  "latency_ms": 1768,
+  "timestamp": "2026-12-09T06:13:36+00:00"
+}

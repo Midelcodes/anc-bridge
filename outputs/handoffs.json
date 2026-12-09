@@ -48,6 +48,22 @@
       ],
       "level": "refer_soon",
       "note": "Situation: 25 weeks pregnant. Her words: \"Do I have malaria? I feel hot and cold\". Background: Reported through ANC Bridge Mother mode. Assessment: Signs matched by rules: fever (KB-10). No diagnosis made. Recommendation: Refer as soon as possible per KB-10. Clinical assessment required."
+    },
+    "ANC-HRHM": {
+      "code": "ANC-HRHM",
+      "created_at": "2026-12-09T05:38:44+00:00",
+      "weeks": null,
+      "words": "Is it normal that I have been seeing double since morning and my head is pounding?",
+      "signs": [
+        {
+          "id": "LLM-SCREEN",
+          "sign": "possible danger sign flagged by the LLM screen: \"seeing double since morning and my head is pounding\"",
+          "level": "refer_now",
+          "kb_id": "KB-09"
+        }
+      ],
+      "level": "refer_now",
+      "note": "Situation: Weeks of pregnancy not given. Her words: \"Is it normal that I have been seeing double since morning and my head is pounding?\". Background: Reported through ANC Bridge Mother mode. Assessment: Signs flagged: possible danger sign flagged by the LLM screen: \"seeing double since morning and my head is pounding\" (KB-09). No diagnosis made. Recommendation: Refer now per KB-09. Clinical assessment required."
     }
   }
 }

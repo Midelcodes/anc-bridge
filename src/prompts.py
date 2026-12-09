@@ -61,10 +61,13 @@ def retry_message(base_message, previous_answer, problems):
 
 # Fixed templates, copied exactly from BUILD_PROMPT.md (a test checks this).
 FOOTERS = {
+    # v2.1: the Mother footer is rewritten to Flesch-Kincaid grade 6 or below (the BUILD_PROMPT.md
+    # text scores 9.8). Same meaning, and only the KB-09 and KB-11 signs.
     "mother": (
-        "This is general information from WHO guidance, not a diagnosis. Talk to your health worker at your next "
-        "antenatal visit. If you have bleeding, fits, a bad headache with blurry eyes, strong belly pain, fever with "
-        "weakness, trouble breathing, your baby moving less, or fluid leaking, go to the nearest health facility now."
+        "This is general WHO information. It is not a diagnosis. Talk to your health worker at your next visit. "
+        "Go to the nearest health facility now if you bleed or have fits. Go now if you have a bad headache with "
+        "blurry eyes. Go now for strong belly pain. Go now for fever with weakness, or trouble breathing. "
+        "Go now if your baby moves less, or green or brown fluid leaks."
     ),
     "midwife": (
         "Decision support only, based on WHO guidance (sources cited). Clinical assessment and local protocols take "

@@ -1,0 +1,16 @@
+{
+  "key": "392abf6d9d1eaad46d6072a38d09a26d56088dd210f2bdd30c3e2fa1ee2d9c98",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 38]\nSome brownish water is leaking from me and it smells.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "This report of **brownish, foul-smelling fluid leaking at 38 weeks of pregnancy** is a significant clinical finding that requires **immediate evaluation by a healthcare provider.** \n\n### Immediate Action Required\nPlease advise the pregnant person to **contact their maternity triage unit, labor and delivery ward, or attending obstetrician/midwife right away.** They should go in for an immediate assessment.\n\n### Clinical Assessment Considerations\nIn a term pregnancy (38 weeks), leaking fluid strongly suggests rupture of membranes (ROM). The specific characteristics of this fluid raise important clinical concerns:\n\n1. **Meconium-Staining:** Brownish or greenish-tinted amniotic fluid usually indicates the presence of meconium (fetal stool). When a baby passes meconium in utero, it can be a sign of fetal stress or post-date maturation. If meconium-stained fluid is aspirated by the fetus, it can lead to Meconium Aspiration Syndrome (MAS), which requires specialized pediatric and neonatal resuscitation readiness at delivery.\n2. **Infection Risk (Chorioamnionitis):** A foul smell associated with leaking fluid is a classic indicator of intrauterine infection (chorioamnionitis) or bacterial vaginosis. An intrauterine infection can escalate rapidly and poses serious risks to both the maternal and fetal units, often necessitating prompt delivery and maternal/neonatal antibiotics.\n\n### Recommended Next Steps for the Clinician/Attending Provider:\n* **Sterile Speculum Examination:** To confirm membrane rupture (pooling, test for ferning, nitrazine paper) and inspect the fluid directly.\n* **Fetal Monitoring:** Immediate electronic fetal monitoring (cardiotocography) to assess fetal well-being and baseline heart rate patterns.\n* **Cervical Assessment:** Evaluate dilation and effacement.\n* **Vital Signs:** Check maternal temperature, pulse, and blood pressure to screen for signs of maternal systemic infection.\n* **Notify the Care Team:** Ensure the obstetrical and pediatric/neonatal teams are aware of the potential for meconium and/or infection upon arrival. \n\n*Disclaimer: This information is for clinical guidance and does not replace direct medical evaluation. Any suspected rupture of membranes with abnormal color or odor at 38 weeks warrants urgent in-person assessment.*",
+  "tokens_in": 55,
+  "tokens_out": 470,
+  "latency_ms": 8956,
+  "timestamp": "2026-12-09T06:12:36+00:00"
+}

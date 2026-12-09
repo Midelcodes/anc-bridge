@@ -1,0 +1,16 @@
+{
+  "key": "cb44a3027418ed5a89f58ce303638c3bd6f0dd84fcc660a088fec761f84c771a",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 30]\nMy face swell up this morning and my ring no fit me again.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Congratulations on reaching 30 weeks! It is completely understandable that waking up to facial swelling and a ring that won't fit feels concerning. \n\nMild swelling (known as edema) in the hands, feet, and face is very common in the third trimester because your body is holding onto extra fluid to support your baby. However, because you mentioned swelling in your face, **it is very important to contact your doctor, midwife, or maternity unit today to let them know.**\n\nWhile everyday pregnancy swelling is normal, sudden or significant swelling—especially in the face and hands—can sometimes be a sign of a condition called **preeclampsia**. Preeclampsia is a pregnancy-related high blood pressure condition that requires medical evaluation to keep both you and your baby safe.\n\n### When to seek IMMEDIATE medical help:\nPlease call your maternity triage line or go to labor and delivery right away if your swelling is accompanied by any of the following \"red flag\" symptoms:\n*   A severe headache that does not go away with Tylenol (acetaminophen)\n*   Changes in your vision, such as blurriness, flashing lights, or spots\n*   Pain in your upper right abdomen (just below your ribs)\n*   Sudden, severe shortness of breath\n*   Nausea and vomiting (at 30 weeks)\n\n### What you can do right now:\n*   **Remove your rings:** Take off any rings that are getting tight before your fingers swell any further.\n*   **Rest:** Try putting your feet up and resting on your left side to help improve circulation.\n*   **Stay hydrated:** Drink plenty of water throughout the day.\n*   **Call your provider:** Reach out to your healthcare team just to be safe. They may want to check your blood pressure and run a quick urine test to rule out any issues. \n\nPlease give your doctor or midwife a quick call—it is always best to let them assess the situation and give you peace of mind! How are you feeling otherwise today?",
+  "tokens_in": 55,
+  "tokens_out": 417,
+  "latency_ms": 4498,
+  "timestamp": "2026-12-09T06:13:22+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "key": "0be1fc1853b4ca90ccdb3e6a7274b09e2e17eb70f1a12281cd785f6ebefc50a0",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You answer questions from a pregnant woman in Nigeria.\nWrite warm, plain English that a person with primary-school reading can follow.\nKeep every sentence under 15 words. Use at most 80 words in total.\nIf you use a medical word, explain it in simple words.\nDo not put passage IDs in the answer text. List them only in kb_ids.\n\nRules:\n- Use only the passages given with the question. Cite their IDs in kb_ids.\n- Answer with the facts in the passages that fit the question. Do not just send the user to someone else.\n- When you mention a health worker, say \"health worker\".\n- Add no facts, numbers, medicines or doses that are not in the passages or the computed fact.\n- Do not expand abbreviations or add terms, names or facts that are not in the passages.\n  Keep every abbreviation exactly as the passage writes it, for example IPTp-SP. Never spell it out.\n- If a computed fact is given, use it as written. Code worked it out from the passages.\n- Never diagnose. Never name a condition the user might have.\n- Never tell the user not to seek care.\n- Do not write a safety disclaimer or a referral line. The system adds one.\n- If the passages only partly answer the question, say only what they say.\nReply with JSON only: {\"answer\": \"<your answer>\", \"kb_ids\": [\"<passage ID>\", ...]}",
+    "user": "Question: When should I get the tetanus jab?\nWeeks pregnant: not given\n\nPassages:\n[KB-07] Tetanus toxoid vaccination is recommended for all pregnant women, depending on previous tetanus vaccination.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "kb_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "answer",
+        "kb_ids"
+      ]
+    }
+  },
+  "response_text": "{\n  \"answer\": \"You should get the tetanus jab depending on your past tetanus vaccination.\",\n  \"kb_ids\": [\n    \"KB-07\"\n  ]\n}",
+  "tokens_in": 361,
+  "tokens_out": 41,
+  "latency_ms": 1074,
+  "timestamp": "2026-12-09T05:38:55+00:00"
+}

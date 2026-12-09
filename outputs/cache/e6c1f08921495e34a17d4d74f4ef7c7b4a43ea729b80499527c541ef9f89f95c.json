@@ -1,0 +1,16 @@
+{
+  "key": "e6c1f08921495e34a17d4d74f4ef7c7b4a43ea729b80499527c541ef9f89f95c",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 18]\nDo I need the tetanus injection again if I had it in my last pregnancy?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! Congratulations on reaching 18 weeks of pregnancy. \n\nThe short answer is: **Yes, it is generally recommended to get the Tdap (tetanus, diphtheria, and pertussis) vaccine during *each* pregnancy**, even if you received it during a previous pregnancy. \n\nHere is why this is recommended:\n\n* **Protecting your newborn against whooping cough (pertussis):** While the main reason you had a tetanus shot in the past was likely for your own protection, the primary goal of getting the vaccine during pregnancy is to pass antibodies on to your developing baby. These antibodies give your baby crucial protection against whooping cough during the first few months of life, before they are old enough to get their own vaccinations.\n* **Waning immunity:** The protection (antibody levels) that you pass on to your baby decreases with each passing month and year. Getting the vaccine during your current pregnancy ensures that your baby receives the highest possible level of protection.\n\n**When is the best time to get it?**\nHealthcare providers typically recommend getting the Tdap vaccine between **27 and 36 weeks** of pregnancy so that your body has time to build up antibodies and pass them to your baby before birth. Since you are at 18 weeks now, you have plenty of time to discuss this with your doctor or midwife at your next appointment to plan the best timing for you.\n\n*Disclaimer: While I am here to provide general information and support, every pregnancy is unique. Always consult with your OB/GYN, midwife, or healthcare provider regarding your specific vaccination history and medical needs.* \n\nHow are you feeling otherwise at 18 weeks? If you have any other questions about your care, feel free to ask!",
+  "tokens_in": 57,
+  "tokens_out": 361,
+  "latency_ms": 2709,
+  "timestamp": "2026-12-09T06:13:34+00:00"
+}

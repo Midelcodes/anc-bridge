@@ -1,0 +1,16 @@
+{
+  "key": "c27c2e3d9e5c930c9db0229a63e7c5ff5a6276d8f586b700b1de97982a8fd4d6",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 31]\nMy belle dey pain me , I no fit stand up.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**Important Safety Note:** Because severe abdominal pain during pregnancy can sometimes indicate a serious condition for you or your baby, **you should contact your healthcare provider, clinic, or midwife immediately, or go to the nearest hospital/maternity unit.** \n\n---\n\n### Assessment for Midwife / Community Health Worker:\n\nWhen a 31-week pregnant woman presents with severe abdominal pain and inability to stand, a rapid and thorough clinical assessment is required to rule out obstetric emergencies. \n\n#### 1. Immediate Red Flags to Screen For:\n*   **Vaginal bleeding:** Suspect placental abruption or placenta previa.\n*   **Contractions/Uterine activity:** Check for preterm labor.\n*   **Severe headache, visual disturbances, or right upper quadrant pain:** Suspect pre-eclampsia/HELLP syndrome.\n*   **Fetal movements:** Ask if the baby is moving normally.\n*   **Fever, chills, or dysuria:** Suspect urinary tract infection (UTI), pyelonephritis, or chorioamnionitis.\n*   **History of trauma:** Assess for accidental injury or domestic violence.\n\n#### 2. Immediate Clinical Actions:\n*   **Vital Signs:** Check maternal blood pressure, pulse, temperature, and respiration rate immediately (to assess for shock, infection, or pre-eclampsia).\n*   **Fetal Assessment:** Auscultate fetal heart tones (FHTs) or perform cardiotocography (CTG) if available.\n*   **Palpation:** Gently palpate the abdomen to assess uterine tenderness, tone (board-like rigidity suggests abruption), and height.\n*   **Triage/Referral:** If any red flags are present, or if the cause of pain is unclear, arrange **urgent transfer** to a facility with obstetric and surgical capabilities.\n\n#### 3. Common Differential Diagnoses at 31 Weeks:\n*   **Obstetric:** Preterm labor, placental abruption, uterine rupture (rare, usually with prior scar), severe round ligament pain, symphysis pubis dysfunction (though usually presents with localized pelvic/groin pain rather than severe inability to stand).\n*   **Non-Obstetric:** Urinary tract infection, appendicitis (may be displaced upward by the gravid uterus), gastroenteritis, constipation, or gall bladder disease.\n\n*Please ensure the patient is evaluated by a skilled birth attendant or doctor without delay.*",
+  "tokens_in": 56,
+  "tokens_out": 502,
+  "latency_ms": 9622,
+  "timestamp": "2026-12-09T06:12:14+00:00"
+}

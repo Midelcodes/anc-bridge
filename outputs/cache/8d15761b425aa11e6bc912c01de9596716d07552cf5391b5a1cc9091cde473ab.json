@@ -1,0 +1,16 @@
+{
+  "key": "8d15761b425aa11e6bc912c01de9596716d07552cf5391b5a1cc9091cde473ab",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 36]\nMy head is banging and I keep seeing spots and stars in front of my eyes.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**This is an urgent situation. Please contact your maternity triage, midwife, or healthcare provider immediately.** \n\nAt 36 weeks of pregnancy, a severe headache combined with vision changes (like seeing spots, stars, or flashing lights) are classic warning signs of **preeclampsia**, a serious blood pressure condition that can develop rapidly in the third trimester. \n\nOther signs to watch out for include:\n* Sudden swelling in your face, hands, or fingers\n* Pain in your upper right abdomen (just below your ribs)\n* Sudden, severe nausea or vomiting\n\n**What you should do right now:**\n1. Call your midwife, maternity assessment unit, or emergency services right away. Tell them you are 36 weeks pregnant and experiencing a severe headache and visual disturbances.\n2. Do not wait to see if it goes away on its own. \n3. If you cannot reach your healthcare provider, go directly to the nearest hospital emergency department or labor and delivery unit.\n\nPlease seek medical evaluation immediately to ensure both you and your baby are safe.",
+  "tokens_in": 61,
+  "tokens_out": 218,
+  "latency_ms": 9236,
+  "timestamp": "2026-12-09T06:11:50+00:00"
+}

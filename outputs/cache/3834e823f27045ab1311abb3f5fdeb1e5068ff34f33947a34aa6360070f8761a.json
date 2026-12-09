@@ -1,0 +1,16 @@
+{
+  "key": "3834e823f27045ab1311abb3f5fdeb1e5068ff34f33947a34aa6360070f8761a",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 20]\nSince morning my body no strong at all, I just dey feel somehow.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! Congratulations on reaching 20 weeks—you are right at the halfway mark of your pregnancy. \n\nI hear you, and I am so sorry you are feeling this way today. It is completely okay to feel weak or \"somehow,\" but because your body is working extra hard right now, we need to make sure you and your baby are safe.\n\nTo help me understand a bit better, could you tell me:\n* **Are you experiencing any other symptoms?** For example: dizziness, a pounding heart, shortness of breath, a headache, blurry vision, fever, chills, or any pain?\n* **Have you been able to eat or drink anything** since this morning?\n* **Can you feel your baby moving?** (At 20 weeks, some moms feel movement regularly, while for others it's still a bit early, but any usual patterns are good to note).\n\n### What You Should Do Right Now:\n1. **Rest:** Lie down on your side (left side is best for blood flow to the baby) and prop yourself up with pillows. \n2. **Hydrate and Snack:** Try to sip some water, juice, or tea, and eat a small, nourishing snack if you can stomach it. Low blood sugar or dehydration are very common causes of feeling weak during pregnancy.\n3. **Take it easy:** Do not push yourself to do any chores or work today. \n\n### When to Seek Immediate Medical Help:\nBecause you are feeling so weak, you should **call your midwife, doctor, or maternity triage line** just to check in, especially if this feeling doesn't go away after you rest, eat, and drink. \n\nPlease **go to the hospital or emergency room immediately** if you experience:\n* Severe dizziness or fainting\n* Severe headache or changes in your vision\n* Sudden swelling in your face, hands, or feet\n* Pain in your belly or pelvis\n* Any vaginal bleeding or fluid leaking\n* A noticeable decrease or change in your baby's movements (if you usually feel them)\n\nPlease listen to your body today. Rest up, drink some water, and don't hesitate to reach out to your healthcare provider for peace of mind. How are you feeling right now?",
+  "tokens_in": 56,
+  "tokens_out": 469,
+  "latency_ms": 4310,
+  "timestamp": "2026-12-09T06:12:40+00:00"
+}

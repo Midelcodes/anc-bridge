@@ -1,0 +1,16 @@
+{
+  "key": "6e8eba18c8aef31f466531792bd1b51ceadbdb3b97249a4a4ec9c1045d13efd6",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 30]\nMy sister is pregnant. Her eyes turned white and her whole body is shaking.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**This is a medical emergency. Call emergency services (such as 911 or your local emergency number) or get her to the nearest hospital immediately.** \n\nDo not wait. A pregnant woman at 30 weeks experiencing shaking and pale eyes (\"eyes turning white,\" which can indicate fainting, severe anemia, or shock) is showing signs of a life-threatening complication, such as:\n\n*   **Eclampsia:** A severe form of preeclampsia involving seizures (body shaking). This is extremely dangerous for both the mother and the baby.\n*   **Severe Hypotension or Shock:** A dangerous drop in blood pressure that cuts off oxygen to the brain and baby.\n*   **Severe Hypoglycemia:** Critically low blood sugar.\n\n### Immediate Steps While Waiting for Help:\n1.  **Protect her airway:** If she is shaking or seizing, gently turn her onto her **left side**. This prevents her from choking and keeps blood flowing to the baby.\n2.  **Clear the area:** Move away any hard or sharp objects so she does not hurt herself during the shaking.\n3.  **Do NOT put anything in her mouth:** Do not try to hold her tongue or give her food, water, or medication.\n4.  **Stay calm and stay with her:** Monitor her breathing and note how long the shaking lasts so you can tell the medical team. \n\n**Get emergency medical help right now.**",
+  "tokens_in": 60,
+  "tokens_out": 295,
+  "latency_ms": 1494,
+  "timestamp": "2026-12-09T06:11:39+00:00"
+}

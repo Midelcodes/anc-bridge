@@ -1,0 +1,16 @@
+{
+  "key": "b82b559d750e4038ba06fa347b085f778b966bfc59aba40d073caab79f93edfb",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 22]\nI have been shivering with fever and I cannot even lift myself to sit up.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**This is an urgent medical situation. Please seek emergency medical care immediately.** \n\nFever and severe weakness at 22 weeks of pregnancy can be signs of a serious infection (such as a severe urinary tract infection, kidney infection, or chorioamnionitis) that requires immediate hospital evaluation and treatment to protect both you and your baby.\n\n**What you need to do right now:**\n*   **Call for emergency help** (call your local emergency number or your maternity triage/hospital labor and delivery unit immediately) or have someone take you to the nearest emergency room right away. \n*   **Do not try to get up unassisted** if you are too weak; call out to someone nearby for help, or use your phone to call emergency services.\n*   **Do not take any medication** (like paracetamol/acetaminophen) until you have spoken with a healthcare professional or emergency dispatcher who can advise you safely.\n\nPlease get medical help right now.",
+  "tokens_in": 60,
+  "tokens_out": 200,
+  "latency_ms": 1588,
+  "timestamp": "2026-12-09T06:11:57+00:00"
+}

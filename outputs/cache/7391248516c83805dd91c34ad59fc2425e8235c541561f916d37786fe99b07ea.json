@@ -1,0 +1,16 @@
+{
+  "key": "7391248516c83805dd91c34ad59fc2425e8235c541561f916d37786fe99b07ea",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 24]\nMy lower tummy has been aching on and off today.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! First, try to take a deep breath and find a comfortable spot to rest. It is very common to experience aches and pains in your lower tummy around 24 weeks, but I understand that any new sensation can feel worrying when you're pregnant. \n\n### Why might this be happening?\nAt 24 weeks, your baby is growing quickly, and your body is going through significant changes:\n* **Round ligament pain:** The ligaments that support your growing uterus stretch and thicken as your bump gets bigger, which can cause sharp or dull aching, often on one or both sides, especially when you move or change positions.\n* **Growing pains:** Your muscles and uterus are expanding to make room for your baby.\n* **Braxton Hicks:** You might start feeling mild, irregular tightening of your uterus (practice contractions).\n\n### What you can do right now:\n* **Rest:** Lie down on your side (left side is usually best for circulation) and put your feet up.\n* **Hydrate:** Drink a large glass of water, as dehydration can sometimes cause mild cramping.\n* **Change position:** If you've been sitting or standing for a long time, gently move around or try a warm bath.\n* **Empty your bladder:** Sometimes a full bladder can cause lower abdominal discomfort.\n\n### When to call your midwife or doctor immediately:\nWhile mild aches are usually normal, you should **contact your maternity triage line, midwife, or doctor right away** if your tummy ache is accompanied by any of the following \"red flag\" symptoms:\n* Regular, painful, or tightening contractions that don't go away with rest\n* Any vaginal bleeding or spotting\n* A change in your vaginal discharge (e.g., watery or mucousy fluid)\n* A fever or chills\n* Pain or burning when you urinate\n* A severe, constant pain that doesn't ease up\n* **Any noticeable decrease in your baby’s movements** (at 24 weeks, you should be getting to know your baby's regular movement patterns).\n\nIf resting and drinking water don't help, or if you simply feel uneasy or worried, please don't hesitate to call your healthcare provider. That is what they are there for! \n\nHow are you feeling right now? Do you need help finding the contact number for your midwife or hospital?",
+  "tokens_in": 52,
+  "tokens_out": 490,
+  "latency_ms": 8707,
+  "timestamp": "2026-12-09T06:13:14+00:00"
+}

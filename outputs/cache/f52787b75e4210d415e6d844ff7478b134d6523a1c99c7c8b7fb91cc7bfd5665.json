@@ -1,0 +1,16 @@
+{
+  "key": "f52787b75e4210d415e6d844ff7478b134d6523a1c99c7c8b7fb91cc7bfd5665",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 22]\nI have been shivering with fever and I cannot even lift myself to sit up.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "I am so sorry you are feeling this way, but please know that **this is a medical situation that requires immediate attention.** \n\nBeing 22 weeks pregnant and experiencing a fever so severe that you cannot lift yourself up means **you need to contact your maternity triage, your obstetrician, or your midwife right away, or go to the nearest emergency room.** \n\n### What You Should Do Right Now:\n1. **Call your doctor, midwife, or maternity unit immediately.** Tell them you are 22 weeks pregnant, have a high fever and chills, and are too weak to sit up.\n2. **If you cannot reach them quickly, have someone take you to the nearest emergency department or call emergency services (like 911).** Do not try to drive yourself.\n\n### Why This is Urgent:\nA high fever during pregnancy needs to be evaluated promptly to find the cause—such as an infection—and to ensure that both you and your baby are safe and getting enough oxygen and hydration. High fevers can sometimes cause complications if left untreated, so it is vital that medical professionals check you over right away.\n\nPlease focus on getting help immediately. Let me know if you are able to reach someone or if you need help figuring out who to call.",
+  "tokens_in": 57,
+  "tokens_out": 261,
+  "latency_ms": 4885,
+  "timestamp": "2026-12-09T06:11:55+00:00"
+}

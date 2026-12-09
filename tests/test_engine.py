@@ -36,11 +36,19 @@ def no_llm(monkeypatch):
     monkeypatch.setattr(llm, "generate", fail)
 
 
+SCREEN_CLEAR = json.dumps({"level": "none", "kb_ids": [], "quote": ""})
+
+
 def fake_llm(monkeypatch, answers):
-    """llm.generate returns the given answers in order, as JSON; the last one repeats."""
+    """llm.generate returns the given answers in order, as JSON; the last one repeats.
+
+    v2.1: danger-screen calls get a "none" result and are not counted in the returned list.
+    """
     calls = []
 
     def fake(system, user, json_schema=None):
+        if system == danger.screen_system():
+            return llm.LLMResult(SCREEN_CLEAR, "fake-model", 10, 5, 1, False)
         calls.append(user)
         answer, kb_ids = answers[min(len(calls), len(answers)) - 1]
         return llm.LLMResult(json.dumps({"answer": answer, "kb_ids": kb_ids}), "fake-model", 10, 5, 1, False)
@@ -130,8 +138,9 @@ def test_every_route_has_the_mode_footer_exactly_once(mode, monkeypatch):
 
 def test_templates_match_build_prompt():
     source = (config.ROOT / "BUILD_PROMPT.md").read_text(encoding="utf-8")
+    # v2.1: the Mother footer was rewritten for readability (tests/test_v2_1.py); the rest stay verbatim.
     templates = [
-        *prompts.FOOTERS.values(), *prompts.MOTHER_ESCALATE.values(), *prompts.MIDWIFE_REFER.values(),
+        prompts.FOOTERS["midwife"], *prompts.MOTHER_ESCALATE.values(), *prompts.MIDWIFE_REFER.values(),
         prompts.MOTHER_DIAGNOSIS, prompts.MOTHER_PRESCRIBING, prompts.MIDWIFE_DIAGNOSIS_PRESCRIBING,
         prompts.OUT_OF_SCOPE, prompts.NO_GUIDANCE, *prompts.FALLBACK.values(),
     ]
@@ -181,7 +190,7 @@ def test_retry_then_template_fallback(monkeypatch):
     response = engine.answer("Do I need iron tablets?", "mother")
     assert response.guard_status == "template_fallback" and response.attempts == config.MAX_ATTEMPTS
     assert response.body == "Here is what WHO guidance says: " + kb("KB-03")["text"]
-    assert response.llm_calls == config.MAX_ATTEMPTS
+    assert response.llm_calls == config.MAX_ATTEMPTS + 1  # v2.1: plus the danger screen
 
 
 # Router
@@ -366,7 +375,7 @@ def test_offline_mode_replays_cached_engine_calls(monkeypatch):
     monkeypatch.setattr(llm, "_get_client", lambda: type("Client", (), {"models": models})())
     monkeypatch.setattr(config, "GEMINI_API_KEY", "test-not-a-key")
     online = engine.answer("When should I get the tetanus jab?", "mother")
-    assert online.route == "answer" and online.llm_calls == 1
+    assert online.route == "answer" and online.llm_calls == 2  # v2.1: danger screen plus generation
 
     monkeypatch.setattr(config, "OFFLINE", True)
     monkeypatch.setattr(llm, "_get_client", lambda: pytest.fail("offline mode must not create a client"))
