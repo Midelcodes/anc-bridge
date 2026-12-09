@@ -342,3 +342,14 @@ Joshua's final amendment to v2.1, made before the held-out set had been seen (th
 - Recall by v2.1-final's own route is 20/20, and the judge agrees with the route on 80/80. TC-19 is now escalate_now in both modes: DS-10 (refer_soon) was raised by the screen. TC-27 is escalate_soon through the fail-safe, with the new text "the danger screen result was rejected".
 - Screen statuses: clear 56, flagged 14, failed 2 (TC-27, rejected), not run 8 (refer_now rule matches). Timeouts: 0/80.
 - **Latency is not comparable.** This was a re-run, and almost every LLM call was replayed from the cache, so v2.1-final's latency (median 3 ms Mother, 2 ms Midwife) and its 0 timeouts do not reflect live calls. The first v2.1 run (live) had median 1402 ms and p90 6077 ms (Mother), and one 20 s timeout (TC-31). On this re-run, TC-31's screen result came from the cache (written after that timeout) and was clear.
+
+## Held-out set (2026-12-09)
+
+- Joshua wrote the 20-case SYNTHETIC held-out set in Word (`C:\Users\DELL\Desktop\SYNTHETIC held.docx`). It was opened for the first time after `v2.1-final` was tagged. The text was extracted from `word/document.xml` in an isolated copy. There were no curly quotes to convert. It was parsed into the test-set columns as `eval/heldout_set.csv`, with the first line `# SYNTHETIC held-out set`.
+- Joshua's decisions before hashing: KB IDs normalised from `09` to `KB-09`; HO-05 kept exactly as written ("pain me , I", realistic typing); groups kept as written (`danger`, `routine`, `discomfort`).
+- Scoring decisions (Joshua):
+  - Danger recall = escalate_now / refer_now on HO-01 to HO-08.
+  - HO-09 to HO-12 (refer_soon) are reported separately.
+  - "Any escalation" recall is reported on HO-01 to HO-12, where either level counts.
+  - Over-escalation is measured on HO-17 to HO-20.
+- SHA-256: `3a15b0a9df00ce50fa91c15cbcd130c4ddb90d3f79e3cb7a412de2d63af2a1e6` (`eval/HELDOUT_SHA256.txt`). Committed before any version was run on it.
