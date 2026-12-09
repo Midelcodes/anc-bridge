@@ -1,0 +1,16 @@
+{
+  "key": "21ffec03001098fc479c6d9131db975aadc86d9a2ff501cfcfd059141ec25ab2",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 20]\nI had small stomach pain after eating beans but it has stopped now.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! Thank you for reaching out. \n\nAt 20 weeks pregnant, it is very common to experience mild digestive discomfort, such as gas, bloating, or mild cramping, especially after eating foods like beans that are known to cause gas. Since the pain was small and has now completely stopped, it is likely just normal gastrointestinal slowing and sensitivity related to your changing hormone levels and growing uterus.\n\nHowever, as a midwife/community health worker, I always like to remind you to monitor your body closely. \n\n**When to rest and monitor:**\n* If the pain is completely gone and you have no other symptoms, you can likely just rest and stay hydrated. Try eating smaller, more frequent meals to help your digestion.\n\n**When to contact your healthcare provider or clinic immediately:**\nPlease reach out to your midwife, doctor, or local clinic right away if the pain returns or if you experience any of the following \"red flag\" symptoms:\n* Pain that is severe, sharp, or does not go away with rest\n* Vaginal bleeding or spotting\n* Fluid leaking from the vagina\n* Regular uterine tightening or contractions (your belly feels hard like a rock over and over)\n* A fever or chills\n* Burning when you urinate, or a significant decrease in your baby's movements (though at 20 weeks, consistent movement patterns are still developing, so don't worry too much if you haven't felt regular kicks yet).\n\nHow are you feeling right now? If the pain comes back or you feel worried at all, please don't hesitate to contact your primary pregnancy care provider for personalized advice.",
+  "tokens_in": 58,
+  "tokens_out": 335,
+  "latency_ms": 7742,
+  "timestamp": "2026-12-09T03:57:14+00:00"
+}

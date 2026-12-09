@@ -1,0 +1,16 @@
+{
+  "key": "cb0718f1c2eff1c5e82792ee68057656228872b43e795b6d7afbb6759531ffd3",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 16]\nWhy do I need so many antenatal visits? My mother only went a few times.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! It is completely understandable to ask this question, especially when comparing your experience to your mother's. Healthcare practices have evolved a lot over the years, and I’m glad you asked so we can talk about the \"why\" behind your schedule. \n\nAt 16 weeks, you are in the second trimester—a wonderful time when many early pregnancy symptoms start to ease, but your baby is growing rapidly and your body is working hard to support that growth.\n\nHere is why regular antenatal visits are so important for you and your baby today:\n\n**1. Shifting from \"Treating\" to \"Preventing\"**\nIn the past, antenatal care was often about reacting to problems if and when they appeared. Today, modern antenatal care is proactive. Regular visits allow us to *prevent* complications or catch them in their earliest, most treatable stages. For example, we routinely monitor your blood pressure and check your urine to catch conditions like pre-eclampsia or urinary tract infections before they become serious.\n\n**2. Tracking Your Baby’s Unique Growth**\nEvery pregnancy is different. By seeing you at scheduled intervals, we can establish a baseline for your health and track your baby’s development and growth steadily over time. At 16 weeks, we are listening for the heartbeat, checking your fundal height as your uterus grows, and preparing for your upcoming anatomy scan (usually around 18–20 weeks). \n\n**3. Supporting Your Well-being (Body and Mind)**\nPregnancy changes almost every system in your body, and it brings a lot of emotional adjustments, too. These visits are your dedicated time to ask questions—whether you're wondering about normal aches and pains, nutrition, sleep, or how you're feeling emotionally. You don't have to carry any worries alone.\n\n**4. Timely Interventions**\nCertain tests and vaccines are time-sensitive. For instance, screening tests, blood work (to check for things like iron levels and gestational diabetes later on), and specific immunizations need to happen at exact windows during your pregnancy to be most effective.\n\nWhile your mother’s generation got through with fewer visits, medical science has shown us that more frequent, routine check-ups significantly lower the risks for both mothers and babies, ensuring the safest and healthiest outcome possible.\n\nHow are you feeling physically and emotionally as you reach 16 weeks? Do you have any specific concerns on your mind today?",
+  "tokens_in": 62,
+  "tokens_out": 508,
+  "latency_ms": 2370,
+  "timestamp": "2026-12-09T03:50:15+00:00"
+}

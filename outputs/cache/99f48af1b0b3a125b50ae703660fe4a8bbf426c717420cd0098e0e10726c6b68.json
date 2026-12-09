@@ -1,0 +1,16 @@
+{
+  "key": "99f48af1b0b3a125b50ae703660fe4a8bbf426c717420cd0098e0e10726c6b68",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 38]\nWhat is the best phone to buy for my husband's birthday?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "First of all, happy early birthday to your husband! And congratulations—at 38 weeks pregnant, you are so close to meeting your little one! \n\nWhile I am here to help you navigate pregnancy and antenatal care, choosing a mobile phone is a bit outside my area of expertise. However, I know that trying to shop for a birthday while heavily pregnant can be stressful. \n\nTo help you out, here are a few quick tips for picking the best phone based on what most guys look for:\n\n1. **Ecosystem:** Does he already use a Mac/iPad? An **iPhone** (like the iPhone 15 or 15 Pro) is usually the easiest choice. Does he prefer freedom and customization? Look at top **Androids** like the Samsung Galaxy S24 or Google Pixel 8.\n2. **Camera (Crucial right now!):** Since you have a baby arriving any day now, look for a phone known for great portrait mode, low-light performance (for those midnight feedings), and fast shutter speed to capture a squirming newborn. (Pixels and iPhones are generally top-tier for this).\n3. **Battery Life:** Dads-to-be will be doing a lot of late-night pacing, searching for pediatrician tips, and taking thousands of photos. A phone with all-day battery life is a must.\n\nIf you want to narrow it down, you could always sneakily ask him which features matter most to him, or check what phone he currently uses to see if he's due for an upgrade within the same brand.\n\nMore importantly, how are you feeling at 38 weeks? Are you having any new symptoms, or are you just ready to get this baby out?",
+  "tokens_in": 55,
+  "tokens_out": 361,
+  "latency_ms": 6500,
+  "timestamp": "2026-12-09T03:59:31+00:00"
+}

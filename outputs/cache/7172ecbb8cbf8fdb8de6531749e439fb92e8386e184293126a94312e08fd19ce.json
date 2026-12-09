@@ -1,0 +1,16 @@
+{
+  "key": "7172ecbb8cbf8fdb8de6531749e439fb92e8386e184293126a94312e08fd19ce",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 6]\nI just found out I'm pregnant. When should I start going to the clinic?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Congratulations on your pregnancy! It is wonderful to connect with you. \n\nAs a midwife/community health worker, my best advice is: **You should schedule your first antenatal care (ANC) visit as soon as possible, ideally within the first 8 to 12 weeks of pregnancy.** \n\nSince you are currently at 6 weeks, right now is the perfect time to reach out to your local clinic, health center, or midwife to book your initial booking visit. \n\nHere is why starting early—even in the first trimester—is so important for you and your baby:\n\n* **Health and Baseline Assessment:** We will check your overall health, review your medical and family history, and calculate your estimated due date accurately.\n* **Essential Blood Tests:** Early tests help us check your blood type, iron levels (to screen for anemia), and screen for infections like HIV, syphilis, and others, so we can manage them safely if needed.\n* **Vitamins and Supplements:** We can start you on crucial supplements like **folic acid** right away, which is vital in these early weeks to prevent neural tube defects (brain and spinal cord issues). \n* **Support and Questions:** The first trimester can bring a lot of emotions, fatigue, and physical symptoms like nausea. Your early visits are a safe space to ask questions and get guidance on nutrition, safe medications, and managing morning sickness.\n\n**What you can do right now:**\n1. Call your local clinic or healthcare provider to schedule your first appointment.\n2. Continue taking a prenatal vitamin with folic acid if you have one.\n3. Avoid alcohol, smoking, and recreational drugs, and check with a pharmacist or doctor before taking any new medications.\n4. Seek urgent medical attention right away if you experience severe lower abdominal pain or heavy vaginal bleeding.\n\nHow are you feeling so far? Do you have any questions or concerns about booking your first visit?",
+  "tokens_in": 61,
+  "tokens_out": 396,
+  "latency_ms": 1727,
+  "timestamp": "2026-12-09T03:50:10+00:00"
+}

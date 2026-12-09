@@ -1,0 +1,16 @@
+{
+  "key": "cd2bda06603c8dee7e3900803241e2b4bd5b2d414eac5450f9db887515d84225",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 25]\nShould I get the tetanus injection during this pregnancy? I had one before.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! It is wonderful that you are engaging so proactively with your antenatal care. \n\nTo answer your question directly: **Yes, you should receive the tetanus toxoid (or Tdap) vaccine during this pregnancy**, even if you have had one previously. \n\nHere is the clinical rationale and the key points to share with the expectant mother:\n\n### 1. Why is it needed if she has had one before?\n* **Waning Immunity:** Immunity from previous tetanus vaccinations decreases over time. \n* **Neonatal Tetanus Prevention:** The primary goal of administering this vaccine during pregnancy is to prevent **neonatal tetanus**, a fatal condition caused by bacterial spores entering through the umbilical stump during or shortly after delivery. When the pregnant woman is vaccinated, she develops antibodies that actively cross the placenta, providing passive immunity to the newborn during the first crucial weeks of life before their own routine immunizations begin.\n* **Maternal Protection:** It also protects the mother from infection, particularly around the time of delivery.\n\n### 2. What is the preferred vaccine?\n* **Tdap (Tetanus, Diphtheria, and Pertussis)** is the globally recommended vaccine during pregnancy. \n* In addition to tetanus and diphtheria, Tdap protects against **pertussis (whooping cough)**. Whooping cough can be devastating—and even fatal—for newborns. Vaccinating the mother passes on critical pertussis antibodies to the baby.\n\n### 3. Timing\n* At **25 weeks pregnant**, she is in the ideal window for administration. \n* Current guidelines generally recommend administering the Tdap vaccine between **27 and 36 weeks** of gestation (ideally earlier in this window) to maximize the transfer of antibodies to the fetus before birth. However, it can be given anytime from 20 weeks onward if needed (for example, if she has an injury with a tetanus-prone wound).\n\n### 4. Safety\n* The vaccine is safe for both the pregnant person and the developing fetus. It contains inactivated bacteria, so it cannot cause the diseases it prevents.\n* Common, mild side effects include soreness, redness, or swelling at the injection site, and occasionally a low-grade fever or mild fatigue.\n\n### Recommended Action for the Health Worker:\n* **Review her immunization card** if available to check the date of her last tetanus shot and ensure she is on the correct schedule for her national guidelines.\n* **Reassure her** that repeating the vaccine during pregnancy is standard, safe, and necessary for her baby's protection.\n* **Administer the Tdap vaccine** (or schedule it for the next few weeks, ideally aiming for the 27–36 week window) and document it clearly in her antenatal record.",
+  "tokens_in": 59,
+  "tokens_out": 580,
+  "latency_ms": 2862,
+  "timestamp": "2026-12-09T03:54:35+00:00"
+}

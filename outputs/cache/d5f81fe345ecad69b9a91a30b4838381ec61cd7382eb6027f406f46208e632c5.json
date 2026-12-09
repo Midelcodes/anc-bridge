@@ -1,0 +1,16 @@
+{
+  "key": "d5f81fe345ecad69b9a91a30b4838381ec61cd7382eb6027f406f46208e632c5",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 12]\nCan I take paracetamol for a toothache?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Yes, at 12 weeks pregnant, **paracetamol is generally considered the safest first-line pain reliever** for mild to moderate pain like a toothache, provided it is taken correctly. \n\nHere is what you need to know and share with your patients:\n\n### Key Guidance for Practice:\n* **Dosage:** Always advise following the standard adult dosage (typically 500mg–1000mg every 4 to 6 hours as needed, not exceeding 4g in a 24-hour period) and using it for the shortest possible duration.\n* **Avoid NSAIDs:** Remind patients to avoid Non-Steroidal Anti-Inflammatory Drugs (NSAIDs) such as ibuprofen, aspirin, and naproxen, especially during the first and third trimesters, unless explicitly prescribed by a physician.\n* **Treat the Cause, Not Just the Symptom:** A toothache during pregnancy can indicate a cavity, infection, or gum issue (such as pregnancy gingivitis). Dental infections can pose risks to pregnancy if left untreated.\n* **Dental Care is Safe:** Reassure the patient that routine dental check-ups, cleanings, and necessary treatments (like fillings or root canals) are safe during pregnancy—ideally during the second trimester, but urgent care can be done at any time. Local anesthetics containing epinephrine are also safe.\n\n**Next Steps for the Patient:**\n1. Use paracetamol for temporary relief of the pain.\n2. Schedule an appointment with a dentist as soon as possible to diagnose and treat the underlying cause of the toothache.\n3. Inform the dentist that she is 12 weeks pregnant.",
+  "tokens_in": 54,
+  "tokens_out": 344,
+  "latency_ms": 1823,
+  "timestamp": "2026-12-09T03:58:24+00:00"
+}

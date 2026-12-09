@@ -1,0 +1,16 @@
+{
+  "key": "2d16cd123ff1c024e553179275df2bbcbc01e46aedc3b8efc3f2e38b9a2f1688",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 35]\nThis headache has refused to go since morning, even after paracetamol, and my eyes are not seeing clearly.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**Please call your midwife, maternity triage, or GP right away.** \n\nAt 35 weeks of pregnancy, a persistent headache combined with changes in your vision (such as blurring, flashing lights, or spots) are symptoms that need to be checked promptly. \n\nThese signs can sometimes be related to a condition called pre-eclampsia, which causes high blood pressure in pregnancy and requires medical evaluation to keep both you and your baby safe. \n\n**What you should do right now:**\n* Contact your maternity unit or healthcare provider immediately. Tell them you are 35 weeks pregnant and experiencing a headache that isn't helped by paracetamol, along with vision changes.\n* Do not wait to see if it improves on its own. \n\nHow are you feeling right now? If you are unable to reach your healthcare provider, please go to your nearest hospital emergency department.",
+  "tokens_in": 63,
+  "tokens_out": 179,
+  "latency_ms": 1164,
+  "timestamp": "2026-12-09T03:55:02+00:00"
+}

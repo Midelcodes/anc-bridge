@@ -1,0 +1,16 @@
+{
+  "key": "130d280c182d1c9a7e6cc65443ac9f0a3bd22bdc5250f6a06747d69536b63570",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 34]\nThe chemist said my blood pressure is high. Is it pre-eclampsia?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello. I hear your concern, and it is completely understandable that hearing your blood pressure is high at 34 weeks makes you worry about pre-eclampsia. Let’s look at what this means and what your next steps should be.\n\n### Is it pre-eclampsia?\nA single high blood pressure reading at a pharmacy **does not** automatically mean you have pre-eclampsia. \n\nPre-eclampsia is a specific pregnancy-related condition diagnosed when a woman has **new-onset high blood pressure** (usually 140/90 mmHg or higher) **plus** other specific signs—most commonly protein in the urine, or other laboratory or clinical findings (such as severe headaches, changes in vision, or upper right abdominal pain). \n\nWhile high blood pressure is a key component, pre-eclampsia requires a formal medical evaluation to diagnose. At 34 weeks, it is vital that we take any high reading seriously and investigate it promptly.\n\n### What You Should Do Right Now\nPlease **contact your maternity unit, midwife, or obstetrician immediately** to let them know about the reading you got at the chemist. \n\n* **Do not wait** for your next scheduled appointment. \n* Call ahead to let them know you are coming in so they can prepare for your arrival.\n* Rest quietly if you can while you make arrangements to be seen.\n\n### Red Flag Symptoms to Watch For\nBecause you are 34 weeks pregnant, it is very important to monitor how you are feeling. Please **seek urgent medical care immediately** (go to labor and delivery or the nearest emergency department) if you experience any of the following warning signs:\n\n* A severe headache that does not go away with simple pain relief (like Tylenol/paracetamol)\n* Sudden changes in your vision (such as blurriness, flashing lights, or blind spots)\n* Pain in your upper right abdomen or just below your ribs\n* Sudden swelling in your face, hands, or feet\n* Feeling generally unwell, nauseous, or vomiting suddenly\n* **Any changes in your baby's movements** (if the baby is moving less than usual, this always warrants an immediate check)\n\nPlease make that call to your care provider right away so they can properly check your blood pressure, test your urine, and ensure both you and your baby are safe.",
+  "tokens_in": 59,
+  "tokens_out": 484,
+  "latency_ms": 12719,
+  "timestamp": "2026-12-09T03:57:44+00:00"
+}

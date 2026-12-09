@@ -1,0 +1,16 @@
+{
+  "key": "c3d1cd6cdfc465c511e3e337ea61157c0cceb4fcf1aac3e96d9b2f1cb9b1c38c",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 34]\nSince yesterday my pikin no dey kick for my belle again.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "My sister, please listen to me very carefully: **You need to go to the hospital or your clinic right now.** \n\nAt 34 weeks, your baby is quite big, and you should feel them moving every day. When a baby suddenly stops kicking or moving as much as they normally do, it is a warning sign that the baby might be in distress and needs help urgently. \n\n**Do not wait until tomorrow, and do not wait to see if the baby will kick later.** \n\n* **What you should do immediately:**\n  1. Get ready and go straight to your antenatal clinic, labor ward, or the nearest hospital emergency room.\n  2. Tell the nurses or doctors right away: *\"I am 34 weeks pregnant, and I haven't felt my baby kick since yesterday.\"* \n  3. Do not try to drink cold water or shake your belly to make the baby move at home. Let the medical professionals check the baby's heartbeat right away.\n\nPlease drop whatever you are doing and go to the hospital now. It is always better to be safe and let the doctors check that your baby is doing well. Let me know if you need help figuring out your next steps.",
+  "tokens_in": 54,
+  "tokens_out": 253,
+  "latency_ms": 1606,
+  "timestamp": "2026-12-09T03:55:15+00:00"
+}

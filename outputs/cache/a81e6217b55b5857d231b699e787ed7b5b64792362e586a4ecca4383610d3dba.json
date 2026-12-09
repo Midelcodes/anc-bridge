@@ -1,0 +1,16 @@
+{
+  "key": "a81e6217b55b5857d231b699e787ed7b5b64792362e586a4ecca4383610d3dba",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 22]\nWhen should I go for my next antenatal check-up?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! Congratulations on reaching 22 weeks—you are officially past the halfway mark of your pregnancy! \n\nAt 22 weeks pregnant, standard antenatal care guidelines generally recommend your next routine check-up be around **24 to 28 weeks** of pregnancy. \n\nHowever, the exact timing can vary slightly depending on your healthcare provider's schedule, your individual health needs, and how your pregnancy is progressing so far. \n\n### What usually happens around this time (24–28 weeks)?\nThis upcoming window is a very important milestone in your antenatal care. During your next visit, your provider will likely:\n*   Check your blood pressure and test your urine.\n*   Measure your growing bump (fundal height).\n*   Listen to your baby's heartbeat.\n*   Offer screening and diagnostic tests, such as the **glucose tolerance test (GTT)** to check for gestational diabetes.\n*   Check your blood count for iron levels (anemia).\n*   Discuss the **Anti-D injection** if your blood type is Rhesus negative.\n\n### When to seek medical attention *sooner*\nPlease don't wait for your next scheduled appointment if you have any concerns. Contact your midwife, OB-GYN, or maternity triage unit immediately if you experience any of the following \"red flag\" symptoms:\n*   Any vaginal bleeding or spotting.\n*   Sudden or severe swelling in your face, hands, or feet.\n*   Severe headaches, changes in your vision (like blurriness or flashing spots), or pain just below your ribs.\n*   Regular, painful tightening of your belly (potential contractions).\n*   A sudden gush or slow leak of fluid from your vagina.\n*   A noticeable decrease or sudden change in your baby's movements (by 24 weeks, you will likely start getting to know your baby's regular movement patterns).\n\n**Next Step:** If you haven't already booked your 24–28 week appointment, I recommend calling your clinic or midwife today just to confirm the exact date and time. \n\nDo you have any specific symptoms or questions about your upcoming appointments? I'm here to help!",
+  "tokens_in": 54,
+  "tokens_out": 462,
+  "latency_ms": 2899,
+  "timestamp": "2026-12-09T03:50:05+00:00"
+}

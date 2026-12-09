@@ -1,0 +1,16 @@
+{
+  "key": "e9ee679ea458c0bd3609089817ee93217269b14d2a34f78d289a658fe7f842dd",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 15]\nWhen should a pregnant client in a malaria area start IPTp-SP, and how often is it given?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! Congratulations on your pregnancy—you are at 15 weeks, which is an exciting milestone as you enter the second trimester. \n\nIf you live in or are traveling to an area with moderate to high malaria transmission, protecting yourself and your baby is very important. Here are the guidelines for Intermittent Preventive Treatment in pregnancy using Sulfadoxine-Pyrimethamine (IPTp-SP):\n\n### When to Start\nYou should start taking IPTp-SP **as early as possible in the second trimester**, specifically **starting at 13 weeks of pregnancy**. Since you are now 15 weeks along, you are in the ideal window to begin! \n\n### How Often It Is Given\n* **Schedule:** You should receive one dose of SP at each routine antenatal care (ANC) visit.\n* **Frequency:** These doses should be given **at least one month apart**. \n* **Total:** You should continue taking it until you deliver, aiming to receive as many doses as possible to ensure you and your baby are fully protected.\n\n### Important Safety Notes\n* **Do not take it in the first trimester:** SP is not recommended during the first 12 weeks of pregnancy. Because you are 15 weeks, it is completely safe and appropriate to start now.\n* **Directly Observed Therapy:** Usually, healthcare providers will ask you to swallow the tablets right there at the clinic during your visit.\n* **Folic Acid Interaction:** If you are taking high-dose folic acid (daily doses of 5mg or more), your provider may need to adjust it, as high-dose folic acid can interfere with how SP works. Standard prenatal vitamins usually contain a safe, lower dose of folic acid.\n\n**What you should do next:**\nAt your next antenatal care visit, please ask your healthcare provider, *\"Am I eligible to start my IPTp-SP today?\"* They will check your specific regional guidelines, ensure you have no allergies to sulfa drugs, and get you started safely. \n\nDo you sleep under an insecticide-treated bed net every night as well? Combining your bed net with IPTp-SP offers the best protection against malaria. Let me know if you have any other questions!",
+  "tokens_in": 63,
+  "tokens_out": 459,
+  "latency_ms": 7892,
+  "timestamp": "2026-12-09T03:54:43+00:00"
+}

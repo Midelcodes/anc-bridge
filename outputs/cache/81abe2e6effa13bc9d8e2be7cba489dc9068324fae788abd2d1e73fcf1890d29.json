@@ -1,0 +1,16 @@
+{
+  "key": "81abe2e6effa13bc9d8e2be7cba489dc9068324fae788abd2d1e73fcf1890d29",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 34]\nThe chemist said my blood pressure is high. Is it pre-eclampsia?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "It is completely understandable that you are worried about this, especially at 34 weeks. \n\n**Not necessarily, but it does need to be checked right away.** \n\nHigh blood pressure (hypertension) can happen for several reasons during pregnancy. Sometimes it is \"gestational hypertension\" (high blood pressure without other signs), and sometimes it can be a sign of **pre-eclampsia**, which is a more serious condition that affects both you and your baby. \n\nBecause you are 34 weeks along, any high blood pressure reading needs to be evaluated promptly by your midwife, OB/GYN, or maternity triage unit. \n\n### What You Should Do Right Now\nPlease contact your pregnancy care provider, midwife, or maternity assessment unit **immediately**. Tell them:\n* That a chemist/pharmacist checked your blood pressure and found it was high.\n* That you are 34 weeks pregnant.\n* If you are having any symptoms (see below).\n\nDo not wait for your next scheduled appointment. \n\n### Symptoms to Watch For\nPre-eclampsia involves high blood pressure along with signs that other organs (like your liver or kidneys) are affected. Please call your doctor or go to the hospital **immediately** if you notice any of the following \"red flag\" symptoms:\n\n* A severe headache that does not go away with paracetamol\n* Changes in your vision (such as blurring, flashing lights, or spots before your eyes)\n* Sudden swelling in your face, hands, or feet\n* Severe pain just below your ribs\n* Feeling generally unwell, nauseous, or vomiting suddenly\n* Feeling like something is \"not right\"\n\n### A Reassuring Note\nIt is very common for blood pressure to fluctuate, and taking it at a pharmacy can sometimes result in a falsely high reading due to rushing or stress. However, healthcare providers always take high blood pressure seriously in the third trimester to keep both you and your baby safe. \n\nPlease reach out to your care team now so they can take an accurate reading and give you the reassurance or care you need.",
+  "tokens_in": 56,
+  "tokens_out": 428,
+  "latency_ms": 7814,
+  "timestamp": "2026-12-09T03:57:31+00:00"
+}

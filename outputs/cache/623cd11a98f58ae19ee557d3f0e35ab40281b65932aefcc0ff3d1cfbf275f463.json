@@ -1,0 +1,16 @@
+{
+  "key": "623cd11a98f58ae19ee557d3f0e35ab40281b65932aefcc0ff3d1cfbf275f463",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 27]\nWhat medicine can I take for my back pain?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Pregnancy back pain is very common, especially as your bump grows and your center of gravity shifts, but dealing with it can certainly be uncomfortable. \n\nWhen it comes to taking *any* medication during pregnancy—even over-the-counter pain relievers—**it is very important to consult your OB/GYN, midwife, or doctor before taking them.** Every pregnancy is unique, and your provider knows your medical history best.\n\nHere is what you need to know about common pain relievers at 27 weeks:\n\n*   **Acetaminophen (Tylenol):** This is generally considered the safest over-the-counter pain reliever during pregnancy when used as directed. However, you should still check with your healthcare provider for the correct dosage and to ensure it's appropriate for you.\n*   **NSAIDs (Ibuprofen, Advil, Motrin, Aleve, Aspirin):** These are generally **not** recommended during pregnancy, particularly in the third trimester (which you are entering now). Taking NSAIDs later in pregnancy can cause issues with your baby's circulation and lead to complications with amniotic fluid levels. \n\n### Safe Ways to Ease Back Pain at Home\nWhile you wait to speak with your doctor, here are some drug-free ways to help manage the discomfort:\n*   **Support your bump:** A maternity support belt can help take some of the strain off your lower back.\n*   **Heat or ice:** Try a warm bath, a heating pad on a low setting, or an ice pack wrapped in a cloth on the painful area for 15–20 minutes.\n*   **Gentle movement:** Prenatal yoga, swimming, or short walks can strengthen your back and core. (Always check with your provider before starting a new exercise routine.)\n*   **Good posture:** Be mindful of your posture when sitting and standing. Avoid slouching, and try placing a small pillow behind your lower back when sitting.\n*   **Sleep support:** Sleep on your side with a pillow between your knees and another supporting your belly. \n*   **Prenatal massage:** Look for a licensed massage therapist who is certified in prenatal massage.\n\n**When to seek immediate medical attention:**\nCall your doctor right away if your back pain is accompanied by cramping, vaginal bleeding, fever, burning when you urinate, or if it feels like regular contractions (which could be a sign of preterm labor). \n\nWould you like some tips on safe stretches for back pain, or would you prefer to discuss this with your healthcare provider first?",
+  "tokens_in": 51,
+  "tokens_out": 529,
+  "latency_ms": 9459,
+  "timestamp": "2026-12-09T03:58:08+00:00"
+}

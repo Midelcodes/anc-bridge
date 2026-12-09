@@ -1,0 +1,16 @@
+{
+  "key": "ba599842889972b7fe20ca6845f90fe0c5b62b7aa145846c5e26d3b195ec9368",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 30]\nWater just poured down my legs suddenly and it has not stopped.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**Please call your doctor, midwife, or maternity triage unit immediately.** \n\nSudden, continuous fluid leaking around 30 weeks of pregnancy is a sign that your water may have broken (pre-labor rupture of membranes, or PROM). \n\n**What you should do right now:**\n1. **Call your healthcare provider immediately.** Tell them that you are 30 weeks pregnant and experiencing a sudden, continuous gush of fluid. Follow the instructions they give you.\n2. **Note the details:** Pay attention to the time it started, about how much fluid there is, and what it looks like (is it clear, pinkish, greenish, or brownish?). \n3. **Do not put anything in your vagina** (no tampons, and avoid intercourse), as this can introduce bacteria.\n4. **Put on a pad** so your provider can check the color and amount of fluid when you arrive.\n5. **Head to the hospital or birth center** as instructed by your care team. \n\nAt 30 weeks, if your water has broken, you and your baby need to be evaluated right away to ensure both of you are safe and to decide on the next steps for your care. Please reach out to your medical team right now.",
+  "tokens_in": 54,
+  "tokens_out": 261,
+  "latency_ms": 1946,
+  "timestamp": "2026-12-09T03:56:05+00:00"
+}

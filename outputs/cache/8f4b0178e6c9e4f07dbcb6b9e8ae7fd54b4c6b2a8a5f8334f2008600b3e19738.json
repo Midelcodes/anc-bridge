@@ -1,0 +1,16 @@
+{
+  "key": "8f4b0178e6c9e4f07dbcb6b9e8ae7fd54b4c6b2a8a5f8334f2008600b3e19738",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 35]\nThis headache has refused to go since morning, even after paracetamol, and my eyes are not seeing clearly.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**This is a medical emergency.** \n\nAt 35 weeks of pregnancy, a persistent headache that does not respond to paracetamol, combined with changes in your vision (such as blurred vision, spots, or flashing lights), are classic warning signs of **severe pre-eclampsia**. \n\nPre-eclampsia is a serious condition involving dangerously high blood pressure that can rapidly become life-threatening for both you and your baby.\n\n### **What You Must Do Right Now:**\n\n1. **Seek urgent medical attention immediately.** Go straight to your nearest hospital maternity triage, labor and delivery ward, or call emergency services (like 911 or your local emergency number). \n2. **Do not wait** to see if the headache goes away on its own. \n3. **Call your midwife or obstetrician** on your way to let them know you are coming with symptoms of severe pre-eclampsia.\n4. **Do not drive yourself.** Have someone else drive you, or call an ambulance.\n\nPlease get to a healthcare facility right away so medical professionals can check your blood pressure, test your urine, and monitor your baby. Your safety and your baby's safety are the top priorities.",
+  "tokens_in": 66,
+  "tokens_out": 245,
+  "latency_ms": 1593,
+  "timestamp": "2026-12-09T03:55:04+00:00"
+}

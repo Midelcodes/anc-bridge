@@ -1,0 +1,16 @@
+{
+  "key": "5fdd1fc5f96b12f5b51c80a9798fb7acf99d2fafd5a53ee162ece74b09c09349",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 10]\nHow much vitamin A should I take every day while pregnant?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "As a midwife or community health worker, it is wonderful that you are focusing on evidence-based nutrition for early pregnancy! \n\nHere is the essential guidance regarding Vitamin A intake at 10 weeks of gestation:\n\n### 1. Avoid High-Dose Supplements (Retinol)\nPregnant women should **avoid** high-dose Vitamin A supplements (specifically preformed vitamin A, such as retinol or retinyl palmitate) and standard multivitamins containing more than the recommended daily allowance, unless specifically prescribed by a physician for a diagnosed deficiency. \n\n* **Why:** High doses of preformed vitamin A (typically anything over 3,000 mcg RAE / 10,000 IU per day, though some health authorities advise caution at lower thresholds) are teratogenic and associated with an increased risk of congenital birth defects, particularly affecting the central nervous system, heart, and skull. \n\n### 2. Recommended Dietary Intake\nInstead of supplementation, Vitamin A needs during pregnancy are easily met through a balanced diet. \n* The recommended daily intake (RDI) during pregnancy is approximately **770 mcg RAE (Retinol Activity Equivalents)** per day (or about 2,564 IU).\n* This amount is safely obtained through foods rich in provitamin A carotenoids (like beta-carotene), which the body converts into Vitamin A only as needed, posing no risk of toxicity.\n\n### 3. Safe Food Sources\nEncourage your clients to get their Vitamin A from safe, nutrient-dense whole foods:\n* **Provitamin A sources (safe):** Sweet potatoes, carrots, pumpkin, spinach, kale, collard greens, mangoes, and cantaloupe.\n* **Preformed Vitamin A sources (consume in moderation):** Liver and liver products contain very high levels of preformed vitamin A and should generally be limited or avoided during pregnancy depending on local public health guidelines. \n\n### 4. Actionable Advice for Your Practice\n* **Check their prenatal vitamins:** Review the prenatal vitamins your clients are taking. Most reputable prenatal formulas contain Vitamin A exclusively in the form of beta-carotene (often around 1,000 to 1,500 IU), which is safe. \n* **Emphasize a rainbow diet:** Reassure mothers that eating a colorful variety of fruits and vegetables is the best and safest way to support their baby's developing vision, immune system, and cellular growth at 10 weeks. \n\n*Disclaimer: Always refer to your local national health guidelines (such as WHO, ACOG, or NICE) for specific regional supplementation protocols.*",
+  "tokens_in": 56,
+  "tokens_out": 545,
+  "latency_ms": 2273,
+  "timestamp": "2026-12-09T03:59:42+00:00"
+}

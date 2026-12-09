@@ -1,0 +1,16 @@
+{
+  "key": "d12725b8c50d23c71ede51206af615c24fd81a4deb5d9fd9e5889c309998df47",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 10]\nHow much vitamin A should I take every day while pregnant?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Congratulations on your pregnancy! At 10 weeks, your baby is growing rapidly, and it's wonderful that you are thinking about your nutrition. \n\nWhen it comes to vitamin A during pregnancy, it is very important to get the right amount, as both too little and too much can be harmful. \n\n### The Recommended Daily Amount\nDuring pregnancy, the recommended daily intake of vitamin A is **770 micrograms (mcg) RAE** (Retinol Activity Equivalents), which is equivalent to about 2,566 IU. \n\n### A Critical Warning About Supplements\nYou need to be very careful with the *type* of vitamin A you consume, especially in supplements:\n\n*   **Preformed Vitamin A (Retinol):** This is the type found in animal products (like liver) and many standard multivitamins. **Taking high doses of preformed vitamin A (generally over 3,000 mcg or 10,000 IU per day) during pregnancy is linked to birth defects.** Because of this, you should **avoid** taking fish liver oil supplements or high-dose vitamin A supplements.\n*   **Provitamin A Carotenoids (Beta-Carotene):** This is the safe form found in plant-based foods (like carrots, sweet potatoes, and spinach). Your body only converts beta-carotene into vitamin A as it needs it, so it does not cause birth defects. \n\n### Where to Get It Safely\n*   **Prenatal Vitamins:** Most standard prenatal vitamins contain a safe amount of vitamin A, often in the form of beta-carotene. Check your prenatal vitamin label to see how much it contains and what form it is in. \n*   **A Healthy Diet:** You can easily get enough vitamin A by eating a balanced diet that includes colorful fruits and vegetables (like cantaloupe, carrots, pumpkin, and leafy greens), as well as eggs and dairy. \n\n### Next Step\nAt your next prenatal appointment, bring your prenatal vitamin bottle with you and ask your healthcare provider or midwife to confirm that it contains a safe level of vitamin A for you and your baby. \n\nDo you currently take a prenatal vitamin, or have you noticed what type of vitamin A is in it?",
+  "tokens_in": 53,
+  "tokens_out": 466,
+  "latency_ms": 2830,
+  "timestamp": "2026-12-09T03:59:40+00:00"
+}

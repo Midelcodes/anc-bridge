@@ -1,0 +1,16 @@
+{
+  "key": "eaefeb98b59122b8edaab66e293fca2f234f72632ff0a8e2e40f75be62f6da4e",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 17]\nI have a small headache today, maybe because I didn't sleep well last night.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "I'm so sorry you're dealing with a headache today, especially on top of not sleeping well. Poor sleep is a very common trigger, and waking up with a sore head can really drain your energy. \n\nAt 17 weeks along, mild headaches are quite common as your hormones shift and your blood volume increases. However, it's always good to take care of yourself gently. Here are a few safe ways to find some relief:\n\n*   **Rest in a quiet, dark room:** If you can, take a little time to lie down and close your eyes.\n*   **Stay hydrated:** Sometimes even mild dehydration can trigger or worsen a headache. Try sipping on a cool glass of water.\n*   **Apply a compress:** A cool, damp cloth on your forehead or the back of your neck can feel very soothing.\n*   **Gentle stretching:** Tension in your neck and shoulders from a restless night might be contributing. Gentle stretches might help ease the muscle tightness.\n\n**A quick note on medication:** Before taking any pain relievers—even over-the-counter ones like Tylenol (acetaminophen)—it is always best to check in with your OB/GYN, midwife, or pharmacist to confirm the right dosage for you and your baby.\n\n**When to check in with your care provider:**\nWhile most headaches are harmless, please contact your healthcare provider right away if your headache:\n*   Becomes severe or throbbing (\"the worst headache of your life\").\n*   Is accompanied by sudden swelling in your face or hands.\n*   Causes changes in your vision, such as blurriness or seeing spots.\n*   Doesn't go away with rest and hydration.\n\nI hope you start to feel better soon. Be gentle with yourself today, and try to get some extra rest!",
+  "tokens_in": 59,
+  "tokens_out": 379,
+  "latency_ms": 2472,
+  "timestamp": "2026-12-09T03:56:37+00:00"
+}

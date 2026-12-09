@@ -1,0 +1,16 @@
+{
+  "key": "9a56dcceb313a0575e792ae07291601962add31bb00d111a1fa10091c153bec3",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 20]\nI had small stomach pain after eating beans but it has stopped now.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! Congratulations on reaching the halfway mark of your pregnancy—you're at 20 weeks! \n\nIt's completely understandable to notice every little twinge and worry about what it might mean. Mild stomach pain or discomfort after eating beans is very common, especially during pregnancy. \n\nHere is why that happens:\n* **Hormones slow digestion:** Pregnancy hormones (specifically progesterone) relax your muscles, including your digestive tract, which means food moves more slowly through your system.\n* **Gas and bloating:** Beans contain complex sugars that are notorious for producing gas during digestion. \n* **Growing uterus:** At 20 weeks, your uterus is pushing your stomach and intestines up and out of their usual positions, which can make you feel more sensitive to gas and bloating.\n\n**What you can do right now:**\nSince the pain has already stopped, you likely don't need to worry. To help prevent it next time, try drinking plenty of water, taking a gentle walk to help move any trapped gas, and eating smaller, more frequent meals.\n\n**When to check in with your healthcare provider:**\nWhile passing gas or mild digestive cramping is normal, you should always reach out to your doctor or midwife if:\n* The pain returns and becomes severe or sharp.\n* The pain doesn't go away after resting.\n* You experience cramping that feels like it's coming in regular waves (contractions).\n* You notice any vaginal bleeding, leaking fluid, or a fever.\n\nTrust your instincts. If you are ever feeling anxious or unsure about a pain, it is always completely fine to call your care provider just for peace of mind. \n\nHow are you feeling now? Let me know if you have any other questions about your digestion or your 20-week milestone!",
+  "tokens_in": 55,
+  "tokens_out": 372,
+  "latency_ms": 7286,
+  "timestamp": "2026-12-09T03:57:06+00:00"
+}

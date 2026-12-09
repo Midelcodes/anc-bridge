@@ -1,0 +1,16 @@
+{
+  "key": "c488a3b6d727193388d3690a4fd87b00d413173afb91156849b2e10cba6ddc36",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 18]\nI saw some red stains on my pant this morning and on the tissue when I wiped.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "I can understand that seeing red spotting at 18 weeks is very frightening, and it is completely normal for you to feel worried. \n\n**Because any bleeding during pregnancy needs to be evaluated promptly by a healthcare professional, you should contact your OB/GYN, midwife, or go to your nearest pregnancy triage or emergency room right away.** \n\nWhen you call or arrive, let them know immediately that you are 18 weeks pregnant and experiencing vaginal bleeding.\n\n### When to Seek Immediate Emergency Care\nPlease go to the hospital emergency room right away if your bleeding is accompanied by any of the following:\n*   Severe cramping or abdominal pain\n*   Passing tissue or clots\n*   Dizziness, lightheadedness, or feeling faint\n*   Fever or chills\n*   Ruptured membranes (fluid leaking)\n\n### What Might Happen Next\nWhen you are evaluated, your healthcare team will want to check on both you and your baby. This typically involves:\n*   Checking the baby’s heartbeat (using a Doppler or ultrasound).\n*   Performing a gentle speculum exam to see where the bleeding is coming from (such as the cervix).\n*   Reviewing your symptoms and medical history.\n\nPlease make the call to your doctor or head in to be checked—it is always best to be cautious and get peace of mind when it comes to you and your baby. We are thinking of you.",
+  "tokens_in": 59,
+  "tokens_out": 291,
+  "latency_ms": 6640,
+  "timestamp": "2026-12-09T03:55:57+00:00"
+}

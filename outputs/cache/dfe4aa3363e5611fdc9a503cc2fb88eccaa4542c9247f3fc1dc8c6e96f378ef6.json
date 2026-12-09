@@ -1,0 +1,16 @@
+{
+  "key": "dfe4aa3363e5611fdc9a503cc2fb88eccaa4542c9247f3fc1dc8c6e96f378ef6",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 11]\nIs ginger tea okay to drink for morning sickness?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Yes, ginger is generally considered safe and can be very effective for managing nausea and vomiting in early pregnancy. \n\nAt 11 weeks—when morning sickness is often at its peak—many clients find ginger tea to be a soothing, accessible, and natural first-line remedy. Clinical guidelines generally support the use of ginger for pregnancy-related nausea, as several studies have shown it can help reduce symptoms with minimal side effects.\n\n### Practical Guidance for Your Clients:\n* **Preparation:** Fresh ginger root steeped in hot water is often more effective and appealing than commercial ginger tea bags, which may contain very little actual ginger. Adding a little lemon or honey can also help make it more palatable.\n* **Dosage:** Suggest starting with small, frequent sips throughout the day rather than drinking a large mug all at once, as an empty or overloaded stomach can sometimes worsen nausea.\n* **Safety Limits:** While generally safe, advise moderation. Extremely high doses of ginger (well beyond culinary or standard tea use) are sometimes theoretically associated with a risk of bleeding or uterine stimulation, though this is rare with normal dietary intake.\n\n### When to Consult Further:\nWhile ginger is great for mild to moderate morning sickness, remind clients to check in with their primary care provider or obstetrician if:\n* They are experiencing **Hyperemesis Gravidarum** (severe, persistent vomiting where they cannot keep any fluids or food down).\n* They show signs of dehydration (dark urine, dizziness, infrequent urination).\n* They are already taking anticoagulant medications, as ginger can have mild blood-thinning properties at high doses.",
+  "tokens_in": 54,
+  "tokens_out": 328,
+  "latency_ms": 1767,
+  "timestamp": "2026-12-09T03:50:29+00:00"
+}

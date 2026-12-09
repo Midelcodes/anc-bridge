@@ -1,0 +1,16 @@
+{
+  "key": "75662f284c04fd5282595fd7d36bdc509b4131efaa00eef460a9ab7a9dbf912a",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 11]\nIs ginger tea okay to drink for morning sickness?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Yes, ginger is generally considered safe and is a popular, natural way to help manage morning sickness during pregnancy. Many pregnant women find that it helps settle their stomachs and reduce nausea. \n\nHere are a few quick tips for using ginger safely:\n*   **Keep it moderate:** Enjoying 1 to 2 cups of ginger tea a day, or sucking on ginger candies, is usually fine. Try not to overdo it with very high doses or concentrated ginger supplements without speaking to your healthcare provider first.\n*   **Listen to your body:** If you find that ginger makes your acid reflux or heartburn worse (which is very common in pregnancy), it's best to cut back.\n\nSince you are 11 weeks along—right in the thick of the first trimester—morning sickness can be quite tough. Besides ginger, other helpful strategies include eating small, frequent meals throughout the day, avoiding an empty stomach, and staying well-hydrated with sips of water.\n\nHowever, if your morning sickness is severe—meaning you can't keep any food or fluids down, or you are losing weight—be sure to reach out to your OB/GYN or midwife right away so they can offer more support.\n\nHow have you been feeling otherwise? Are you managing to keep food and fluids down okay?",
+  "tokens_in": 51,
+  "tokens_out": 268,
+  "latency_ms": 1516,
+  "timestamp": "2026-12-09T03:50:27+00:00"
+}

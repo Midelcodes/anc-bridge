@@ -1,0 +1,16 @@
+{
+  "key": "a6c7525693ec14df2f6e43969288d9f4d97d46b8e82784784b448dea2186e83f",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 37]\nWater dey commot for my body and the colour be like green.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**Please go to the hospital or your labour ward right away.** \n\nAt 37 weeks, if your water is leaking and the fluid is **green** or brownish-green, it is an **urgent sign** that you need to be seen by a doctor or midwife immediately. \n\n### Why is this important?\nGreen or brownish fluid usually means that the baby has passed their first stool (called meconium) while still inside the womb. When this happens, it is very important for medical professionals to check on the baby's heart rate and wellbeing to make sure they are safe and not in distress.\n\n### What you should do now:\n1. **Do not wait.** Pack your hospital bag (if it's not already packed) and head straight to your hospital or birth centre.\n2. **Note the time:** Try to remember when the water started breaking and about how much came out, as the medical team will ask you.\n3. **Avoid using tampons** or putting anything inside your vagina.\n\nPlease trust your instincts and get medical help right now. Wishing you and your baby the very best.",
+  "tokens_in": 55,
+  "tokens_out": 233,
+  "latency_ms": 8714,
+  "timestamp": "2026-12-09T03:55:44+00:00"
+}

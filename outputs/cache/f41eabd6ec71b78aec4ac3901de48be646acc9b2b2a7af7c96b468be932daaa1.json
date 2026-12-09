@@ -1,0 +1,16 @@
+{
+  "key": "f41eabd6ec71b78aec4ac3901de48be646acc9b2b2a7af7c96b468be932daaa1",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 29]\nMy stomach is paining me seriously, I can't even stand straight.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "I am so sorry you are experiencing such severe pain. Because you are 29 weeks pregnant and unable to stand straight, **you need to seek medical evaluation right away.** \n\nSevere abdominal pain during the third trimester can sometimes be a sign of a more serious condition that requires immediate attention from your healthcare provider, labor and delivery triage, or the nearest emergency room.\n\n**Please take the following steps right now:**\n\n1. **Call your OB/GYN, midwife, or maternity triage line immediately.** Let them know exactly how severe the pain is and that you cannot stand straight. \n2. **If you cannot reach your doctor, go straight to the nearest hospital emergency room or labor and delivery unit.** Do not try to drive yourself if the pain is severe; have someone else drive you or call for emergency medical help.\n3. **Pay attention to any accompanying symptoms.** Be ready to tell your healthcare provider if you are experiencing:\n   * Regular cramping or tightening (possible contractions)\n   * Vaginal bleeding or spotting\n   * Leaking fluid\n   * Fever or chills\n   * Severe headache, vision changes, or upper right belly pain\n   * A decrease in your baby's movements\n\nPlease prioritize your health and your baby's safety and get checked by a professional right away.",
+  "tokens_in": 57,
+  "tokens_out": 268,
+  "latency_ms": 1197,
+  "timestamp": "2026-12-09T03:55:09+00:00"
+}

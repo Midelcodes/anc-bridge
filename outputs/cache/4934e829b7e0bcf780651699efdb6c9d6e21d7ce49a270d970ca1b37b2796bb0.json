@@ -1,0 +1,16 @@
+{
+  "key": "4934e829b7e0bcf780651699efdb6c9d6e21d7ce49a270d970ca1b37b2796bb0",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 18]\nI saw some red stains on my pant this morning and on the tissue when I wiped.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "*Hello. I understand that seeing any red blood can be very alarming, especially at 18 weeks. Let’s look at what this could mean and what steps you should take right now.*\n\n### 1. Immediate Action Required\nAny bleeding during pregnancy, even spotting, should be evaluated by a healthcare professional to ensure both you and the baby are safe. \n* **Contact your midwife, obstetrician, or maternity triage unit immediately.** Let them know you are 18 weeks pregnant and experiencing red vaginal spotting.\n* If you experience **heavy bleeding** (soaking through a pad in an hour or less), **severe cramping or abdominal pain, dizziness, or passing tissue**, go to the nearest emergency department right away.\n\n### 2. Common Causes of Bleeding at 18 Weeks\nWhile bleeding is always a symptom that needs checking, there are several relatively common and non-harmful reasons it can happen in the second trimester, including:\n* **Cervical changes:** The cervix becomes very sensitive and increases its blood supply during pregnancy. Minor irritation—such as after a pelvic exam or sexual intercourse—can sometimes cause light spotting.\n* **Cervical inflammation or polyps:** Benign growths on the cervix can easily bleed.\n* **Subchorionic hematoma:** A small collection of blood near the placenta that can sometimes discharge later in pregnancy.\n\nHowever, a healthcare provider must perform an assessment (which may include an ultrasound or a speculum exam) to rule out more serious concerns, such as placental issues or early changes in the cervix.\n\n### 3. What to Do While You Wait to Be Seen\n* **Avoid putting anything in the vagina:** Do not use tampons, and avoid sexual intercourse until your provider has evaluated you and given you the green light.\n* **Rest:** Try to take it easy and avoid strenuous activity.\n* **Monitor symptoms:** Take note of the exact color and amount of the bleeding, whether you have any cramping, and when you last felt your baby move (though consistent daily movements are often not felt until a bit later, around 20-24 weeks for first-time parents).\n\n*Please reach out to your care provider right away for guidance tailored to your specific health history.*",
+  "tokens_in": 62,
+  "tokens_out": 465,
+  "latency_ms": 2522,
+  "timestamp": "2026-12-09T03:56:03+00:00"
+}

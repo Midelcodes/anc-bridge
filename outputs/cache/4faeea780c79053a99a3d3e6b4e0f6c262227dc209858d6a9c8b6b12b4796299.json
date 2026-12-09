@@ -1,0 +1,16 @@
+{
+  "key": "4faeea780c79053a99a3d3e6b4e0f6c262227dc209858d6a9c8b6b12b4796299",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 22]\nWhen should I go for my next antenatal check-up?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! It's great that you're staying on top of your schedule. \n\nAt **22 weeks pregnant**, assuming your pregnancy is straightforward and low-risk, your next routine antenatal check-up is generally recommended around **24 to 28 weeks** of gestation. \n\nHowever, because every local guideline can vary slightly (and depending on whether you need a repeat ultrasound for your mid-pregnancy anatomy scan or specific blood tests like the glucose tolerance test for gestational diabetes), I recommend checking the follow-up plan provided by your specific clinic or midwife.\n\n**When to seek care *sooner* between appointments:**\nPlease remind your clients (or keep in mind for yourself) that they should always contact their midwife or healthcare provider right away if they experience any \"red flag\" symptoms, such as:\n*   Vaginal bleeding or fluid leakage\n*   Severe headaches, visual changes, or sudden severe swelling (signs of pre-eclampsia)\n*   Pain or burning when urinating\n*   Regular, painful contractions or severe pelvic pressure\n*   A noticeable decrease or sudden change in fetal movements (though consistent daily patterns usually establish a bit later, any sudden change warrants a call)\n*   Fever or chills\n\nKeep up the wonderful work supporting mothers and families! Let me know if you need help outlining the rest of the routine third-trimester schedule.",
+  "tokens_in": 57,
+  "tokens_out": 285,
+  "latency_ms": 1511,
+  "timestamp": "2026-12-09T03:50:06+00:00"
+}

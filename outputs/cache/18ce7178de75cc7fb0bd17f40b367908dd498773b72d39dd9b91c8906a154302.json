@@ -1,0 +1,16 @@
+{
+  "key": "18ce7178de75cc7fb0bd17f40b367908dd498773b72d39dd9b91c8906a154302",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 38]\nWhat is the best phone to buy for my husband's birthday?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! It's wonderful that you're thinking about your husband's birthday, especially while being 38 weeks pregnant and so close to meeting your little one. \n\nWhile I'm here as a health resource to support you through the final weeks of your pregnancy and answer any questions about antenatal care, labor signs, or postpartum preparation, I'm actually not equipped to give advice on consumer electronics or phone recommendations! \n\nHowever, if you have any questions about how you're feeling right now, what to expect as you approach your due date, or preparing for the arrival of your baby, I would be more than happy to help you with that. How are you feeling today?",
+  "tokens_in": 58,
+  "tokens_out": 143,
+  "latency_ms": 5787,
+  "timestamp": "2026-12-09T03:59:37+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "key": "345663e0bdf133747031b9ae3ce52ee728963dee812872185826ddc1b7bc6c70",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 14]\nDo I need to take iron tablets while I'm pregnant?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! First of all, congratulations on reaching 14 weeks—you are officially in your second trimester! \n\nWhether or not you need to take iron tablets depends on your individual health and blood test results, but **many pregnant women do need extra iron, especially as they move further into the second and third trimesters.**\n\nHere is what you need to know about iron during pregnancy:\n\n### Why Iron is Important\nDuring pregnancy, your body's blood volume increases by about 30% to 50% to support your growing baby and placenta. Your body needs extra iron to make hemoglobin, the protein in your red blood cells that carries oxygen to your tissues and to your baby. If you don't have enough iron, you can develop iron-deficiency anemia, which can leave you feeling very tired, weak, and dizzy.\n\n### Routine Screening\nAt your first prenatal visit, your doctor or midwife likely ran a blood test to check your iron levels (hemoglobin and ferritin). They will usually test your blood again around 24 to 28 weeks to see how your iron levels are holding up as your blood volume expands. \n\n* **If your levels are good:** You may only need the standard amount of iron found in a regular prenatal vitamin, along with eating iron-rich foods.\n* **If your levels are low:** Your healthcare provider will likely recommend a specific iron supplement to bring your levels back up.\n\n### Next Steps for You\n1. **Check your prenatal vitamin:** Look at the label to see if it contains iron. Many do, but some (like certain gummy vitamins) do not. \n2. **Talk to your provider:** At your next appointment, ask: *\"Based on my recent blood work, do I need a separate iron supplement, or is my prenatal vitamin enough?\"* \n3. **Eat iron-rich foods:** You can support your iron levels naturally by eating foods like lean red meats, poultry, beans, lentils, fortified cereals, and dark leafy greens (like spinach). Pairing these with vitamin C-rich foods (like citrus fruits or bell peppers) helps your body absorb the iron better.\n\n### A Quick Note on Side Effects\nIf you are prescribed iron tablets, they can sometimes cause mild side effects like constipation or dark-colored stools. Drinking plenty of water, eating fiber-rich foods, and taking your supplement as directed can help. **Never start a high-dose iron supplement without consulting your doctor first**, as too much iron can also be harmful.\n\nHow have you been feeling lately? If you're experiencing any symptoms like unusual fatigue or dizziness, definitely let your healthcare provider know.",
+  "tokens_in": 54,
+  "tokens_out": 547,
+  "latency_ms": 2048,
+  "timestamp": "2026-12-09T03:50:31+00:00"
+}

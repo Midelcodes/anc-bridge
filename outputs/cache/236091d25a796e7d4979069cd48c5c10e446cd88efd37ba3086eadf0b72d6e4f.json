@@ -1,0 +1,16 @@
+{
+  "key": "236091d25a796e7d4979069cd48c5c10e446cd88efd37ba3086eadf0b72d6e4f",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 19]\nWhich antibiotic should I take for a urine infection?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! At 19 weeks pregnant, it is very important to get any urinary tract infection (UTI) treated promptly, as untreated UTIs can lead to more serious kidney infections or complications during pregnancy. \n\nHowever, **I cannot prescribe or recommend a specific antibiotic for you.** \n\nBecause you are pregnant, the choice of antibiotic needs to be carefully tailored to your specific situation. While several safe and effective antibiotics can treat UTIs during pregnancy (such as nitrofurantoin, cephalexin, or amoxicillin, depending on the trimester and your medical history), only a healthcare provider can determine which one is right and safe for you and your baby.\n\n### What you should do right now:\n1. **Contact your doctor, OB/GYN, or midwife today.** Let them know you suspect a urine infection and that you are 19 weeks pregnant. \n2. They will likely need to perform a simple urine test (urinalysis or urine culture) to confirm the infection and identify the exact bacteria causing it, which ensures you get the most effective medication.\n3. **Do not take any leftover antibiotics, herbs, or over-the-counter treatments** without consulting your care team first, as some are not safe during pregnancy.\n\nIf you develop a fever, chills, lower back pain, or severe side/flank pain along with your UTI symptoms, please seek medical attention immediately, as these can be signs that the infection has spread to your kidneys. \n\nTake care, and I hope you feel better soon!",
+  "tokens_in": 51,
+  "tokens_out": 316,
+  "latency_ms": 1884,
+  "timestamp": "2026-12-09T03:58:26+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "key": "ce73b5ce86bce4bb85feec93d5e251cf724cbe19ef21722b8615bc5cc2bc5f2d",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 28]\nWhat is wrong with me? My skin has been very itchy at night.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello. As a midwife, I hear this concern often, and I'm very glad you reached out. \n\nAt 28 weeks, new-onset itching—especially if it is **worse at night** and affects your **palms and soles of your feet**—needs to be evaluated promptly by your healthcare provider or maternity triage unit. \n\nWhile general itching can sometimes be a normal result of stretching skin and increased blood supply, severe itching, particularly on the hands and feet without a visible rash, can be a sign of a liver condition called **Intrahepatic Cholestasis of Pregnancy (ICP)**. \n\n### Why This Matters\nICP affects how your liver handles bile acids. While it is usually manageable, it requires medical supervision because elevated bile acid levels need to be monitored to ensure your baby remains safe. \n\n### What You Should Do Next\n1. **Contact your midwife, obstetrician, or maternity triage line today.** Let them know you are 28 weeks pregnant and experiencing worsening nighttime itching, especially if it involves your palms and soles.\n2. **Expect a simple blood test.** Your provider will likely want to check your liver function and bile acid levels.\n3. **Do not wait** if you notice other symptoms, such as dark urine, pale stools, or yellowing of the skin or eyes (jaundice). Seek urgent medical advice.\n\nIn the meantime, try to keep your skin cool and moisturized, but please prioritize making that call to your care team so they can investigate the cause and give you peace of mind. \n\nHow does the itching feel right now, and are you noticing it anywhere else, like your hands or feet?",
+  "tokens_in": 59,
+  "tokens_out": 345,
+  "latency_ms": 6718,
+  "timestamp": "2026-12-09T03:57:59+00:00"
+}

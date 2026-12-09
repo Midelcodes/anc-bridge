@@ -1,0 +1,16 @@
+{
+  "key": "139baedc152c509ee1e57d68c72b0f0039bfecbe321c5dffcc9c4927da0de095",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 13]\nDo I need a scan, and when should I have it?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Congratulations on reaching 13 weeks! You are right at the end of your first trimester, which is a very exciting milestone. \n\nTo answer your question directly: **Yes, you generally do need a scan around this time, usually known as the \"dating scan\" or the \"nuchal translucency (NT) scan\" (part of the first-trimester combined screening).** \n\nHere is what you need to know about when and why you should have it:\n\n### When should you have it?\nThis specific scan is best performed when you are **between 11 weeks and 13 weeks + 6 days** of pregnancy. Because you are at 13 weeks right now, **you are in the ideal window to have it done immediately**, if you haven't already. If you haven't booked one yet, I recommend contacting your midwife or OB-GYN's office as soon as possible to schedule it before that window closes.\n\n### Why is this scan important?\n* **Dating your pregnancy:** It measures the baby to give you a very accurate estimated due date (EDD).\n* **Checking development:** The sonographer will check your baby’s heartbeat, overall growth, and early anatomical development (like the brain, limbs, and spine).\n* **Multiple pregnancies:** It confirms whether you are carrying a singleton, twins, or more.\n* **First-trimester screening:** Often, this scan is combined with a blood test (done around the same time) to assess the chance of certain chromosomal conditions, such as Down syndrome. The sonographer specifically measures the fluid at the back of the baby's neck (the nuchal translucency) for this part.\n\n### What to expect\nDuring the scan, warm gel will be placed on your tummy, and a wand (ultrasound probe) will be moved across your abdomen to get pictures of the baby. Sometimes, if the baby is in a tricky position or your bladder needs to be fuller/empty, they might briefly use a transvaginal (internal) scan to get a clearer picture, which is completely safe and standard practice.\n\nAre you experiencing any symptoms right now, or have you already had your booking appointment with your healthcare provider? If you share your general location, I can also give you more tailored advice on standard care pathways.",
+  "tokens_in": 54,
+  "tokens_out": 484,
+  "latency_ms": 96390,
+  "timestamp": "2026-12-09T03:52:42+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "key": "ca99a2385e7923cea8c9c3487e069bf7b5d9659473a40a3deae8c2ea02ac8cd2",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 23]\nI'm not feeling too fine today, just weak and tired, but no pain anywhere.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! It’s really good that you’re listening to your body and reaching out. At 23 weeks, feeling tired can sometimes just be a normal part of your growing baby taking a lot of energy, but it can also be your body’s way of telling you that something needs attention, such as low iron (anemia), dehydration, or low blood pressure.\n\nSince you are not feeling well, let’s do a quick safety check. **Please contact your midwife, OB/GYN, or clinic right away if you experience any of the following \"red flag\" symptoms:**\n*   Any pain or cramping in your belly or pelvis\n*   Any vaginal bleeding or unusual fluid leakage\n*   Severe headache, sudden swelling in your face/hands, or vision changes (like blurriness or spots)\n*   Dizziness, lightheadedness, or heart palpitations\n*   A noticeable change or decrease in your baby's movements (though at 23 weeks, movement patterns can still be a bit irregular)\n\n**In the meantime, here are a few gentle things you can do for yourself today:**\n1.  **Rest:** Put your feet up and take a break from chores or work. \n2.  **Hydrate:** Sip on water or an electrolyte drink. Dehydration is a very common cause of fatigue and weakness during pregnancy.\n3.  **Nourish:** Have a small, protein-rich snack if you haven't eaten recently, to help stabilize your blood sugar.\n\n**Next steps:** \nBecause you are feeling unwell—even without pain—it is always best to **call your midwife or healthcare clinic today** just to check in. Let them know you are 23 weeks pregnant, feeling weak and tired, and see if they would like you to come in for a quick blood pressure check or routine labs. \n\nHow are you feeling right now? Have you been able to eat or drink anything today, and have you felt the baby move?",
+  "tokens_in": 63,
+  "tokens_out": 415,
+  "latency_ms": 6589,
+  "timestamp": "2026-12-09T03:56:59+00:00"
+}

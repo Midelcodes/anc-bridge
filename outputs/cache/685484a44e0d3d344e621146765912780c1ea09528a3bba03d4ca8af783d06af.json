@@ -1,0 +1,16 @@
+{
+  "key": "685484a44e0d3d344e621146765912780c1ea09528a3bba03d4ca8af783d06af",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 25]\nShould I get the tetanus injection during this pregnancy? I had one before.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! First, congratulations on reaching 25 weeks—you are well into your second trimester! \n\nThe short answer is **yes, you generally should receive a tetanus-containing vaccine during this pregnancy**, even if you have had one in the past. \n\nHere is why this is recommended and how it works:\n\n### Protecting Your Baby from Pertussis (Whooping Cough)\nIn most places, the tetanus vaccine given during pregnancy is actually a combination shot called **Tdap** (Tetanus, Diphtheria, and Pertussis). While it protects you against tetanus, the primary reason your healthcare provider recommends it during pregnancy is to protect your baby from **pertussis (whooping cough)**. \n\nWhooping cough can be extremely dangerous—and even life-threatening—for newborns before they are old enough to get their own vaccinations (which usually starts at 2 months of age). \n\n### Why You Need It Again (Even If You've Had One)\n* **Antibody Transfer:** When you get the Tdap shot during pregnancy, your body creates protective antibodies. These antibodies are passed through the placenta to your baby, giving them crucial temporary immunity during their first few vulnerable months of life.\n* **Waning Immunity:** Immunity from a previous tetanus or pertussis shot decreases over time. Getting the vaccine during *this* specific pregnancy ensures that your antibody levels are at their peak right when you are ready to pass them on to your baby.\n\n### Timing is Key\nThe optimal time to receive the Tdap vaccine is **between 27 and 36 weeks** of pregnancy, so you are approaching the ideal window right now! Getting it earlier in this window gives your body plenty of time to build up antibodies and pass them to your baby before birth.\n\n### Next Steps\nEvery pregnancy is unique, and recommendations can vary slightly depending on your personal medical history and local health guidelines. **I strongly encourage you to talk to your OB/GYN, midwife, or primary healthcare provider** at your next appointment to confirm when they would like to administer your vaccine. \n\nDo you have any other questions about vaccines or your upcoming third trimester?",
+  "tokens_in": 56,
+  "tokens_out": 448,
+  "latency_ms": 2210,
+  "timestamp": "2026-12-09T03:54:32+00:00"
+}

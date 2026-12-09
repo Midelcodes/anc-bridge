@@ -1,0 +1,16 @@
+{
+  "key": "f15c0bd8b76c5a3085b628e91aba4602ac114b843efdba481f57d560d10b66d7",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 34]\nSince yesterday my pikin no dey kick for my belle again.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "This is a **medical emergency**. Please **go to your nearest hospital, maternity clinic, or labor ward immediately**. Do not wait to see if the baby moves later. \n\nAs a midwife/community health worker, I must stress how urgent this is. At 34 weeks, a decrease or stoppage in your baby’s movements is often the first sign that the baby is in distress. \n\n**What you need to do right now:**\n1. **Go straight to the hospital or clinic.** Do not wait for an appointment. Tell the staff immediately upon arrival: *\"I am 34 weeks pregnant and I cannot feel my baby kicking.\"*\n2. **Do not rely on home remedies** (like drinking cold water or eating sweet things) to try to make the baby move. You need to be seen by healthcare professionals right away so they can listen to the baby's heartbeat (using a Doppler or CTG machine) and check how the baby is doing.\n\nPlease drop what you are doing and go to the clinic now. We need to check your baby's wellbeing urgently.",
+  "tokens_in": 57,
+  "tokens_out": 225,
+  "latency_ms": 17532,
+  "timestamp": "2026-12-09T03:55:32+00:00"
+}

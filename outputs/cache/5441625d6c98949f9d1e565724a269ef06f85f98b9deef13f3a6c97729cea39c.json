@@ -1,0 +1,16 @@
+{
+  "key": "5441625d6c98949f9d1e565724a269ef06f85f98b9deef13f3a6c97729cea39c",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 26]\nI've been feeling tired and my eyes look pale. Do I have anaemia?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! As a midwife or community health worker, I understand why these symptoms are raising a red flag for you. Feeling unusually tired—beyond normal pregnancy fatigue—combined with pale inner eyelids or nail beds, are classic clinical signs that suggest you may have **anaemia**. \n\n### Why This Happens in Pregnancy\nDuring the second trimester (you are at 26 weeks), your body undergoes a massive expansion in blood volume—your plasma volume increases by about 40–50%, while your red blood cell count also increases, but not quite at the same rate. This is called \"physiological anaemia of pregnancy\" or hemodilution. \n\nHowever, true iron-deficiency anaemia is very common at this stage because your baby is growing rapidly and drawing on your iron stores to build their own blood supply and brain development. \n\n### What You Should Do Next\nWhile pallor and fatigue strongly point toward anaemia, we cannot diagnose it by sight alone. \n\n1. **Contact your midwife, doctor, or clinic:** Let them know about your symptoms. They will likely order a **Full Blood Count (FBC)** or a simple hemoglobin test to check your iron levels.\n2. **Review your supplements:** Check if you are currently taking your prenatal vitamins, specifically looking at the iron content. \n3. **Do not start high-dose iron supplements without testing:** While you likely need iron, it's important to confirm the diagnosis first so your healthcare provider can prescribe the correct dose. \n\n### Supporting Your Iron Levels Through Nutrition\nWhile waiting to speak with your healthcare provider, you can support your body by eating iron-rich foods:\n* **Heme iron (easily absorbed):** Lean red meats, poultry, and fish.\n* **Non-heme iron (plant-based):** Lentils, beans, spinach, fortified cereals, and pumpkin seeds.\n* **Boost absorption:** Pair plant-based iron sources with **Vitamin C** (such as orange juice, bell peppers, tomatoes, or lemon squeezed over your food).\n* **Inhibit absorption:** Try to avoid drinking tea or coffee with your meals, as the tannins can block iron absorption.\n\nPlease reach out to your antenatal care provider this week to get your levels checked. Taking care of your iron levels now will help boost your energy and ensure you and your baby are well-prepared for the third trimester and birth!",
+  "tokens_in": 61,
+  "tokens_out": 492,
+  "latency_ms": 2159,
+  "timestamp": "2026-12-09T03:57:24+00:00"
+}

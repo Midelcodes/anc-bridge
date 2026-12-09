@@ -1,0 +1,16 @@
+{
+  "key": "82b310bb97fe8e10779880b12134f6a0c0e3b9e2c488e2b4672337f0b0fa102b",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 36]\nI've reached 36 weeks. Do I still need to keep going for check-ups?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Congratulations on reaching 36 weeks! You are so close to meeting your little one. \n\nTo answer your question directly: **Yes, check-ups are more important than ever right now.** \n\nAt this stage in your pregnancy, your routine appointments will actually become **more frequent**. Typically, healthcare providers will want to see you every week from 36 weeks until you give birth. \n\nHere is why these final appointments are so crucial for both you and your baby:\n\n* **Monitoring Baby's Growth and Position:** Your doctor or midwife will check your baby's size and make sure they are in the best position for birth (usually head-down).\n* **Checking Your Blood Pressure:** It is vital to keep a close eye on your blood pressure weekly to screen for conditions like pre-eclampsia, which can develop late in pregnancy.\n* **Tracking Baby's Wellbeing:** They will continue to monitor your baby's heartbeat and check in on your baby's movements.\n* **Preparing for Labor:** These visits are the perfect time to discuss your birth plan, talk about signs of labor, address any anxieties you might have, and discuss pain management options.\n* **GBS Screening:** Around 36 to 37 weeks, you may be offered a simple swab test for Group B Strep (GBS), a common bacterium that is easily treated during labor to protect your baby.\n\nI know that traveling to appointments when you are 36 weeks pregnant can feel exhausting and uncomfortable, but these regular check-ups are one of the best ways to ensure a safe and healthy finish to your pregnancy. \n\nIs there anything specific about your upcoming appointments or how you are feeling that is on your mind?",
+  "tokens_in": 62,
+  "tokens_out": 354,
+  "latency_ms": 1650,
+  "timestamp": "2026-12-09T03:50:17+00:00"
+}

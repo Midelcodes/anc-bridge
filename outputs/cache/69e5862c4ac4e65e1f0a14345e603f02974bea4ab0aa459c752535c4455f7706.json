@@ -1,0 +1,16 @@
+{
+  "key": "69e5862c4ac4e65e1f0a14345e603f02974bea4ab0aa459c752535c4455f7706",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 8]\nHow much folic acid should I be taking each day?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "For a patient who is 8 weeks pregnant, the standard recommendation is **400 micrograms (mcg)** of folic acid daily. This is crucial during the first trimester to help prevent neural tube defects, such as spina bifida, while the baby's brain and spinal cord are developing. \n\nHowever, because you may have specific health history or risk factors that change this dosage (such as a history of neural tube defects, diabetes, a BMI in a higher range, or taking certain medications like anti-seizure drugs), it is always best to confirm your exact dosage with your OB/GYN, midwife, or primary care provider at your first antenatal visit.",
+  "tokens_in": 54,
+  "tokens_out": 138,
+  "latency_ms": 1034,
+  "timestamp": "2026-12-09T03:50:36+00:00"
+}

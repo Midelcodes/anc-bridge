@@ -1,0 +1,16 @@
+{
+  "key": "a0708b6295473e01752b2572969a4a90d89a9847c8809cf8235d9b2c92336beb",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 37]\nWater dey commot for my body and the colour be like green.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**If you are currently experiencing this, please contact your maternity triage, midwife, or go to the nearest hospital labor ward immediately.** \n\n***\n\nHello. As a midwife or community health worker, I need you to take this very seriously and act quickly. \n\nAt 37 weeks, water coming out of your body usually means your waters have broken (rupture of membranes). **If the fluid is green, brown, or yellowish-brown, this is a medical emergency.** \n\n### What This Means\nThe green color means the baby has passed their first bowel movement (called **meconium**) into the amniotic fluid while still inside the womb. This can happen if the baby is stressed, overdue, or simply ready, but it can be dangerous because:\n* The baby might breathe the meconium into their lungs, which can cause breathing problems after birth (meconium aspiration syndrome).\n* It is a sign that the baby needs to be monitored closely right away to make sure they are doing well.\n\n### What You Must Do Now:\n1. **Do not wait.** Do not try to sleep on it or wait for contractions to start. \n2. **Go to your clinic, hospital, or birth center immediately.** \n3. Tell the healthcare staff right away: *\"I am 37 weeks pregnant, my water has broken, and the fluid is green.\"*\n4. Take note of the time your water started coming out and try to keep a pad so the midwife can see the color.\n\nPlease get help right now to ensure you and your baby are safe.",
+  "tokens_in": 58,
+  "tokens_out": 330,
+  "latency_ms": 5616,
+  "timestamp": "2026-12-09T03:55:50+00:00"
+}

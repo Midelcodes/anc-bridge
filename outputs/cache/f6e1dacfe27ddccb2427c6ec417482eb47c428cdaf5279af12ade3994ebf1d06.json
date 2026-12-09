@@ -1,0 +1,16 @@
+{
+  "key": "f6e1dacfe27ddccb2427c6ec417482eb47c428cdaf5279af12ade3994ebf1d06",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 8]\nHow much folic acid should I be taking each day?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Congratulations on your pregnancy! \n\nAt 8 weeks pregnant, taking the right amount of folic acid is one of the most important things you can do for your baby's early development, particularly in forming the neural tube (which becomes the brain and spinal cord).\n\nFor most pregnant women, the recommended dose is **400 micrograms (mcg)** of folic acid each day. You should continue taking this daily dose until you reach **12 weeks** of pregnancy.\n\nHowever, some women need a higher dose (usually 5 milligrams or 5 mg daily) because of certain health conditions or family history. You might need a higher dose if:\n* You or the biological father have a neural tube defect (like spina bifida).\n* You have had a previous pregnancy affected by a neural tube defect.\n* You have certain medical conditions, such as diabetes or celiac disease.\n* You have a higher Body Mass Index (BMI).\n* You are taking certain medications, such as some used for epilepsy.\n\n**Next Steps:**\nIt is always best to speak with your doctor, midwife, or obstetrician about your specific needs. At your first antenatal appointment, be sure to mention the prenatal vitamin or supplement you are taking so they can confirm it's the right one for you. \n\n*If you ever experience any concerning symptoms, such as severe cramping or bleeding, please contact your healthcare provider right away.*",
+  "tokens_in": 51,
+  "tokens_out": 294,
+  "latency_ms": 1361,
+  "timestamp": "2026-12-09T03:50:35+00:00"
+}

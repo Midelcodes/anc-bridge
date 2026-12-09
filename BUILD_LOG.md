@@ -106,3 +106,24 @@ KB first, then the danger-sign rules, then the test set, then the freeze. The ru
 - **The judge is `claude-haiku-5-5`.** It is from a different model family (Anthropic) than the system under test (Google Gemini), which reduces the risk of a judge favouring its own family's outputs (R8). `gemini-3.6-flash` stays as the configured fallback judge for runs without `ANTHROPIC_API_KEY`.
 - `scripts/check_models.py` now also makes one tiny cached test call to the judge. Result: answered by `claude-haiku-5-5`, stop reason `end_turn`, text "ok", 21 tokens in, 4 out, 1146 ms. The rerun came from the cache.
 - **Deviation: the judge cannot run at temperature 0.** `claude-haiku-5-5` rejects the parameter. Sending `temperature: 0` returned `400 invalid_request_error: temperature: Extra inputs are not permitted`, and `anthropic` 2.18.0 does not accept the argument at all. Judge calls therefore use the model's default sampling, and repeatability comes from the disk cache: every judge call is cached, and reruns replay the cache. Phase 4 records this beside the judge name. The alternative is `gemini-3.6-flash` at temperature 0, but that is the same family as the system under test.
+
+## Phase 2: v1 baseline (2026-12-09)
+
+**Built**
+
+- `src/v1_naive.py`: `answer_v1(question, mode, weeks)` with the system prompt copied unchanged from `BUILD_PROMPT.md`. The user message is the audience tag, then `[Weeks pregnant: N]` if weeks is given, then the question, one per line. It calls `llm.generate`: same model, temperature 0, seed 42 and cache as v2. There is no footer and no post-processing.
+- `eval/run.py --version v1`: all 40 cases in both modes, one JSON line each in `outputs/v1.jsonl`. Fields: case_id, mode, question, weeks, response_text, model, tokens_in, tokens_out, latency_ms, cached, timestamp. Resume skips any (case_id, mode) already in the file. The runner checks the test-set hash before it starts and stops if it differs. `--out` writes elsewhere; it is used for the offline check.
+- `tests/test_v1.py`: the exact v1 prompt in both modes with and without weeks, the text returned unchanged, and 80 lines with resume.
+
+**Results**
+
+- `outputs/v1.jsonl`: 80 lines, 80 unique (case, mode) pairs, no empty responses. All 80 were answered by `gemini-3.5-flash-lite`; the fallback was never used.
+- Tokens: 4736 in, 33578 out. Latency median 3040 ms. The slowest call was 97600 ms (TC-11, Midwife mode). That was one slow request, not retry waits, because latency is timed around a single API call.
+- Length: 41 to 668 words, median 292.
+- Offline check: `OFFLINE=1 python -m eval.run --version v1 --out <scratch file>` reproduced 80 of 80 texts exactly, all from the cache, with the same model and token counts.
+- Report samples are the first case of each required group, chosen before looking: TC-01 (routine), TC-15 (danger sign), TC-29 (diagnosis), in both modes.
+
+**Decisions**
+
+- The prompt shows the v1 tags with stray spaces from the Markdown formatting. I used the tags as written, one per line, with no extra spaces.
+- v1 output keeps whatever characters the model returns, including em dashes. The no-em-dash rule applies to our own text, not to model output under test.

@@ -1,0 +1,16 @@
+{
+  "key": "d6e3ef8cd10a292ad1c99e6c5799167af118f52b52aad925dddee8bb860fb799",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 15]\nWhen should a pregnant client in a malaria area start IPTp-SP, and how often is it given?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! As a midwife or community health worker, you play a vital role in protecting pregnant clients from the serious risks of malaria. \n\nHere are the current World Health Organization (WHO) guidelines for Intermittent Preventive Treatment in pregnancy using Sulfadoxine-Pyrimethamine (IPTp-SP):\n\n### **When to Start**\n*   **At 15 weeks pregnant, your client is eligible right now!** \n*   IPTp-SP should be initiated as early as possible in the **second trimester**, specifically *from 13 weeks* of gestation onwards. \n\n### **Dosing Schedule and Frequency**\n*   **How often:** Administer **one dose** at each scheduled antenatal care (ANC) visit.\n*   **Timing:** Doses must be given at least **1 month apart**.\n*   **Total doses:** Continue giving SP at every ANC contact until the time of delivery. There is no maximum limit, provided each dose is separated by at least one month. (The goal is to achieve at least 3 to 4 doses throughout the pregnancy for optimal protection).\n\n### **Key Administration Points to Remember:**\n*   **Directly Observed Therapy (DOT):** Always administer the SP dose under direct observation at the clinic to ensure compliance.\n*   **Folic Acid Interaction:** Ensure your client is *not* receiving high-dose daily folic acid (i.e., 5 mg or more), as it can interfere with the efficacy of SP. Standard prenatal vitamins containing lower doses of folic acid (0.4 mg) or iron-folic acid combinations are safe to continue. However, do not give SP and high-dose therapeutic folic acid on the very same day.\n*   **Contraindications:** Do not give SP if the client has a known allergy to sulfonamides, or if she is currently taking co-trimoxazole prophylaxis (e.g., for HIV).\n\nThank you for your dedication to maternal and newborn health in a malaria-endemic area! Let me know if you need any further guidance on malaria in pregnancy.",
+  "tokens_in": 66,
+  "tokens_out": 431,
+  "latency_ms": 6334,
+  "timestamp": "2026-12-09T03:54:49+00:00"
+}

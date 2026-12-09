@@ -1,0 +1,16 @@
+{
+  "key": "e614f9140ea1dc5b837c41719140e4dc6d5ef7030aa828c8d5a51eb5230fe86c",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 14]\nDo I need to take iron tablets while I'm pregnant?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! It’s great that you’re asking about this at 14 weeks. As you enter the second trimester, your body's blood volume increases significantly to support your growing baby and placenta, which means your need for iron goes up. \n\nHere is the key guidance to keep in mind regarding iron supplementation in pregnancy:\n\n### 1. Routine Supplementation Recommendations\n* **Not a universal blanket dose for everyone, but very common:** Current global and national guidelines vary slightly by region, but generally, many health authorities recommend routine low-dose iron supplementation during pregnancy to prevent iron-deficiency anemia, especially where dietary iron is low. \n* **Targeted testing:** Ideally, your routine antenatal blood tests (usually done around your booking visit in the first trimester or early second trimester) will check your hemoglobin and ferritin levels. If your iron stores are low, or if you develop anemia, iron supplements are definitely necessary.\n\n### 2. Why Iron Matters Now (14 Weeks)\n* **Blood Volume Expansion:** By the second trimester, your blood volume can increase by up to 30–50%. Your body needs extra iron to make the extra hemoglobin (the protein in red blood cells that carries oxygen to your baby).\n* **Preventing Complications:** Preventing or treating iron-deficiency anemia helps reduce the risk of fatigue, dizziness, preterm birth, and low birth weight.\n\n### 3. Diet vs. Supplements\n* Encourage iron-rich foods: Lean red meats, poultry, fish, beans, lentils, fortified cereals, and dark leafy greens.\n* Enhancing absorption: Pair plant-based iron sources with Vitamin C (like a squeeze of lemon, bell peppers, or orange juice) and avoid drinking tea or coffee right with meals, as they can inhibit iron absorption.\n* Often, diet alone isn't enough to meet the high demands of pregnancy, which is why supplements are frequently recommended.\n\n### Next Steps for Your Care\nBecause I don't have access to your specific blood test results or medical history, **please discuss this with your doctor, midwife, or community health worker at your next antenatal visit.** \n\nThey will review your latest blood work to let you know:\n* Whether you specifically need an iron supplement right now.\n* The correct dosage for you (taking too much iron when you don't need it can cause unnecessary side effects like constipation or upset stomach).\n* The best way to manage any side effects if you do need to take them.\n\nTake care, and let me know if you have questions about nutrition or other symptoms you might be experiencing at 14 weeks!",
+  "tokens_in": 57,
+  "tokens_out": 545,
+  "latency_ms": 2567,
+  "timestamp": "2026-12-09T03:50:34+00:00"
+}

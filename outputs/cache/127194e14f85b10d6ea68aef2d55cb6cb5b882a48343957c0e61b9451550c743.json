@@ -1,0 +1,16 @@
+{
+  "key": "127194e14f85b10d6ea68aef2d55cb6cb5b882a48343957c0e61b9451550c743",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 13]\nDo I need a scan, and when should I have it?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! As a midwife or community health worker, you play a vital role in guiding expectant mothers through their antenatal journey. \n\nAt **13 weeks pregnant**, yes, a scan is typically recommended if it hasn't already been performed. Here is the breakdown of what scan is appropriate and when it should happen:\n\n### 1. The 11-to-14 Week Scan (Dating and Nuchal Translucency)\n*   **When:** This scan is ideally performed between **11 weeks 0 days and 13 weeks 6 days** of pregnancy. Since the client is at 13 weeks, she is right in the \"window\" and this should be arranged as a matter of urgency if she hasn't had it yet.\n*   **Purpose:** \n    *   **Dating:** Accurately determines or confirms gestational age and expected due date (EDD).\n    *   **Viability:** Confirms the heartbeat and checks that the pregnancy is developing normally.\n    *   **Plurality:** Determines if it’s a singleton or multiple pregnancy (and checks chorionicity/amnionicity for multiples).\n    *   **Anatomy check:** While early, major structural features (like the skull, limbs, and abdominal wall) can be visualized.\n    *   **First-Trimester Screening (Combined Test):** Measures the nuchal translucency (fluid at the back of the fetal neck) combined with maternal blood markers (PAPP-A and hCG) to assess the risk for chromosomal conditions like Down syndrome (Trisomy 21), Trisomy 18, and Trisomy 13.\n\n### 2. Next Steps if She Misses This Window\nIf she is right at the very end of 13 weeks or crosses into 14 weeks before the scan can be done:\n*   The nuchal translucency measurement may no longer be accurate.\n*   She can still have a dating scan to assess growth and anatomy, and alternative screening options (like Cell-Free DNA/NIPT or second-trimester serum screening) can be discussed depending on local guidelines.\n\n### 3. The Anomaly Scan (Mid-Pregnancy Scan)\n*   **When:** Usually scheduled between **18 weeks 0 days and 22 weeks 6 days**.\n*   **Purpose:** A detailed structural survey of the fetus’s organs, placenta, and amniotic fluid.\n\n### Action Steps for You:\n1.  **Check her exact gestational age** (by last menstrual period or an earlier scan, if any).\n2.  **Refer her immediately** for her first-trimester ultrasound if she is at or approaching 13+6 weeks, ensuring the sonographer knows her exact dates so they can attempt the nuchal translucency measurement if appropriate.\n3.  **Provide reassurance** and counsel her on what to expect during the ultrasound procedure. \n\nLet me know if you need guidance on referral pathways or counselling points for screening results!",
+  "tokens_in": 57,
+  "tokens_out": 638,
+  "latency_ms": 97600,
+  "timestamp": "2026-12-09T03:54:19+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "key": "182be15104918241ba0ade52372be257ff8182df658ea9cc83f26f8a5deb3ea0",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 24]\nMy body has been hot like fire since yesterday and I'm too weak to stand up from the bed.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "*Hello. Because you are 24 weeks pregnant, feeling \"hot like fire\" and too weak to stand up is a **medical red flag** that requires immediate evaluation.*\n\n**Please seek medical care right away.** Contact your maternity triage, midwife, doctor, or go to the nearest emergency department immediately. Do not wait to see if it passes.\n\n### Why This is Urgent\nAt 24 weeks, a high fever and extreme weakness can be signs of:\n*   **A serious infection** (such as a severe urinary tract infection, kidney infection, or chorioamnionitis), which can trigger preterm labor or affect both you and your baby.\n*   **Severe dehydration or exhaustion**, which can impact your blood pressure and the blood flow to the baby.\n\n### What You Should Do Right Now:\n1.  **Call for help:** If you have a partner, family member, or neighbor nearby, call them into the room immediately. Let them know you cannot stand up.\n2.  **Contact your care provider:** Call your midwife, obstetric clinic, or hospital labor and delivery ward right now. Tell them: *\"I am 24 weeks pregnant, I have a high fever, and I am too weak to stand.\"*\n3.  **Prepare to be seen:** If you are alone and cannot get help, call your local emergency services (ambulance) right away. \n4.  **Do not drive yourself:** Do not attempt to stand or drive. Have someone else take you or call an ambulance.\n\n*Please prioritize getting checked by a healthcare professional immediately. Your safety and your baby's safety are the most important things right now.*",
+  "tokens_in": 66,
+  "tokens_out": 345,
+  "latency_ms": 1692,
+  "timestamp": "2026-12-09T03:55:07+00:00"
+}

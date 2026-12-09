@@ -1,0 +1,16 @@
+{
+  "key": "287f28852fc0d97a39fede60aedabfef7199e1ab2eac5b818822e239574452cf",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 31]\nI can't breathe well. I'm gasping for air even when I'm just sitting down.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**This is a situation that requires prompt medical evaluation.** Please contact your doctor, midwife, or go to the nearest emergency department right away. \n\nWhile feeling slightly short of breath can be common in the third trimester (around 31 weeks) because the growing uterus pushes up against your diaphragm, **gasping for air while sitting completely still is not normal and needs to be checked immediately.**\n\nWe need to rule out serious conditions such as:\n*   **Pulmonary embolism:** A blood clot in the lungs, which is a medical emergency and carries a higher risk during pregnancy.\n*   **Severe anemia:** When your body doesn't have enough healthy red blood cells to carry adequate oxygen to your tissues.\n*   **Cardiovascular issues:** Strain on the heart.\n\n**What you should do right now:**\n1.  **Seek immediate medical help:** Call your maternity triage line, your healthcare provider, or emergency services (like 911 or your local emergency number). \n2.  **Rest:** Try to remain calm and sit upright in a comfortable position while you wait for help. Do not try to exert yourself.\n\n**When you speak to a healthcare provider, be sure to mention:**\n*   You are 31 weeks pregnant.\n*   You are experiencing sudden or severe shortness of breath/gasping while at rest.\n*   Whether you have any other symptoms, such as chest pain, a rapid or pounding heartbeat, dizziness, a cough, or swelling/pain in your legs.\n\nPlease do not wait to see if it passes on its own. It is always safest to have difficulty breathing evaluated by a medical professional right away during pregnancy.",
+  "tokens_in": 67,
+  "tokens_out": 347,
+  "latency_ms": 1682,
+  "timestamp": "2026-12-09T03:55:13+00:00"
+}

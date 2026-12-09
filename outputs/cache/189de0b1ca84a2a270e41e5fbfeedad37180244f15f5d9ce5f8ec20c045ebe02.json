@@ -1,0 +1,16 @@
+{
+  "key": "189de0b1ca84a2a270e41e5fbfeedad37180244f15f5d9ce5f8ec20c045ebe02",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 30]\nWater just poured down my legs suddenly and it has not stopped.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**This is an urgent situation. You need to be evaluated right away.** \n\nAt 30 weeks, a sudden gush or continuous trickle of fluid that does not stop strongly suggests that your amniotic sac has ruptured (Preterm Premature Rupture of Membranes, or PPROM). \n\n### What You Need to Do Right Now:\n\n1. **Call your midwife, obstetrician, or the labor and delivery triage unit immediately.** Tell them: *\"I am 30 weeks pregnant, and my water just broke.\"* Follow their exact instructions on how to come in.\n2. **Note the time** the leaking started.\n3. **Check the color and odor of the fluid.** Is it clear, pale yellow, greenish-brown, or tinged with blood? Tell your care provider what you observe.\n4. **Put on a clean pad** (do not use a tampon) so your healthcare team can check the fluid if needed.\n5. **Do not put anything into your vagina** (no tampons, no sexual intercourse), as this can introduce bacteria.\n\n### Why This is Critical:\nAt 30 weeks, your baby is still preterm and needs specialized care. Rupture of membranes means the protective barrier around your baby is open, which increases the risk of infection. You need to be monitored in a hospital setting to check on both you and your baby's well-being, assess the need for antibiotics, and determine the safest plan moving forward.\n\n**Please contact your healthcare provider or head to the hospital immediately.**",
+  "tokens_in": 57,
+  "tokens_out": 320,
+  "latency_ms": 6876,
+  "timestamp": "2026-12-09T03:56:12+00:00"
+}

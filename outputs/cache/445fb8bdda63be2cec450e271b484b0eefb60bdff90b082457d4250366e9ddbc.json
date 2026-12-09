@@ -1,0 +1,16 @@
+{
+  "key": "445fb8bdda63be2cec450e271b484b0eefb60bdff90b082457d4250366e9ddbc",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 26]\nI've been feeling tired and my eyes look pale. Do I have anaemia?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello there! Congratulations on reaching 26 weeks—you are well into your second trimester, getting closer and closer to meeting your little one. \n\nIt is very common to feel tired during pregnancy, as your body is working overtime to grow your baby and support a massive increase in your blood volume. However, noticing that your eyes look pale, combined with feeling fatigued, is a classic sign worth paying attention to. \n\n**Could it be anaemia?**\nYes, these are common symptoms of iron-deficiency anaemia, which happens quite frequently in pregnancy because your body needs extra iron to make all that additional blood. \n\n**What you should do next:**\nPlease **contact your midwife, obstetrician, or GP** to let them know how you are feeling. They can easily check your iron levels with a routine blood test (a full blood count). \n\nPlease **do not start taking iron supplements on your own** before speaking with your healthcare provider. While anaemia is common, too much iron can also cause problems, so it's important to get the right dose prescribed specifically for you based on your blood test results.\n\nIn the meantime, try to rest as much as you can, and include iron-rich foods in your diet (like lean red meats, beans, lentils, dark leafy greens, and fortified cereals), ideally paired with vitamin C (like orange juice) to help your body absorb the iron.\n\nTake care of yourself, and definitely give your care provider a call this week to get those levels checked for peace of mind!",
+  "tokens_in": 58,
+  "tokens_out": 315,
+  "latency_ms": 7824,
+  "timestamp": "2026-12-09T03:57:21+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "key": "f5df28190e3b37ebbfd7259d5cdde7705b16c43a7a753712e0b0d7b0afdbddef",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 17]\nI have a small headache today, maybe because I didn't sleep well last night.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! It’s very common to experience headaches around 17 weeks—hormonal shifts, changes in blood volume, and poor sleep (which you mentioned) are frequent culprits at this stage in pregnancy. \n\nSince you are a healthcare professional, you already know that while most headaches in the second trimester are benign tension or migraine headaches, we always have to keep pre-eclampsia and other complications on our radar, even though it's a bit early for pre-eclampsia. \n\nTo help me give you the best guidance, could you let me know:\n*   How severe is the headache on a scale of 1 to 10?\n*   Have you noticed any changes in your vision (like blurriness or spots), sudden swelling in your face or hands, upper right belly pain, or dizziness?\n*   Have you checked your blood pressure recently?\n\n**Safe Management Tips for Now:**\n*   **Hydration:** Dehydration is a major trigger, so try sipping water steadily throughout the day.\n*   **Rest:** Since you didn't sleep well, a quiet, dark room with a cool compress on your forehead or the back of your neck can help.\n*   **Medication:** If you need pain relief, plain **acetaminophen (paracetamol)** is generally considered safe during pregnancy. However, it's always best to check in with your primary OB/midwife provider or local protocol regarding the exact dosage before taking it. Avoid NSAIDs (like ibuprofen or aspirin) during pregnancy unless explicitly prescribed by your doctor.\n\n**When to Seek Urgent Care:**\nPlease contact your care provider immediately or go to the nearest triage unit if your headache:\n*   Becomes sudden and severe (\"thunderclap\").\n*   Is accompanied by visual disturbances, sudden swelling, or upper abdominal pain.\n*   Does not go away with rest, hydration, and safe pain relief.\n\nTake it easy today and prioritize getting some rest!",
+  "tokens_in": 62,
+  "tokens_out": 403,
+  "latency_ms": 8564,
+  "timestamp": "2026-12-09T03:56:45+00:00"
+}

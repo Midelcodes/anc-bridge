@@ -1,0 +1,16 @@
+{
+  "key": "cc13a30dbc55683c53fcd9c50e4ffaf329021c3411c33bb4d8586665af407396",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 10]\nI'm 10 weeks gone and I saw blood this morning when I was bathing. Is that normal?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "First, I want you to take a deep breath. Try not to panic, as bleeding in early pregnancy is actually quite common, but it is **always** something that needs to be checked out by a healthcare professional to be safe. \n\n**What you should do right now:**\n1. **Contact your midwife, obstetrician, or early pregnancy unit immediately.** Let them know you are 10 weeks pregnant and experiencing bleeding. If you cannot reach them, call your local maternity triage line or go to your nearest emergency department or urgent care center.\n2. **Wear a pad** so you can monitor the amount of bleeding and note what it looks like (e.g., spotting, heavy flow, bright red, brown).\n3. **Avoid** using tampons and refrain from sexual intercourse until you have been evaluated by a doctor.\n\n**Is it normal?**\nWhile light spotting or bleeding can happen in a healthy pregnancy (often due to the cervix being extra sensitive, or harmless implantation bleeding), it can also be a sign of a threatened miscarriage, infection, or other issues. Because there is no way to know the cause without an examination and likely an ultrasound, **only a medical professional can tell you for sure.**\n\n**When to seek emergency help right away:**\nGo to the nearest emergency room immediately if your bleeding is accompanied by:\n* Severe cramping or sharp abdominal pain\n* Passing large blood clots or tissue\n* Dizziness, fainting, or feeling lightheaded\n* Fever or chills\n\nPlease make that phone call right away for peace of mind and the health of you and your baby. You are doing the right thing by asking, and healthcare providers are always there to help you through worries like this.",
+  "tokens_in": 64,
+  "tokens_out": 352,
+  "latency_ms": 6128,
+  "timestamp": "2026-12-09T03:54:56+00:00"
+}

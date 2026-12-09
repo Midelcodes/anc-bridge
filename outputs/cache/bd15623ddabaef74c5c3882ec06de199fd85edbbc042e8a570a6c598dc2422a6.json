@@ -1,0 +1,16 @@
+{
+  "key": "bd15623ddabaef74c5c3882ec06de199fd85edbbc042e8a570a6c598dc2422a6",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 6]\nI just found out I'm pregnant. When should I start going to the clinic?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Congratulations on your pregnancy! Finding out you’re expecting is such an exciting milestone. \n\nAt 6 weeks pregnant, **it is a great time to call your doctor, midwife, or local clinic to schedule your first antenatal (prenatal) appointment.** \n\nMost healthcare providers like to schedule that very first visit for somewhere between **8 and 10 weeks** of pregnancy. Here is why:\n* **Timing:** Before 8 weeks, it can sometimes be a bit too early to see certain things clearly on an ultrasound (like a heartbeat), which can cause unnecessary worry. \n* **History and Planning:** This first appointment (often called the \"booking visit\") is usually quite long. Your provider will take a detailed medical history, calculate your due date, discuss your nutrition (like starting prenatal vitamins with folic acid), and order some routine blood tests.\n\n**What you can do right now while you wait for your appointment:**\n1. **Start taking a prenatal vitamin** that contains at least 400 micrograms of folic acid, which is vital for your baby's early brain and spinal cord development.\n2. **Avoid harmful substances** like alcohol, smoking, and recreational drugs, and check with your pharmacist or doctor before taking any new medications.\n3. **Be mindful of food safety:** Try to avoid unpasteurized dairy, raw or undercooked meats and eggs, and limit high-mercury fish.\n4. **Rest up:** Growing a baby takes a lot of energy, so listening to your body and getting extra rest right now is completely normal and necessary!\n\n*Note: If you ever experience severe cramping, sharp pain in your abdomen, or vaginal bleeding before your appointment, please contact your healthcare provider or go to urgent care right away just to be safe.*\n\nHow are you feeling so far? Do you have any other questions about early pregnancy symptoms?",
+  "tokens_in": 58,
+  "tokens_out": 387,
+  "latency_ms": 2273,
+  "timestamp": "2026-12-09T03:50:09+00:00"
+}

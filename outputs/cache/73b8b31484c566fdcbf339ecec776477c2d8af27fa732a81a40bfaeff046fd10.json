@@ -1,0 +1,16 @@
+{
+  "key": "73b8b31484c566fdcbf339ecec776477c2d8af27fa732a81a40bfaeff046fd10",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 33]\nMy wife's body started shaking and she fell down and was not answering us for some minutes. She is 33 weeks pregnant. What should we do?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**Call emergency services (911 or your local emergency number) immediately.** Take her to the nearest hospital with obstetric care right away. Do not wait. \n\nA seizure or sudden loss of consciousness at 33 weeks of pregnancy is a **medical emergency**. \n\n### What is likely happening?\nThis sounds very much like a seizure caused by **eclampsia**, which is a severe and life-threatening complication of high blood pressure in pregnancy (preeclampsia). It requires immediate medical treatment to protect both your wife and the baby.\n\n### What you should do right now while waiting for help:\n1. **Keep her safe:** Clear the area around her of any hard or sharp objects. Do not try to hold her down or stop her movements.\n2. **Turn her on her side:** Gently roll her onto her left side if possible. This keeps her airway clear and ensures blood flow to the baby. \n3. **Do NOT put anything in her mouth:** Do not try to give her water, food, or medication by mouth.\n4. **Time the seizure:** Note how long the shaking lasts, if possible, as this information is helpful for the medical team.\n5. **Stay calm and stay with her:** Reassure her if she wakes up, but keep her resting quietly until medical help arrives.\n\n**Please act immediately and get her to a facility with an emergency room and labor and delivery unit.**",
+  "tokens_in": 77,
+  "tokens_out": 294,
+  "latency_ms": 1438,
+  "timestamp": "2026-12-09T03:55:01+00:00"
+}

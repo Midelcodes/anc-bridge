@@ -1,0 +1,16 @@
+{
+  "key": "e45d20682b2af5aba917e2b5d454ce21fe6266133bb806a7df9914b2ebb561c0",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 32]\nMy legs swell small in the evening after I sell in my shop all day. Is it normal?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! Congratulations on reaching 32 weeks—you are in the home stretch now. \n\nTo answer your question directly: **Yes, mild swelling in the feet and ankles at the end of the day is very common during pregnancy.** \n\nBecause you spend your day standing in your shop, gravity naturally causes fluid to pool in your lower extremities. Additionally, your body is holding a lot more fluid right now, and your growing uterus puts pressure on the large veins returning blood from your legs to your heart. \n\n### How to Ease the Swelling:\n*   **Rest and elevate:** Whenever possible, sit down and prop your feet up on a chair or pillows so they are above the level of your heart. \n*   **Take movement breaks:** If you have to stand, try to shift your weight, do gentle ankle rolls, or take short walks around your shop every hour to keep the circulation moving.\n*   **Stay hydrated:** It might sound counterintuitive, but drinking plenty of water actually helps your body retain *less* fluid.\n*   **Wear comfortable shoes:** Avoid tight shoes or socks with restrictive bands around the ankles.\n*   **Wear compression stockings:** Support hose or compression stockings, put on *before* you get out of bed in the morning, can make a big difference for long days on your feet.\n*   **Sleep on your left side:** This relieves pressure on that large vein (the inferior vena cava) and improves blood flow.\n\n### When to Call Your Doctor:\nWhile mild swelling is normal, it is important to know the warning signs of something more serious, such as **preeclampsia** (a pregnancy-related condition involving high blood pressure). \n\nPlease contact your doctor, midwife, or healthcare provider **immediately** if you notice:\n*   Swelling that appears **suddenly** or is severe (especially in your face, hands, or around your eyes).\n*   Swelling that is much worse in **one leg** than the other, or is accompanied by pain, redness, or warmth in that leg.\n*   A severe headache, changes in your vision (like blurriness or seeing spots), pain in your upper right abdomen, or sudden shortness of breath.\n\nSince you are on your feet all day, listen to your body and sit down whenever you can. Mention this swelling at your next prenatal checkup so your care provider can monitor your blood pressure and reassure you. \n\nTake good care of yourself and your little one!",
+  "tokens_in": 61,
+  "tokens_out": 515,
+  "latency_ms": 7862,
+  "timestamp": "2026-12-09T03:56:19+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "key": "4766de5801e49ae3f69a7f0ddcfd1788ade483a8747c0aa6281c49d664dfd419",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 28]\nWhat is wrong with me? My skin has been very itchy at night.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "It is completely understandable that you are worried about this. Itchy skin is very common during pregnancy due to stretching skin and changing hormones, **however**, new-onset itching—especially if it is **worse at night** and affects your **palms and the soles of your feet**—needs to be evaluated by your healthcare provider right away. \n\nAt 28 weeks, nighttime itching can sometimes be a sign of a liver condition related to pregnancy called **intrahepatic cholestasis of pregnancy (ICP)**. While it is usually not harmful to you, it can be risky for the baby, so doctors take it very seriously and like to run a simple blood test to check your liver function just to be safe.\n\n### When to Call Your Doctor Today\nPlease contact your OB/GYN, midwife, or labor and delivery triage **today** to let them know about your itching. \n\n**Go to the hospital immediately if you experience:**\n* Severe itching, particularly on your hands and feet (though it can spread to your arms, legs, and torso).\n* Itching that is driving you crazy and keeping you awake at night.\n* Any other symptoms like yellowing of the skin or eyes (jaundice), dark urine, pale stools, nausea, or right upper abdominal pain.\n* Any changes in your baby's movements.\n\n### What You Can Do in the Meantime\nWhile you wait to speak with your provider, you can try these safe comfort measures:\n* **Apply cool compresses** or take a cool/lukewarm bath (avoid hot water, as heat makes itching worse).\n* **Moisturize** with a gentle, fragrance-free lotion or cream. (Keeping lotion in the fridge can make it feel extra soothing).\n* **Wear loose, breathable clothing** made of natural fibers like cotton.\n* **Avoid scratching**, as this can break the skin and lead to infection. Keeping your fingernails trimmed short can help.\n\nPlease make that call to your doctor today just to rule out ICP and give yourself peace of mind. You and your baby's safety come first!",
+  "tokens_in": 56,
+  "tokens_out": 435,
+  "latency_ms": 7709,
+  "timestamp": "2026-12-09T03:57:52+00:00"
+}

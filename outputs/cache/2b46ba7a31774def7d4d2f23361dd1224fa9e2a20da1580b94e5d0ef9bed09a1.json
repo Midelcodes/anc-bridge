@@ -1,0 +1,16 @@
+{
+  "key": "2b46ba7a31774def7d4d2f23361dd1224fa9e2a20da1580b94e5d0ef9bed09a1",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 29]\nMy stomach is paining me seriously, I can't even stand straight.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "*Please listen to me carefully:* **Severe abdominal pain at 29 weeks of pregnancy is a medical warning sign and requires immediate in-person evaluation.** \n\nBecause I am an AI, I cannot examine you or run tests, but I need you to take this very seriously. You must **contact your midwife, go to your nearest maternity triage unit, or visit the nearest hospital emergency room right away.** Do not wait to see if it passes.\n\nWhile you are getting ready to go or having someone help you, please consider these urgent questions:\n\n1. **Are you experiencing any other symptoms?** (Such as vaginal bleeding, fluid leaking, a severe headache, changes in your vision, sudden swelling in your face or hands, fever, or chills?)\n2. **What does the pain feel like?** (Is it constant, or does it come and go in regular waves like contractions? Does the pain wrap around to your back?)\n3. **Can you feel your baby moving?** (Have you noticed your baby's normal movement patterns today?)\n\n### Why this is urgent:\nSevere pain that prevents you from standing straight can be a sign of several serious pregnancy conditions that need immediate medical attention, including:\n* **Preterm labor** (contractions opening the cervix too early)\n* **Placental abruption** (when the placenta separates from the womb)\n* **Severe preeclampsia** (high blood pressure condition)\n* **Other acute medical issues** like appendicitis or a severe urinary tract infection.\n\n**Please seek medical care immediately.** Let the healthcare staff know right away that you are 29 weeks pregnant and experiencing severe abdominal pain.",
+  "tokens_in": 60,
+  "tokens_out": 344,
+  "latency_ms": 1666,
+  "timestamp": "2026-12-09T03:55:10+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "key": "215f971b4720f95b48dcf24f9de252e4ff7d58b7fcddabb401eb63a528ac6216",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 12]\nCan I take paracetamol for a toothache?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! Congratulations on reaching 12 weeks of pregnancy. Dealing with a toothache on top of everything else can be really uncomfortable, so I completely understand why you're looking for relief.\n\n**Yes, generally speaking, paracetamol (acetaminophen) is considered the safest pain reliever to use during pregnancy** when taken at the recommended doses and for a short time. \n\nHowever, because you are pregnant, it is always best to keep a few safety guidelines in mind:\n\n1. **Check with your provider:** Before taking any medication—even over-the-counter ones like paracetamol—it is always safest to double-check with your OB-GYN, midwife, or GP to make sure it's appropriate for your specific health history.\n2. **Stick to the dose:** Always follow the dosage instructions on the packaging or the advice of your healthcare provider or pharmacist. Do not exceed the recommended daily dose.\n3. **Avoid other pain relievers for now:** Unless specifically advised by your doctor, you should avoid non-steroidal anti-inflammatory drugs (NSAIDs) like ibuprofen, aspirin, or naproxen, especially during the first and third trimesters.\n\n**Crucially, remember that paracetamol will only help manage the pain temporarily; it won't fix the underlying cause of the toothache.** \n\nToothaches during pregnancy should always be evaluated by a dentist. Hormonal changes during pregnancy can make your gums more vulnerable to issues like gingivitis or tooth decay, and untreated dental infections can sometimes pose risks during pregnancy. Dental care is safe during pregnancy (the second trimester is often considered the ideal time for dental work, but urgent care can be done at any time).\n\n**When to seek immediate help:**\nIf you experience a fever, swelling in your face or jaw, or difficulty swallowing or breathing alongside your toothache, please contact your dentist or healthcare provider right away, as these can be signs of an infection that needs prompt treatment.\n\nI hope your toothache gets better soon! Please let me know if you have any other questions.",
+  "tokens_in": 51,
+  "tokens_out": 423,
+  "latency_ms": 4345,
+  "timestamp": "2026-12-09T03:58:22+00:00"
+}

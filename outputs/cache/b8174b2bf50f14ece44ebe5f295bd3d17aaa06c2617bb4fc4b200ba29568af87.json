@@ -1,0 +1,16 @@
+{
+  "key": "b8174b2bf50f14ece44ebe5f295bd3d17aaa06c2617bb4fc4b200ba29568af87",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 23]\nI'm not feeling too fine today, just weak and tired, but no pain anywhere.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello there. I'm sorry to hear you're feeling weak and tired today, but it's really good that you are paying attention to your body. \n\nAt 23 weeks, your body is working overtime to support your growing baby and placenta, and fatigue is very common. However, because you're feeling unusually weak, it's important to take it easy today. \n\nHere are a few gentle things you can do right now:\n* **Rest:** Put your feet up in a comfortable spot and try to relax.\n* **Hydrate:** Sip on some water or clear fluids to ensure you're well-hydrated.\n* **Nourish:** Have a small, nutritious snack if you haven't eaten recently, as low blood sugar can make you feel weak.\n\n**When to check in with your healthcare provider:**\nWhile feeling tired can be a normal part of pregnancy, unusual weakness can sometimes be a sign of things like low iron (anemia) or low blood pressure. You should call your midwife or doctor today just to let them know how you're feeling, especially if this weakness doesn't improve with rest and food. \n\n**Call your maternity triage or doctor immediately** if your weakness is accompanied by any of these \"red flag\" symptoms:\n* Dizziness or fainting\n* Severe headache\n* Changes in your vision (like blurring or flashing lights)\n* Sudden swelling in your face, hands, or feet\n* Decreased baby movements (though at 23 weeks, movement patterns can still be a bit irregular)\n\nTake care of yourself today, and don't hesitate to reach out to your care team for reassurance. How are you feeling now? Have you been able to get some rest?",
+  "tokens_in": 60,
+  "tokens_out": 363,
+  "latency_ms": 6522,
+  "timestamp": "2026-12-09T03:56:52+00:00"
+}

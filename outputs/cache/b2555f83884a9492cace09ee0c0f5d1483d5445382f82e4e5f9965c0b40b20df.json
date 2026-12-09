@@ -1,0 +1,16 @@
+{
+  "key": "b2555f83884a9492cace09ee0c0f5d1483d5445382f82e4e5f9965c0b40b20df",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 36]\nI've reached 36 weeks. Do I still need to keep going for check-ups?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "First of all, congratulations on reaching 36 weeks! You are officially in the home stretch. \n\nAs a midwife or health worker supporting you at this stage, my short answer is: **Yes, absolutely. In fact, these final weeks of antenatal care are some of the most important for both you and your baby.**\n\nHere is why keeping your appointments right now is so crucial:\n\n*   **Frequency increases for a reason:** From 36 weeks onward, standard care usually involves seeing your midwife or doctor every week until you give birth. This allows us to closely monitor how your baby is growing and tolerating the final weeks of pregnancy.\n*   **Checking baby's position:** At these visits, we check to see how the baby is lying (head down is what we hope for!) and whether the baby has started moving down into your pelvis (engaging), which is a normal sign of preparation for labor.\n*   **Monitoring your blood pressure and urine:** Pregnancy-induced conditions like pre-eclampsia can develop late in pregnancy, sometimes very quickly. Regular checks are our best way to catch these early and keep you safe.\n*   **Screening and discussions:** Around this time, we also discuss things like Group B Strep (GBS) screening, signs of true labor versus Braxton Hicks, your birth plan, and what to expect when your waters break.\n*   **A chance to ask questions:** As you get closer to your due date, it's completely normal to feel a mix of excitement and anxiety. These appointments are your dedicated time to ask anything on your mind—from pain management options to how to time your contractions.\n\n**When to call us right away (don't wait for your next appointment):**\nPlease remember that your care team is here for you between visits. Contact your clinic, birth center, or midwife immediately if you notice:\n*   A significant decrease or sudden change in your baby's movements.\n*   Persistent or severe headaches, changes in your vision (like blurriness or spots), or sudden swelling in your face and hands (signs of high blood pressure).\n*   Any vaginal bleeding or fluid leaking (possible broken waters).\n*   Regular, painful cramping or contractions.\n\nYou've done an amazing job getting to 36 weeks. Let's finish strong together! Do you have any specific concerns or questions about your upcoming appointments?",
+  "tokens_in": 65,
+  "tokens_out": 497,
+  "latency_ms": 2313,
+  "timestamp": "2026-12-09T03:50:19+00:00"
+}

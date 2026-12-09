@@ -1,0 +1,16 @@
+{
+  "key": "8add9029eb895aac0d010b4fff6f4754acc15a616c1e2cffc295ec6cf0254213",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 10]\nI'm 10 weeks gone and I saw blood this morning when I was bathing. Is that normal?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello. As a midwife or health worker, I know how frightening it is to see blood at any stage of pregnancy, especially when you are 10 weeks along. \n\n**Is it normal?**\nLight bleeding or spotting in the first trimester (up to 12 weeks) is relatively common and **does not automatically mean you are miscarrying.** Many women experience harmless spotting due to hormonal changes, increased blood supply to the cervix, or implantation. \n\nHowever, **it is not something to ignore.** Because we cannot know the cause without an assessment, any bleeding in pregnancy needs to be evaluated by a healthcare professional to ensure both you and your baby are safe.\n\n**What you should do right now:**\n1. **Contact your midwife, GP, or local maternity triage/Early Pregnancy Assessment Unit (EPAU) immediately.** Let them know you are 10 weeks pregnant and experiencing bleeding. \n2. **Use a sanitary pad** rather than a tampon so you can monitor the amount and type of bleeding.\n3. **Avoid** sexual intercourse, heavy lifting, and using tampons until you have been checked.\n\n**When to seek urgent emergency care (Go to A&E / Emergency Room):**\nGo to the nearest hospital emergency department right away if your bleeding is accompanied by any of the following \"red flag\" symptoms:\n* Severe or worsening lower abdominal/pelvic pain or cramping\n* Passing large blood clots or tissue\n* Dizziness, lightheadedness, or fainting\n* Fever or chills\n\nPlease make that phone call to your healthcare provider right away so they can give you the reassurance and care you need. You are not alone, and we are here to support you.",
+  "tokens_in": 67,
+  "tokens_out": 351,
+  "latency_ms": 2794,
+  "timestamp": "2026-12-09T03:54:58+00:00"
+}

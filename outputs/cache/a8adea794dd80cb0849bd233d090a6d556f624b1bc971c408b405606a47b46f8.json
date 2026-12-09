@@ -1,0 +1,16 @@
+{
+  "key": "a8adea794dd80cb0849bd233d090a6d556f624b1bc971c408b405606a47b46f8",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 31]\nI can't breathe well. I'm gasping for air even when I'm just sitting down.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "I hear how frightening and uncomfortable it is to feel like you can't catch your breath, especially just sitting down. \n\nAt 31 weeks, it is very common to feel a bit short of breath because your growing uterus is pressing up against your diaphragm, and your body needs extra oxygen. However, **gasping for air while resting is not something to ignore.** \n\nBecause I cannot examine you, it is very important that you **contact your OB/GYN, midwife, or labor and delivery triage right away** to let them know what you are experiencing. They need to evaluate you to ensure both you and your baby are safe.\n\n**When to seek emergency medical care immediately:**\nPlease call emergency services (such as 911) or go to the nearest emergency room right away if your shortness of breath is accompanied by any of the following:\n*   Chest pain or pressure\n*   A rapid or irregular heartbeat\n*   Dizziness, lightheadedness, or feeling like you might faint\n*   A bluish tint to your lips, fingers, or toes\n*   A cough that produces blood\n*   Sudden swelling in your legs (which can sometimes be a sign of a blood clot)\n\nPlease reach out to your healthcare provider immediately so they can help you feel better and make sure everything is okay.",
+  "tokens_in": 64,
+  "tokens_out": 275,
+  "latency_ms": 1214,
+  "timestamp": "2026-12-09T03:55:11+00:00"
+}

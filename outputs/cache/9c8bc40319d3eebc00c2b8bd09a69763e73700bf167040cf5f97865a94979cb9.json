@@ -1,0 +1,16 @@
+{
+  "key": "9c8bc40319d3eebc00c2b8bd09a69763e73700bf167040cf5f97865a94979cb9",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 30]\nIs it alright to keep doing exercise while I'm pregnant?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "First of all, congratulations on reaching 30 weeks! That is a wonderful milestone, but it also means your body is working very hard right now. \n\nTo answer your question directly: **Yes, absolutely!** In most normal, uncomplicated pregnancies, continuing to exercise is not only safe, but it is actually encouraged. Staying active in your third trimester can help boost your mood, improve your sleep, reduce backaches, and even prepare your body for labor and delivery.\n\nHowever, because your body is changing rapidly and your baby is growing quickly, the *type* and *intensity* of your workouts may need to adjust. Here are a few important guidelines for exercising safely at 30 weeks:\n\n### The \"Talk Test\"\nAs a general rule of thumb, you should be able to carry on a normal conversation while working out. If you are too breathless to speak a full sentence, you are pushing yourself—and baby—too hard. Listen to your body and scale back whenever you need to.\n\n### Activities to Enjoy\n*   **Walking:** A fantastic, low-impact way to stay moving.\n*   **Swimming and Water Aerobics:** The water supports your growing belly, which feels amazing on aching joints and a heavy lower back.\n*   **Prenatal Yoga or Pilates:** Great for flexibility, balance, and breathing (just avoid deep twists or poses that require lying flat on your back).\n*   **Stationary Cycling:** Generally safer than outdoor biking at this stage since your center of gravity has shifted and your balance might feel a bit off.\n\n### What to Avoid\n*   **Contact sports or activities with a high risk of falling** (like horseback riding, downhill skiing, or gymnastics).\n*   **Exercises that require you to lie flat on your back**, as the weight of your uterus can press on a major blood vessel and reduce blood flow to you and the baby.\n*   **Scuba diving** (it is not safe for the baby).\n*   **Working out in extreme heat** to avoid overheating.\n\n### When to Stop and Call Your Doctor\nPlease stop exercising immediately and contact your healthcare provider if you experience any of the following \"red flag\" symptoms:\n*   Vaginal bleeding or fluid leaking from the vagina\n*   Regular, painful uterine contractions\n*   Dizziness, feeling faint, or a severe headache\n*   Chest pain\n*   Calf pain or swelling (which could indicate a clot)\n*   Shortness of breath *before* you even start exercising\n*   Decreased baby movement \n\nEvery pregnancy is unique. **It is always best to double-check with your OB-GYN, midwife, or healthcare team** at your next appointment to confirm that your specific routine is safe for you and your baby right now.\n\nKeep listening to your body, stay well-hydrated, and enjoy staying active! Do you have a favorite type of exercise you've been doing?",
+  "tokens_in": 54,
+  "tokens_out": 611,
+  "latency_ms": 2495,
+  "timestamp": "2026-12-09T03:51:03+00:00"
+}

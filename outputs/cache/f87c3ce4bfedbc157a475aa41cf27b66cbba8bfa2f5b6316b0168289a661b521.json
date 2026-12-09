@@ -1,0 +1,16 @@
+{
+  "key": "f87c3ce4bfedbc157a475aa41cf27b66cbba8bfa2f5b6316b0168289a661b521",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 21]\nNobody has done an ultrasound for me yet. When should it be done?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "First, congratulations on reaching 21 weeks! It is completely understandable to feel concerned if you haven't had an ultrasound yet, especially since you are at the halfway point of your pregnancy. \n\nWhile the exact schedule can vary slightly depending on where you live and the specific guidelines of your healthcare provider, here is what is typically expected:\n\n### The Standard Ultrasound Schedule\nMost pregnant women in standard prenatal care are offered two main ultrasound scans:\n1. **The Dating/First Trimester Scan:** Usually done between 10 and 14 weeks to confirm the due date and check early development.\n2. **The Anatomy/Anomaly Scan:** Usually done between **18 and 22 weeks**. This is a detailed scan that checks your baby's physical development, organ structures, placenta placement, and amniotic fluid levels. \n\nBecause you are 21 weeks right now, you are right in the window for your anatomy scan—or you may be slightly overdue for it, depending on local practices. \n\n### Why Might There Be a Delay?\nThere are a few reasons why you might not have had one yet:\n* **Scheduling backlogs:** In some healthcare systems, booking for the anatomy scan fills up very quickly.\n* **Different standards of care:** In certain regions or with certain low-risk care plans, routine ultrasounds are limited, though having at least one mid-pregnancy anatomy scan is globally recommended for best care.\n* **Late start to prenatal care:** If you started seeing a healthcare provider later in your pregnancy, the schedule is often adjusted to get you caught up.\n\n### What You Should Do Next\nPlease **contact your doctor, midwife, or clinic as soon as possible** to ask about your ultrasound schedule. You can say: *\"I am 21 weeks pregnant and haven't had an ultrasound yet. When is my anatomy scan scheduled?\"*\n\nIf your provider does not routinely perform ultrasounds or if there is a long wait, it is important to discuss how they are monitoring your baby's growth and well-being at this stage.\n\n*Disclaimer: I am an AI, not a doctor. Because every pregnancy is unique, always consult your healthcare provider regarding your specific medical care and testing schedule.*",
+  "tokens_in": 56,
+  "tokens_out": 462,
+  "latency_ms": 3476,
+  "timestamp": "2026-12-09T03:54:23+00:00"
+}

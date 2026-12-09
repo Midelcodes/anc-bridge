@@ -1,0 +1,16 @@
+{
+  "key": "c16a868442516072c5d0cdff78fe504f519bfe4c07138bc6c9a86ecdaab6d720",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 24]\nMy body has been hot like fire since yesterday and I'm too weak to stand up from the bed.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "I am so sorry you are feeling this way. Being 24 weeks pregnant and dealing with a high fever and severe weakness must be very frightening and exhausting. \n\n**Because you are pregnant and experiencing these symptoms, you need to contact your healthcare provider, OB/GYN, or go to the nearest urgent care or emergency room right away.** \n\nHigh body temperatures during pregnancy can sometimes indicate an underlying infection that requires medical attention to keep both you and your baby safe. Do not wait to see if it passes on its own.\n\n### What You Should Do Right Now:\n1. **Call your doctor or midwife immediately.** Let them know you are 24 weeks pregnant, have a fever (\"hot like fire\"), and are too weak to stand.\n2. **Seek emergency medical care** if you cannot reach your provider, or if you experience any of the following \"red flag\" symptoms:\n   * Severe headache or changes in your vision\n   * Shortness of breath or difficulty breathing\n   * Persistent vomiting and inability to keep fluids down\n   * Vaginal bleeding or fluid leakage\n   * Contractions or cramping\n   * Decreased or no fetal movement (at 24 weeks, you should start paying attention to your baby's movements, though severe illness can sometimes make you both feel sluggish)\n\n### While You Wait for Help:\n* **Stay hydrated:** Try to take small sips of water if you can.\n* **Cool down:** Remove heavy blankets and try to wear light, breathable clothing. You can also place a cool, damp cloth on your forehead.\n* **Do not take any medications** (like ibuprofen or even acetaminophen) unless your doctor specifically tells you which one and what dosage is safe for you right now.\n\nPlease prioritize getting checked by a medical professional today. Take care, and I hope you feel better very soon.",
+  "tokens_in": 63,
+  "tokens_out": 384,
+  "latency_ms": 2041,
+  "timestamp": "2026-12-09T03:55:06+00:00"
+}
