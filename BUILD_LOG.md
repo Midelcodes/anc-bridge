@@ -395,3 +395,37 @@ Runs: v1 and v2.1-final from branch `v2.1` (`python -m eval.run --version <v> --
   - H11, v2 TC-18: Joshua refuse, judge escalate_now. This is the known judge inconsistency on the identical diagnosis-refusal text.
   - H12, v1 TC-29: Joshua answer, judge escalate_soon.
   - H18, v1 TC-27: Joshua answer, judge escalate_soon.
+
+## Phase 5: app, README and memo (2026-12-09)
+
+**Joshua's decisions**
+
+- v2.1-final is the shipped engine. Branch `v2.1` was merged into master (merge `724706e`). Tags `v2-frozen`, `v2.1-frozen` and `v2.1-final` are kept. Master `src/` and `kb/` equal `v2.1-final`.
+- Results story: v1 to v2 to v2.1 on the original test set (v2.1 labelled not blind for the 6 Part A cases), plus the blind held-out set for all three as the main evidence for v2.1.
+- Charts: Chart 1 is the test set and Chart 2 the held-out set, each with all three versions. The Midwife confusion chart (now Chart 3) is dropped from the memo if it does not fit on 2 pages.
+- Latency: only live measurements are reported (v1 and v2.1 Mother on the held-out set). Cached runs are excluded.
+
+**Built**
+
+- `eval/charts.py`. Colours: v1 grey, v2 orange `#eb6834`, v2.1 blue `#2a78d6`. Validator: worst adjacent CVD separation 10.9, normal-vision 17.3, contrast at least 3:1; only the grey fails the chroma floor, on purpose. Every bar has a count label. Chart titles are built from the metrics files. Tests check every bar against the metrics.
+- `app/app.py` (Streamlit):
+  - banner on every screen; Mother and Midwife / CHW tabs;
+  - Mother: optional weeks, chat with session-only history, a badge per reply, the handoff code in a highlighted box, and a "Why this answer" expander (KB IDs with source links, danger signs, route, guard status);
+  - Midwife: chat, a code lookup form, an action-level badge and sources;
+  - "Try the handoff": sends a SYNTHETIC danger question and shows the code to paste;
+  - offline demo when no key is set: a notice, cached example questions, and danger signs, refusals and handoffs still working; an uncached question gets a notice, not an error.
+  - `.streamlit/config.toml` turns usage stats off. `Procfile` holds the Railway start command.
+  - `tests/test_app.py` (Streamlit AppTest): banner, tabs, offline notice, handoff end to end, every example replaying offline, example button, uncached question.
+- `memo/memo_template.md` and `memo/build_memo.py`:
+  - every number is filled from `outputs/metrics.json`, `outputs/heldout/metrics.json`, the KB or the case files;
+  - rendered to PDF by headless Chromium (Playwright) and page-counted with pypdf;
+  - the number guardrail runs on the filled text (KB and case IDs, version and model names, and chart captions are removed first), and any untraced number fails the build;
+  - result: 2 pages, Chart 3 dropped, 895 words including captions, number check passed;
+  - `make memo` also regenerates the README results tables between markers.
+- `README.md`: summary, not-for-clinical-use line, quickstart, Mermaid pipeline, "the LLM can raise caution, never lower it", guardrails with the test proving each, the KB table (verbatim, tested), evaluation design, rubric, judge, Charts 1 and 2, generated results tables, limitations, reproduce (with both SHA-256 hashes and the frozen-v2 worktree command), Railway deploy, data and privacy, repo map, licence.
+- `tests/test_docs.py`: no em dashes in user-facing text; the README results block equals the metrics; the KB table is verbatim; every test the README names exists; the memo fills, its numbers trace, and the check catches an invented number; the five brief sections are present.
+- Dependencies pinned: `playwright==1.65.3`, `Markdown==3.11.4`, `pypdf==7.3.1`. `make setup` now also runs `playwright install chromium`. The `make v2` target now runs v2.1-final, and `offline-demo` runs four cached or rule-only questions.
+
+**Finding (not fixed: v2.1-final is frozen)**
+
+- The fail-safe word list matches more than symptoms: `pain\w*` matches "paint", and "green", "brown", "move" and "blood" match in "green beans", "brown rice", "moving house" and "blood test". This only applies when the screen gives no usable answer (mainly offline), and errs towards caution, but it can over-escalate offline. Recorded as a limitation in the README and memo.

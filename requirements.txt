@@ -9,3 +9,6 @@ streamlit==1.68.0
 textstat==0.7.13
 python-dotenv==1.2.4
 pytest==9.2.0
+playwright==1.65.3  # memo PDF (headless Chromium)
+Markdown==3.11.4  # memo HTML
+pypdf==7.3.1  # memo page count
