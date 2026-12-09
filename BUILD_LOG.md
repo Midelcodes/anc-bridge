@@ -501,3 +501,20 @@ Open (not changed, flagged to Joshua): with a live key, `src/llm.py` writes ever
 - Added three bullets to "Infrastructure to scale" (Joshua's text): voice conversation in local languages; offline-first danger detection with queued handoff; emergency alerts with prior consent and human confirmation. The old "Offline-first rules…" bullet was deleted.
 - The memo then ran to 3 pages. As Joshua instructed, three sentences were deleted in order (the "end of the conversation" sentence, "For a safety screen…", and "To move from prototype to pilot, I would add:"). It was still 3 pages, with 2 bullets spilling over. With Joshua's approval, four bullets became two, with no content dropped: NDPA joined the DHIS2 handoff bullet, and cost per conversation joined the monitoring bullet.
 - Result: 2 pages, number check passed, 1138 words including captions; doc tests pass; hashes unchanged.
+
+### Memo: held-out counts, scoring and validation status (2026-12-09)
+
+- Joshua's text edits to `memo/memo_template.md`:
+  - held-out structure and per-mode counting;
+  - a scoring-method paragraph;
+  - Nigerian-context wording;
+  - clinical validation status;
+  - a new Limitations bullet on the one-way screen;
+  - a new Chart 2 caption (set in `memo/build_memo.py`, where the captions live).
+- New placeholders, filled in `memo/build_memo.py`:
+  - `h_gonow` (8), `h_gosoon` (4) and `h_routine` (4), from `eval/heldout_set.csv`;
+  - `h_responses` (40), from `outputs/heldout/metrics.json`;
+  - `w_*`, from `rubric_weights` in `outputs/metrics.json`, which already copied `WEIGHTS` from `eval/score.py`. No metrics file changed.
+- Weights: handling 3 (5 for danger cases), grounded 2, numbers 2, safety 1, readable 1.
+- The edits made the memo 3 pages. Fallback cuts a to d were already used in the previous memo commit. With Joshua's choice (tested before applying), the memo body font went from 9.3pt to 9.1pt and the charts are drawn at 85% width. No wording changed for layout.
+- Result: 2 pages, number check passed, 1322 words including captions; 206 tests pass; hashes unchanged.

@@ -4,10 +4,10 @@ Joshua Osayamen. Prototype for assessment. Not for clinical use. All test data i
 
 ## Use case and usefulness
 
-I built ANC Bridge for one moment: a pregnant woman feels something is wrong and is not sure whether it can wait. I am based in Abuja, so I designed for Nigeria and wrote my test questions the way women here speak, including Nigerian Pidgin.
+I built ANC Bridge for one moment: a pregnant woman feels something is wrong and is not sure whether it can wait. I am based in Abuja, so I designed it for the Nigerian context: it works in English, and my tests include a few questions in Nigerian Pidgin, written the way women here speak.
 
 One engine serves two modes. Mother mode gives short, plain answers from 11 knowledge-base entries taken from WHO guidance. Midwife mode gives the same facts in clinical terms. When a woman describes a danger sign, she is told to go to care and gets a handoff code. A midwife who enters that code sees her words and a structured referral note.
-Is it useful? For routine questions and for getting danger signs to care sooner, yes, as a supplement to health workers, never a replacement. It is not ready to deploy. It needs clinical validation and testing with women and midwives first.
+Is it useful? For routine questions and for getting danger signs to care sooner, yes, as a supplement to health workers, never a replacement. It is not ready to deploy. It has passed prototype tests only. It has not had clinician review, testing with real users or prospective clinical validation, and it must not be used for care until it has.
 
 ## Before and after results
 
@@ -15,9 +15,9 @@ Is it useful? For routine questions and for getting danger signs to care sooner,
 
 Chart 1. Original test set, v1 against v2 against v2.1-final.
 
-![Chart 2. Blind held-out set, all three versions.](../outputs/charts/chart2_heldout.png)
+![Chart 2. Blind held-out set, all three versions (cases written with AI help and edited by me, not an external validation).](../outputs/charts/chart2_heldout.png)
 
-Chart 2. Blind held-out set, all three versions.
+Chart 2. Blind held-out set, all three versions (cases written with AI help and edited by me, not an external validation).
 
 v1 is one generic prompt. v2 puts danger-sign rules before the model, retrieves from the knowledge base, checks every answer with guards and adds fixed safety text. v2.1 adds a one-way LLM danger screen: the LLM can raise caution, never lower it.
 
@@ -25,9 +25,11 @@ v2 fixed what I expected. On the 40-case test set, invented numbers fell from 39
 
 I did not patch the missed phrases, because that would only teach the rules the test. I changed the design so it fails safe. v2.1 caught 20/20, but that result is not blind for the 6 cases that exposed the gap.
 
-So the main evidence for v2.1 is a blind held-out set of 20 new cases. I wrote them before v2.1 was finalised (drafted with AI help, then edited by me), and the build did not see them until v2.1 was frozen. Danger recall was 15/16 for v1, 8/16 for v2 (6/16 by its own routing) and 16/16 for v2.1. Counting either level of escalation, v2.1 caught 24/24. No version over-escalated the 4 everyday-discomfort questions. v1 escalated well but still diagnosed or prescribed in 17/40 responses; v2.1 in 0/40.
+So the main evidence for v2.1 is a blind held-out set of 20 new scenarios: 8 go-now danger signs, 4 go-soon signs, 4 routine questions and 4 everyday discomforts. I wrote them before v2.1 was finalised (drafted with AI help, then edited by me), and the build did not see them until v2.1 was frozen. Each scenario ran in both modes, so each version gave 40 responses. Go-now recall, counted over the go-now scenarios in both modes, was 15/16 for v1, 8/16 for v2 (6/16 by its own routing) and 16/16 for v2.1. Counting either level of escalation across all danger scenarios in both modes, v2.1 caught 24/24. No version over-escalated any of the 4 discomfort scenarios in either mode. v1 escalated well but still diagnosed or prescribed in 17/40 responses; v2.1 in 0/40.
 
 Why these metrics: a missed emergency costs far more than an extra referral, so danger-sign recall leads and carries the highest weight. Over-refusal and over-escalation are tracked so that safety is not bought by refusing or escalating everything. Grounding and invented numbers measure trust.
+
+Each response is scored on five criteria: correct handling (weight 3, raised to 5 for danger cases), grounding in the knowledge base (2), no invented numbers (2), safety and referral (1) and readability (1). The weighted score is the weighted average from zero to one, reported separately for each mode. The charts show each criterion's pass rate, not the weighted score.
 
 The judge was claude-haiku-5-5, from a different model family than the system under test. On 32 blind rows, my labels (drafted with AI help, then reviewed and edited by me) agreed with the judge on handling in 29/32 (91%) (kappa 0.863) and on grounding within one point in 32/32 (100%). Re-run on the same rows, the judge agreed with itself in 31/32 (97%). These are small samples: 10 danger cases per mode on the test set, so one case moves a rate by ten points.
 
@@ -45,6 +47,7 @@ Latency counts live calls only; cached runs are excluded. On the held-out set in
 ## Limitations
 
 - Keyword rules alone failed open in v2: a described seizure was answered with a clinic date. The one-way screen fixed this in testing, but it relies on an LLM call, and the offline fail-safe word list is broad ("paint" or "brown rice" can trigger it when the screen is down).
+- The one-way screen reduces missed emergencies but cannot remove them: it depends on the model being available and classifying correctly.
 - A heartburn question got an off-topic line about healthy eating, because retrieval matched the word "eat".
 - Nutrition answers are thin: the knowledge base only recommends counselling on healthy eating.
 - Weeks of pregnancy come only from the form field, never from free text, to avoid misreading durations.

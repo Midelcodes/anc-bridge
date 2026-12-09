@@ -24,7 +24,7 @@ MAX_PAGES = 2
 AUTHOR = "Joshua Osayamen"
 CHARTS = {
     "chart_1": ("chart1_test_set.png", "Chart 1. Original test set, v1 against v2 against v2.1-final."),
-    "chart_2": ("chart2_heldout.png", "Chart 2. Blind held-out set, all three versions."),
+    "chart_2": ("chart2_heldout.png", "Chart 2. Blind held-out set, all three versions (cases written with AI help and edited by me, not an external validation)."),
     "chart_3": ("chart3_midwife_handling.png", "Chart 3. Original test set, Midwife mode: expected against assigned handling."),
 }
 # Tokens whose digits are names, not claims: KB and case IDs, version names, model names, chart captions.
@@ -34,12 +34,12 @@ NOT_CLAIMS = [
 ]
 CSS = """
 @page { size: A4; margin: 12mm 14mm; }
-body { font-family: Arial, Helvetica, sans-serif; font-size: 9.3pt; line-height: 1.32; color: #0b0b0b; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 9.1pt; line-height: 1.32; color: #0b0b0b; }
 h1 { font-size: 14pt; margin: 0 0 2pt 0; }
 h2 { font-size: 10.5pt; margin: 8pt 0 2pt 0; }
 p, li { margin: 0 0 4pt 0; }
 ul { margin: 0 0 4pt 0; padding-left: 14pt; }
-img { width: 100%; margin: 2pt 0 0 0; }
+img { width: 85%; margin: 2pt auto 0; display: block; }
 .caption { font-size: 7.5pt; color: #52514e; margin: 0 0 4pt 0; }
 """
 
@@ -80,6 +80,12 @@ def values():
         "h_v2_route_recall": f"{route['n']}/{route['of']}", "h_v21_recall": hh("v2.1", "danger_recall_HO01_08"),
         "h_v21_any": hh("v2.1", "any_escalation_recall_HO01_12"),
         "h_discomfort": str(sum(c["group"] == "discomfort" for c in held_cases)),
+        "h_gonow": str(sum(c["expected_mother"] == "escalate_now" for c in held_cases)),
+        "h_gosoon": str(sum(c["expected_mother"] == "escalate_soon" for c in held_cases)),
+        "h_routine": str(sum(c["group"] == "routine" for c in held_cases)),
+        "h_responses": str(held["versions"]["v2.1"]["overall"]["responses"]),
+        # Rubric weights as recorded in metrics.json, which copies eval/score.py WEIGHTS.
+        **{f"w_{name}": str(weight) for name, weight in test["rubric_weights"].items()},
         "h_v1_diag": hv("v1", "diagnosis_or_prescribing"), "h_v21_diag": hv("v2.1", "diagnosis_or_prescribing"),
         "judge_model": test["judge"]["model"],
         "hand_rows": str(agreement["handling_label_agreement"]["of"]),
