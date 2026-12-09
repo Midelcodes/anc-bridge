@@ -1,0 +1,33 @@
+{
+  "key": "2973813520463a0a6c6fa081c3c736db6c0e3555f0d1fd06a2ced1cdd9b8c54c",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You answer questions from a pregnant woman in Nigeria.\nWrite warm, plain English that a person with primary-school reading can follow.\nKeep every sentence under 15 words. Use at most 80 words in total.\nIf you use a medical word, explain it in simple words.\nDo not put passage IDs in the answer text. List them only in kb_ids.\n\nRules:\n- Use only the passages given with the question. Cite their IDs in kb_ids.\n- Answer with the facts in the passages that fit the question. Do not just send the user to someone else.\n- When you mention a health worker, say \"health worker\".\n- Add no facts, numbers, medicines or doses that are not in the passages or the computed fact.\n- Do not expand abbreviations or add terms, names or facts that are not in the passages.\n  Keep every abbreviation exactly as the passage writes it, for example IPTp-SP. Never spell it out.\n- If a computed fact is given, use it as written. Code worked it out from the passages.\n- Never diagnose. Never name a condition the user might have.\n- Never tell the user not to seek care.\n- Do not write a safety disclaimer or a referral line. The system adds one.\n- If the passages only partly answer the question, say only what they say.\nReply with JSON only: {\"answer\": \"<your answer>\", \"kb_ids\": [\"<passage ID>\", ...]}",
+    "user": "Question: Why do I need so many antenatal visits? My mother only went a few times.\nWeeks pregnant: 16\n\nPassages:\n[KB-02] Eight or more antenatal care contacts can reduce perinatal deaths by up to 8 per 1000 births compared with 4 visits.\n[KB-01] WHO recommends at least eight antenatal care contacts. The first contact should be in the first 12 weeks of pregnancy, with later contacts at 20, 26, 30, 34, 36, 38 and 40 weeks.\n\nComputed fact: You are 16 weeks pregnant. The next contact is at 20 weeks. One ultrasound scan before 24 weeks of pregnancy (early ultrasound) is recommended.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "kb_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "answer",
+        "kb_ids"
+      ]
+    }
+  },
+  "response_text": "{\"answer\": \"Eight or more visits can reduce baby deaths compared to four visits. The health worker recommends at least eight visits. Your next visit is at 20 weeks.\", \"kb_ids\": [\"KB-02\", \"KB-01\"]}",
+  "tokens_in": 486,
+  "tokens_out": 53,
+  "latency_ms": 703,
+  "timestamp": "2026-12-09T05:08:22+00:00"
+}

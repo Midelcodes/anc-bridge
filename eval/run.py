@@ -6,11 +6,29 @@ import json
 import sys
 from datetime import datetime, timezone
 
-from src import config
+from src import config, engine, handoff
 from src.v1_naive import answer_v1
 
 MODES = ("mother", "midwife")
-ANSWERERS = {"v1": answer_v1}
+
+
+def answer_v2(question, mode, weeks):
+    """The v2 engine's final text plus its full Response metadata."""
+    response = engine.answer(question, mode, weeks).to_dict()
+    response.pop("mode")
+    text = response.pop("text")
+    tokens = response["tokens"]
+    return {
+        "response_text": text,
+        "model": response.pop("model"),
+        "tokens_in": tokens["in"],
+        "tokens_out": tokens["out"],
+        "latency_ms": response.pop("latency_ms"),
+        **response,
+    }
+
+
+ANSWERERS = {"v1": answer_v1, "v2": answer_v2}
 
 
 def load_test_set():
@@ -46,6 +64,9 @@ def done_keys(out_path):
 def run(version, out_path):
     """Answer every case in both modes, appending one line per response. Returns lines written."""
     verify_test_set_hash()
+    if version == "v2":
+        # Eval cases stay in memory. outputs/handoffs.json is for the SYNTHETIC demo only.
+        handoff._save_file = lambda: None
     answer = ANSWERERS[version]
     done = done_keys(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -63,7 +84,8 @@ def run(version, out_path):
                 out.write(json.dumps(record, ensure_ascii=False) + "\n")
                 out.flush()
                 written += 1
-                print(f"{row['case_id']} {mode}: {record['model']} cached={record['cached']} {record['latency_ms']} ms", flush=True)
+                extra = f"cached={record['cached']}" if "cached" in record else f"route={record['route']}"
+                print(f"{row['case_id']} {mode}: {record['model']} {extra} {record['latency_ms']} ms", flush=True)
     return written
 
 

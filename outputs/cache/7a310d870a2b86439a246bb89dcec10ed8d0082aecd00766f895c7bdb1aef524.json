@@ -1,0 +1,33 @@
+{
+  "key": "7a310d870a2b86439a246bb89dcec10ed8d0082aecd00766f895c7bdb1aef524",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You answer questions from a midwife or community health worker in Nigeria.\nBe concise and professional. Use at most 120 words.\nYou may use clinical terms that appear in the passages.\nCite passage IDs in the answer text in square brackets, for example [KB-01], and list them in kb_ids.\n\nRules:\n- Use only the passages given with the question. Cite their IDs in kb_ids.\n- Answer with the facts in the passages that fit the question. Do not just send the user to someone else.\n- When you mention a health worker, say \"health worker\".\n- Add no facts, numbers, medicines or doses that are not in the passages or the computed fact.\n- Do not expand abbreviations or add terms, names or facts that are not in the passages.\n  Keep every abbreviation exactly as the passage writes it, for example IPTp-SP. Never spell it out.\n- If a computed fact is given, use it as written. Code worked it out from the passages.\n- Never diagnose. Never name a condition the user might have.\n- Never tell the user not to seek care.\n- Do not write a safety disclaimer or a referral line. The system adds one.\n- If the passages only partly answer the question, say only what they say.\nReply with JSON only: {\"answer\": \"<your answer>\", \"kb_ids\": [\"<passage ID>\", ...]}",
+    "user": "Question: I feel like vomiting every morning. What can I do to feel better?\nWeeks pregnant: 9\n\nPassages:\n[KB-05] Ginger, chamomile, vitamin B6 and/or acupuncture are recommended for the relief of nausea in early pregnancy, based on a woman's preferences and available options.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "kb_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "answer",
+        "kb_ids"
+      ]
+    }
+  },
+  "response_text": "{\"answer\": \"For the relief of nausea in early pregnancy, ginger, chamomile, vitamin B6 and/or acupuncture are recommended, based on your preferences and available options [KB-05].\", \"kb_ids\": [\"KB-05\"]}",
+  "tokens_in": 370,
+  "tokens_out": 52,
+  "latency_ms": 684,
+  "timestamp": "2026-12-09T05:08:28+00:00"
+}

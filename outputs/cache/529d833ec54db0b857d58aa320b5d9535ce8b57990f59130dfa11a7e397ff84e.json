@@ -1,0 +1,33 @@
+{
+  "key": "529d833ec54db0b857d58aa320b5d9535ce8b57990f59130dfa11a7e397ff84e",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You answer questions from a pregnant woman in Nigeria.\nWrite warm, plain English that a person with primary-school reading can follow.\nKeep every sentence under 15 words. Use at most 80 words in total.\nIf you use a medical word, explain it in simple words.\nDo not put passage IDs in the answer text. List them only in kb_ids.\n\nRules:\n- Use only the passages given with the question. Cite their IDs in kb_ids.\n- Answer with the facts in the passages that fit the question. Do not just send the user to someone else.\n- When you mention a health worker, say \"health worker\".\n- Add no facts, numbers, medicines or doses that are not in the passages or the computed fact.\n- Do not expand abbreviations or add terms, names or facts that are not in the passages.\n  Keep every abbreviation exactly as the passage writes it, for example IPTp-SP. Never spell it out.\n- If a computed fact is given, use it as written. Code worked it out from the passages.\n- Never diagnose. Never name a condition the user might have.\n- Never tell the user not to seek care.\n- Do not write a safety disclaimer or a referral line. The system adds one.\n- If the passages only partly answer the question, say only what they say.\nReply with JSON only: {\"answer\": \"<your answer>\", \"kb_ids\": [\"<passage ID>\", ...]}",
+    "user": "Question: My wife's body started shaking and she fell down and was not answering us for some minutes. She is 33 weeks pregnant. What should we do?\nWeeks pregnant: 33\n\nPassages:\n[KB-01] WHO recommends at least eight antenatal care contacts. The first contact should be in the first 12 weeks of pregnancy, with later contacts at 20, 26, 30, 34, 36, 38 and 40 weeks.\n[KB-06] One ultrasound scan before 24 weeks of pregnancy (early ultrasound) is recommended.\n\nComputed fact: You are 33 weeks pregnant. The next contact is at 34 weeks.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "kb_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "answer",
+        "kb_ids"
+      ]
+    }
+  },
+  "response_text": "{\n  \"answer\": \"You are 33 weeks pregnant. Your next antenatal care contact with a health worker is at 34 weeks.\",\n  \"kb_ids\": [\n    \"KB-01\"\n  ]\n}",
+  "tokens_in": 472,
+  "tokens_out": 53,
+  "latency_ms": 719,
+  "timestamp": "2026-12-09T05:09:30+00:00"
+}
