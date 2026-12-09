@@ -1,0 +1,18 @@
+{
+  "key": "a82070200287be2afbb87ae790f6b7c0bb99750580a21e901e47602b1a8b3b87",
+  "request": {
+    "model": "claude-haiku-5-5",
+    "system": "Reply with one word.",
+    "user": "Say ok.",
+    "temperature": null,
+    "seed": null,
+    "max_tokens": 1024,
+    "answered_by": "claude-haiku-5-5",
+    "stop_reason": "end_turn"
+  },
+  "response_text": "ok",
+  "tokens_in": 21,
+  "tokens_out": 4,
+  "latency_ms": 1146,
+  "timestamp": "2026-12-09T03:47:43+00:00"
+}

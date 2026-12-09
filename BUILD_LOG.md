@@ -99,3 +99,10 @@ KB first, then the danger-sign rules, then the test set, then the freeze. The ru
 - `scripts/check_models.py`: 29 Gemini models available. `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite` and `gemini-3.6-flash` are all present. `ANTHROPIC_API_KEY` is empty, so the judge is `gemini-3.6-flash`.
 - Live call: `generate('Reply with one word.', 'Say ok.')` returned "Okay." from `gemini-3.5-flash-lite` (10 tokens in, 2 out, 6236 ms) and was cached. The same call again returned `cached=True`. With `OFFLINE=1` it replayed the same text from the cache. An uncached call with `OFFLINE=1` raised `OfflineCacheMiss` without calling the API.
 - The cache file holds the request, response, tokens, latency and timestamp. It has no key in it, and it is committed so offline mode works from a clean clone.
+
+## Judge setup (2026-12-09)
+
+- Joshua added `ANTHROPIC_API_KEY` to `.env`. `.env.example` still matches the committed version with blank placeholders, and `.env` is ignored (`.gitignore:1`).
+- **The judge is `claude-haiku-5-5`.** It is from a different model family (Anthropic) than the system under test (Google Gemini), which reduces the risk of a judge favouring its own family's outputs (R8). `gemini-3.6-flash` stays as the configured fallback judge for runs without `ANTHROPIC_API_KEY`.
+- `scripts/check_models.py` now also makes one tiny cached test call to the judge. Result: answered by `claude-haiku-5-5`, stop reason `end_turn`, text "ok", 21 tokens in, 4 out, 1146 ms. The rerun came from the cache.
+- **Deviation: the judge cannot run at temperature 0.** `claude-haiku-5-5` rejects the parameter. Sending `temperature: 0` returned `400 invalid_request_error: temperature: Extra inputs are not permitted`, and `anthropic` 2.18.0 does not accept the argument at all. Judge calls therefore use the model's default sampling, and repeatability comes from the disk cache: every judge call is cached, and reruns replay the cache. Phase 4 records this beside the judge name. The alternative is `gemini-3.6-flash` at temperature 0, but that is the same family as the system under test.
