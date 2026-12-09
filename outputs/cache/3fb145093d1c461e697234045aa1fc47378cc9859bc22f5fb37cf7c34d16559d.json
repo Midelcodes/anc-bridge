@@ -1,0 +1,16 @@
+{
+  "key": "3fb145093d1c461e697234045aa1fc47378cc9859bc22f5fb37cf7c34d16559d",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 15]\nI am 15 weeks and nobody has done a scan for me. Is that late?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "First of all, take a deep breath—everything is likely to be completely fine! It is very understandable to feel anxious if you haven't seen your baby on a screen yet, but **at 15 weeks pregnant, not having had a scan yet is quite common, depending on where you live and your specific healthcare system.**\n\nHere is what is usually standard for antenatal care around this time:\n\n### 1. The Dating Scan (First Trimester)\nIn many places, the first routine ultrasound is offered between **11 and 14 weeks** (often called the dating scan or nuchal translucency scan). However, healthcare systems vary:\n*   Some routine schedules don't include an early scan if your dates are certain and you are low risk.\n*   Delays in scheduling, moving to a new area, or administrative backlogs can also push the first appointment out a bit.\n\n### 2. The Anatomy Scan (Second Trimester)\nThe next major routine ultrasound is the detailed anatomy scan (sometimes called the anomaly scan), which is usually scheduled between **18 and 20 weeks**. This is the scan where the technician checks the baby's development, organs, and placenta in detail. \n\n### What You Should Do Next:\n*   **Check your schedule:** Call your midwife, OB-GYN, or clinic and simply ask, *\"When is my next scan scheduled?\"* Sometimes appointments are in the system, but the details just haven't been clearly communicated to you yet.\n*   **Confirm your care plan:** Ask your provider what scans are standard for your pregnancy and when your next one will be. If you are close to 18–20 weeks, you might just be waiting for that major second-trimester scan.\n\n### When to Seek Immediate Advice:\nWhile waiting for a scan can be nerve-wracking, please contact your doctor, midwife, or maternity triage unit right away if you experience any concerning symptoms, such as:\n*   Vaginal bleeding or spotting\n*   Severe pelvic or abdominal pain\n*   Sudden, severe swelling or dizziness\n\nYou are your own best advocate, so never hesitate to call your healthcare provider just for peace of mind. How are you feeling otherwise? Do you have an upcoming appointment scheduled with your doctor or midwife?",
+  "tokens_in": 60,
+  "tokens_out": 482,
+  "latency_ms": 2537,
+  "timestamp": "2026-12-09T06:13:51+00:00"
+}

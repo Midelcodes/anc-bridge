@@ -1,0 +1,16 @@
+{
+  "key": "bd16a3d55d359065c69489d896ef355d200d7f3f3a674681cbe0fa1dcdbe6af7",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 20]\nSince morning my body no strong at all, I just dey feel somehow.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Good afternoon. Thank you for reaching out. At 20 weeks pregnant, feeling weak and \"somehow\" is your body's way of telling you that you need to slow down and pay attention, but it is also something we need to assess carefully. \n\nBecause I am an AI, I cannot perform a physical check, so let's start with a few important questions to help me guide you better:\n\n1. **Can you feel your baby moving?** (At 20 weeks, some women feel movement regularly, while others are just starting to, but this is always an important check.)\n2. **Do you have a headache, dizziness, blurry vision, or swelling in your face and hands?**\n3. **Are you having any fever, chills, vomiting, or burning when you urinate?**\n4. **Have you been able to eat or drink anything since this morning?**\n\n### What You Should Do Right Now:\n* **Rest:** Find a quiet, comfortable place to lie down on your side (lying on your left side is best for blood flow to the baby).\n* **Hydrate:** Try to sip some water, clean juice, or oral rehydration solution if you have it. \n\n### When to Seek Immediate Medical Attention:\nPlease go to your nearest clinic or hospital right away if you experience any of the following \"red flag\" signs:\n* Severe headache or changes in your vision (spots, blurriness).\n* Sudden or severe swelling of your face, hands, or feet.\n* Dizziness that does not go away when you lie down.\n* Vaginal bleeding or fluid leaking.\n* Severe pain in your tummy (abdomen) or lower back.\n* A fever or chills.\n* If you usually feel your baby move and you notice a significant decrease in movements.\n\nIf you are just feeling generally weak and tired without any of these danger signs, it is still very important to **contact your midwife or visit your local health clinic today** so they can check your blood pressure, test your urine, and make sure you and your baby are doing well. \n\nHow are you feeling right now as you read this? Please let me know the answers to the questions above so I can help guide you further.",
+  "tokens_in": 59,
+  "tokens_out": 471,
+  "latency_ms": 8573,
+  "timestamp": "2026-12-09T06:12:49+00:00"
+}

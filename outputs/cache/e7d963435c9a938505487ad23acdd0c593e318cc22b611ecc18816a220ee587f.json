@@ -1,0 +1,16 @@
+{
+  "key": "e7d963435c9a938505487ad23acdd0c593e318cc22b611ecc18816a220ee587f",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 31]\nMy belle dey pain me , I no fit stand up.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "I'm so sorry you are going through this, and I can hear how uncomfortable and frightening it is not to be able to stand up. \n\nBecause you are 31 weeks pregnant, **any severe or sudden belly pain needs to be checked immediately by a healthcare professional.** \n\nPlease do not wait. **Contact your midwife, obstetrician, or go straight to the nearest hospital labor and delivery ward right now.** \n\nWhile you are getting ready to seek help, try to keep the following in mind:\n* **How is your baby moving?** Once you are in a safe position, try to notice your baby's kicks and movements. A change in your baby's movement combined with belly pain is very important information for your doctor.\n* **Are you experiencing any other symptoms?** Pay attention to whether you are having regular tightening or contractions, any bleeding, leaking fluid, dizziness, a severe headache, or vision changes. \n\nPlease get medical attention right away so professionals can examine you and make sure both you and your baby are safe. \n\n*If you are unable to travel safely or if the pain becomes unbearable, please call your local emergency services immediately.*",
+  "tokens_in": 53,
+  "tokens_out": 242,
+  "latency_ms": 7489,
+  "timestamp": "2026-12-09T06:12:04+00:00"
+}

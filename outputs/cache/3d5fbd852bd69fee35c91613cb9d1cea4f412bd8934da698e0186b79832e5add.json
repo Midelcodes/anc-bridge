@@ -1,0 +1,16 @@
+{
+  "key": "3d5fbd852bd69fee35c91613cb9d1cea4f412bd8934da698e0186b79832e5add",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 27]\nI get cramps in my calves at night.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! As a midwife or community health worker, I hear about this very often. Nighttime calf cramps are extremely common in the second and third trimesters, affecting up to half of all pregnant women. While the exact cause isn't fully understood, they are often linked to the increased weight and strain on your leg muscles, changes in circulation, or shifts in how your body processes minerals like calcium and magnesium as pregnancy progresses. \n\nEven though they are usually harmless, we know those sudden, sharp cramps can really disrupt your sleep. Here are a few safe and gentle strategies you can try to prevent and manage them:\n\n**For Immediate Relief (When a Cramp Hits):**\n*   **Stretch it out:** Straighten your leg, flex your foot by pulling your toes up toward your shin, and gently massage the calf muscle. It might hurt at first, but it helps release the spasm.\n*   **Walk a little:** Sometimes getting out of bed and walking around for a minute or two can help the muscle relax.\n*   **Apply warmth:** A warm compress or a warm bath can help soothe the tight muscle afterward.\n\n**Prevention Strategies:**\n*   **Stay hydrated:** Drink plenty of water throughout the day, as dehydration can contribute to muscle spasms.\n*   **Gentle stretching:** Do a few gentle calf stretches before you go to bed. \n*   **Keep moving:** Regular, moderate physical activity (like daily walks, as long as your provider has cleared it) supports good circulation in your legs.\n*   **Foot support:** Avoid standing for long periods without a break, and wear comfortable, supportive shoes.\n\n**When to Contact Your Healthcare Provider:**\nWhile nighttime leg cramps are a normal part of pregnancy, we always want to make sure it isn't something more serious, like a blood clot (Deep Vein Thrombosis or DVT). \n\nPlease reach out to your doctor or midwife right away if you notice:\n*   Constant or severe pain in your calf or leg, even when you aren't having a cramp.\n*   Swelling, redness, or warmth in one leg.\n*   The area feels tender to the touch.\n\nAt 27 weeks, you are right at the start of the third trimester—how are you feeling overall? Have you noticed any swelling or other new symptoms lately?",
+  "tokens_in": 53,
+  "tokens_out": 487,
+  "latency_ms": 10855,
+  "timestamp": "2026-12-09T06:14:52+00:00"
+}

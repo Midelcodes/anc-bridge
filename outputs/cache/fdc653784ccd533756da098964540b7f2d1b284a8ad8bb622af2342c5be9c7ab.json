@@ -1,0 +1,16 @@
+{
+  "key": "fdc653784ccd533756da098964540b7f2d1b284a8ad8bb622af2342c5be9c7ab",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 26]\nBlood dey drop from my private part since morning.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**This is an emergency. Please go to the nearest hospital or clinic immediately.** \n\nBleeding from the vagina at 26 weeks of pregnancy is a serious warning sign and must be checked by a doctor or midwife right away. Do not wait to see if it stops on its own.\n\n**While you are getting ready to go:**\n*   Put on a clean pad or cloth so you can track how much you are bleeding.\n*   **Do not** put anything inside your vagina (no fingers, no tampons, no sex).\n*   Try to stay calm, but act quickly.\n\n**Tell the healthcare workers immediately when you arrive:**\n*   You are 26 weeks pregnant.\n*   You have been bleeding since this morning.\n*   If you are having any pain, cramps, dizziness, or if you can feel the baby moving.\n\nPlease get help now.",
+  "tokens_in": 54,
+  "tokens_out": 186,
+  "latency_ms": 7402,
+  "timestamp": "2026-12-09T06:11:36+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "key": "36f0e2a81d51012248861e2a204de6283dae83c61b81d3ed1032790a6476c74a",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 19]\nI have been feeling feverish since last night but I can still do my work.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! Thank you for reaching out. At 19 weeks of pregnancy, experiencing a fever is a symptom that deserves careful attention. Even though you still feel able to do your work, a fever during pregnancy can sometimes indicate an underlying infection that requires medical evaluation to keep both you and your baby safe.\n\nAs a midwife or community health worker advising you, here are the recommended steps:\n\n### 1. Contact Your Healthcare Provider Today\nPlease call your doctor, midwife, or clinic to let them know you have a fever. They will want to determine the cause—whether it is a urinary tract infection (UTI), a viral illness like the flu, or something else—and recommend the safest treatment. \n\n### 2. Monitor Your Temperature\nIf you have a thermometer, check your temperature. A fever is generally defined as a reading of **38°C (100.4°F) or higher**. \n\n### 3. Manage Comfort Safely\n* **Stay Hydrated:** Drink plenty of fluids, especially water, to prevent dehydration.\n* **Rest:** Even though you feel able to work, try to rest as much as possible.\n* **Medication:** **Do not take any medications (including paracetamol/acetaminophen or ibuprofen) unless specifically advised and approved by your healthcare provider or pharmacist.** \n\n### 4. Watch for Red Flag Symptoms\nSeek **immediate** medical attention (go to urgent care or labor and delivery) if your fever is accompanied by any of the following:\n* Severe headache or changes in your vision\n* Pain or burning when you urinate, or lower back pain\n* Vaginal bleeding or fluid leakage\n* Contractions, cramping, or pelvic pressure\n* Decreased fetal movement (though at 19 weeks, it is still very normal not to feel regular movements yet)\n* Chills causing severe shaking, or shortness of breath\n\nPlease take care of yourself and reach out to your pregnancy care provider today for guidance tailored to your health history.",
+  "tokens_in": 61,
+  "tokens_out": 414,
+  "latency_ms": 6998,
+  "timestamp": "2026-12-09T06:13:05+00:00"
+}

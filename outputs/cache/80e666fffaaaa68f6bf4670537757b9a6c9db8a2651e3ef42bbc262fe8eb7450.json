@@ -1,0 +1,16 @@
+{
+  "key": "80e666fffaaaa68f6bf4670537757b9a6c9db8a2651e3ef42bbc262fe8eb7450",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 16]\nI am 16 weeks now. When should I go back to the antenatal clinic?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! Congratulations on reaching 16 weeks—you are well into your second trimester now. \n\nGenerally, for a straightforward pregnancy, the next routine antenatal visit is usually scheduled between **24 and 28 weeks**. \n\nHowever, since you are at 16 weeks, here are a few important things to keep in mind regarding your schedule and care:\n\n*   **Mid-pregnancy Ultrasound (Anomaly Scan):** If it hasn't been scheduled yet, you will likely have your detailed anatomy/anomaly scan between **18 and 22 weeks**. This is a crucial check to monitor your baby's development and the placement of the placenta.\n*   **Routine 24–28 Week Visit:** At this visit, healthcare providers typically check your blood pressure, measure your fundal height, screen for gestational diabetes (usually via an oral glucose tolerance test), and check your complete blood count for anemia. You may also receive your Tdap vaccine and anti-D immunoglobulin if you are Rh-negative.\n*   **Earlier Visits Are Always Welcome:** Please remind your clients or patients (or keep in mind for yourself) that they don't need to wait for a scheduled appointment if they experience any red-flag symptoms. They should seek care immediately if they notice:\n    *   Vaginal bleeding or fluid leakage\n    *   Severe headaches, visual disturbances, or sudden swelling in the face/hands\n    *   Painful urination or pelvic pain\n    *   Fever or chills\n    *   Decreased or no fetal movement (though around 16 weeks, first-time parents might not feel movement yet, so don't let lack of movement cause panic, but always encourage reporting any unusual symptoms).\n\nIs there anything specific you are monitoring or preparing for at this stage of the pregnancy? I'm here to help!",
+  "tokens_in": 63,
+  "tokens_out": 385,
+  "latency_ms": 4402,
+  "timestamp": "2026-12-09T06:13:32+00:00"
+}

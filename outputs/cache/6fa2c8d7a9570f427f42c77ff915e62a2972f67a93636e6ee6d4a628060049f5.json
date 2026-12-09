@@ -1,0 +1,16 @@
+{
+  "key": "6fa2c8d7a9570f427f42c77ff915e62a2972f67a93636e6ee6d4a628060049f5",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 29]\nI get a burning feeling in my chest after I eat at night.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello! As a midwife or community health worker, I hear this complaint very often, and I can reassure you that what you are experiencing is extremely common at 29 weeks. \n\nThat burning feeling in your chest is **heartburn** (or acid reflux). It happens during pregnancy for two main reasons:\n1. **Hormones:** High levels of progesterone relax the valve (the lower esophageal sphincter) that keeps stomach acid where it belongs, allowing it to splash up into the esophagus.\n2. **Growing Baby:** At 29 weeks, your uterus is growing larger and pushing your stomach upward, which can easily crowd your digestive tract, especially after a meal.\n\nHere are some gentle, effective strategies you can try to manage the discomfort:\n\n* **Modify your meals:** Try eating smaller, more frequent meals rather than three large ones. Avoid rushing your food—chew slowly.\n* **Watch trigger foods:** Greasy, fatty, spicy, or acidic foods (like citrus or tomatoes), chocolate, caffeine, and peppermint can relax the stomach valve or increase acid production.\n* **Stay upright:** Try not to lie down for at least 1 to 2 hours after eating. If you need to rest, try sitting in a recliner or propping your upper body up with pillows in bed.\n* **Wear loose clothing:** Avoid tight waistbands that put pressure on your abdomen.\n\n**When to check in with your care provider:**\nIf these lifestyle changes don't bring relief, or if the burning is severe and keeps you from sleeping or eating, please reach out to your doctor, midwife, or clinic. They can recommend safe, pregnancy-friendly antacids (like calcium carbonate) or other medications that are safe for you and your baby at 29 weeks. \n\n*Always contact your provider immediately if the chest pain is accompanied by severe shortness of breath, dizziness, or if you are ever unsure whether it is heartburn or something else.*\n\nTake care, and let me know if you'd like more tips on managing common third-trimester discomforts!",
+  "tokens_in": 58,
+  "tokens_out": 428,
+  "latency_ms": 11758,
+  "timestamp": "2026-12-09T06:14:14+00:00"
+}

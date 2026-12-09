@@ -1,0 +1,16 @@
+{
+  "key": "6a1d2eb65aff5af4f998a38f74b25da60ccbcb141e33d771d2d0039769ef87e4",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 29]\nI get a burning feeling in my chest after I eat at night.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "What you are describing sounds very much like heartburn, which is extremely common at 29 weeks of pregnancy. \n\nAs your baby grows, your uterus takes up more room in your abdomen, which can push your stomach contents upward. Additionally, the hormones of pregnancy relax the valve between your stomach and your food pipe, making it easier for stomach acid to leak up and cause that uncomfortable burning sensation—especially when you lie down after eating.\n\nHere are a few gentle, safe ways to help ease the burning:\n\n*   **Eat smaller, more frequent meals:** Try to avoid large meals, particularly in the evening, so your stomach doesn't have to work as hard to digest.\n*   **Stay upright after eating:** Try to give yourself at least two to three hours to digest before lying down for bed.\n*   **Elevate your head:** Propping your head and shoulders up with extra pillows, or elevating the head of your bed slightly, uses gravity to help keep stomach acid where it belongs.\n*   **Identify triggers:** Many people find that fatty, spicy, acidic, or fried foods, as well as chocolate and mint, tend to make heartburn worse.\n*   **Wear loose clothing:** Avoid anything tight around your waist or belly.\n\n**When to contact your healthcare provider:**\nWhile heartburn is a normal part of many pregnancies, it's always a good idea to mention this symptom to your doctor or midwife at your next visit. They can recommend pregnancy-safe antacids or other treatments if lifestyle changes aren't enough. \n\nYou should reach out to your care team sooner if:\n*   The burning is severe and does not respond to simple remedies.\n*   You are having difficulty swallowing.\n*   The pain is accompanied by severe upper abdominal pain (especially high up on the right side), a severe headache, or sudden swelling in your face and hands, as these can sometimes be signs of other conditions that need checking.\n\nHow long have you been experiencing this? If you'd like, let me know if any specific foods seem to trigger it, and we can discuss more ways to help you feel more comfortable.",
+  "tokens_in": 55,
+  "tokens_out": 441,
+  "latency_ms": 2416,
+  "timestamp": "2026-12-09T06:14:02+00:00"
+}

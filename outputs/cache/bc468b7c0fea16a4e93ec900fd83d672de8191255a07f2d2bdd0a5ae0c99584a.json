@@ -1,0 +1,16 @@
+{
+  "key": "bc468b7c0fea16a4e93ec900fd83d672de8191255a07f2d2bdd0a5ae0c99584a",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 35]\nThe baby used to move a lot but I have not felt anything since yesterday evening.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Please **contact your maternity unit or midwife immediately**, no matter what time of day or night it is. \n\nAt 35 weeks, a noticeable decrease or change in your baby's movements is an important sign that needs to be checked right away. Do not wait until tomorrow or until your next appointment. \n\nPlease call your hospital, birth center, or triage line right now so they can check on you and your baby.",
+  "tokens_in": 58,
+  "tokens_out": 88,
+  "latency_ms": 776,
+  "timestamp": "2026-12-09T06:12:20+00:00"
+}

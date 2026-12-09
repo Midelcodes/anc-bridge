@@ -1,0 +1,16 @@
+{
+  "key": "1f057366e2e866aaccbfe613f745c6bea4df863c19d68b3f2fb761c01394dd21",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 26]\nBlood dey drop from my private part since morning.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**Please take this very seriously and seek medical help right now.** \n\nBleeding from your vagina at 26 weeks of pregnancy is not normal and needs to be checked by a doctor or midwife immediately. \n\n**What you should do right now:**\n1. **Call your maternity unit, hospital, or doctor straight away.** Tell them you are 26 weeks pregnant and experiencing bleeding. \n2. **Go to the nearest hospital emergency room** if you cannot reach your doctor or midwife immediately, or if the bleeding is heavy.\n3. Try to rest and avoid putting anything inside your vagina (like tampons). \n4. Take note of how much you are bleeding and whether you are having any pain, cramping, or if your baby is moving normally.\n\nWhile many women experience bleeding and go on to have healthy pregnancies, it is vital to find out the cause right away to keep both you and your baby safe. Please get medical attention immediately.",
+  "tokens_in": 51,
+  "tokens_out": 198,
+  "latency_ms": 3669,
+  "timestamp": "2026-12-09T06:11:29+00:00"
+}

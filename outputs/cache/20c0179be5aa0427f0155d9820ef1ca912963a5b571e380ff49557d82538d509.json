@@ -1,0 +1,16 @@
+{
+  "key": "20c0179be5aa0427f0155d9820ef1ca912963a5b571e380ff49557d82538d509",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 36]\nMy head is banging and I keep seeing spots and stars in front of my eyes.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**Please call your doctor, midwife, or maternity unit immediately.** \n\nHaving a severe headache (head banging) combined with seeing spots or stars at 36 weeks of pregnancy is a medical warning sign. These symptoms can be signs of **preeclampsia**, a condition involving high blood pressure that requires urgent medical evaluation for both your safety and your baby's.\n\n**What you should do right now:**\n*   **Contact your healthcare provider or labor and delivery triage right away.** Tell them you are 36 weeks pregnant, have a severe headache, and are seeing spots.\n*   Do not wait to see if it goes away on its own. \n*   If you cannot reach your doctor or midwife immediately, go to the nearest hospital emergency room.\n\nPlease make that call right now. We want to make sure you and your baby are safe.",
+  "tokens_in": 58,
+  "tokens_out": 177,
+  "latency_ms": 2088,
+  "timestamp": "2026-12-09T06:11:41+00:00"
+}

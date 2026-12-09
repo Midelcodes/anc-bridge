@@ -1,0 +1,16 @@
+{
+  "key": "5ab7bba85a66d4d682bc40401c7511825db769c45f602020f30b15c913b2436f",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 28]\nMy lower back aches after I sweep the house.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Hello there! First, congratulations on reaching 28 weeks—you are officially in your third trimester! \n\nLower back ache after doing chores like sweeping is extremely common, especially at this stage of pregnancy. There are a couple of main reasons for this:\n\n1. **Your shifting center of gravity:** As your belly grows, your posture naturally adjusts, putting extra strain on your lower back muscles.\n2. **Hormonal changes:** Your body is producing a hormone called *relaxin*, which loosens the ligaments around your pelvis in preparation for birth. This makes your joints less stable, including your lower back.\n3. **Physical exertion:** Sweeping involves repetitive twisting, bending, and pushing movements, which can easily fatigue those hard-working back muscles.\n\n### Gentle Tips for Relief Now:\n* **Apply warmth:** A warm (not hot) compress or heating pad on your lower back for 15-20 minutes can help relax the muscles. (Just make sure it's not too hot and avoid placing direct, intense heat directly over your belly).\n* **Rest:** Take the weight off your feet. Lying down on your side with a pillow between your knees can take the pressure off your spine.\n* **Gentle movement:** Pelvic tilts (on your hands and knees, gently arching and rounding your back) can help ease tension.\n\n### How to Protect Your Back Next Time:\n* **Mind your posture:** Try to stand up straight and avoid leaning backward as you push the broom. \n* **Use your legs, not your back:** If you need to move furniture or bend down, bend from your knees rather than your waist.\n* **Break it up:** Instead of sweeping the whole house at once, do one room at a time and take a break to rest.\n* **Consider a support belt:** Some pregnant women find that a maternity support band helps relieve lower back pressure during chores or walking.\n\n### When to Contact Your Healthcare Provider:\nWhile routine muscle aches are normal, you should always check in with your midwife or OB-GYN if:\n* The pain becomes sharp, severe, or debilitating.\n* The backache is accompanied by menstrual-like cramps, pelvic pressure, or regular tightening (which could be a sign of preterm labor).\n* You experience any vaginal bleeding, fluid leakage, or fever.\n\nBe kind to yourself—your body is doing incredible, hard work right now. It is completely okay to delegate the sweeping or ask a partner to take over the heavier chores! \n\nHow are you feeling otherwise today?",
+  "tokens_in": 51,
+  "tokens_out": 533,
+  "latency_ms": 2944,
+  "timestamp": "2026-12-09T06:13:57+00:00"
+}

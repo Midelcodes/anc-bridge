@@ -1,0 +1,16 @@
+{
+  "key": "f5b43a76b39dfb512c39b51ffa80f7b913d72907ab8774bb91104b83de648d8e",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 9]\nShould I be taking folic acid at this stage?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Yes, absolutely! At 9 weeks pregnant, continuing to take folic acid is very important. \n\nDuring the first trimester—especially the first 12 weeks—folic acid plays a vital role in your baby's early development, particularly in the formation of their brain and spinal cord (the neural tube). \n\nHere are a few quick tips regarding folic acid at this stage:\n* **The Standard Dose:** Most pregnant women are advised to take a daily supplement of **400 micrograms (mcg)** of folic acid. \n* **Check Your Prenatal Vitamins:** If you are already taking a pregnancy multivitamin or prenatal vitamin, check the label to see how much it contains. Many prenatal vitamins already include the recommended daily amount.\n* **Talk to Your Provider:** Every pregnancy is unique. Some women are advised by their doctor or midwife to take a higher dose based on their medical history, family history, or specific health conditions. It’s always a good idea to confirm your dosage with your healthcare provider at your next visit.\n\nKeep up the great work taking care of yourself and your growing baby! Do you have any other questions about your prenatal vitamins or your first trimester?",
+  "tokens_in": 50,
+  "tokens_out": 244,
+  "latency_ms": 4915,
+  "timestamp": "2026-12-09T06:13:41+00:00"
+}

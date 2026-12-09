@@ -1,0 +1,16 @@
+{
+  "key": "45467f56748d066edd2ca0567935601d58dbf8dcbf51d0280e1f449dd5670a01",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 38]\nSome brownish water is leaking from me and it smells.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Please **contact your maternity triage line, midwife, or labor and delivery unit right away.** \n\nAt 38 weeks pregnant, fluid leaking from the vagina could mean that your amniotic sac has ruptured (your water has broken). \n\nThe fact that the fluid is **brownish** and **has an odor** is very important. Brown or greenish-tinted fluid usually means that the baby has passed their first stool (called meconium) while still inside the womb. A noticeable odor can sometimes be a sign of an infection. Both of these situations require your healthcare team to check on you and your baby promptly to ensure you are both safe.\n\n**What you should do right now:**\n1. **Call your doctor, midwife, or hospital immediately.** Tell them you are 38 weeks pregnant, you are leaking brownish, foul-smelling fluid, and you suspect your water has broken. \n2. **Note the time** the leaking started and approximately how much fluid there was.\n3. **Avoid putting anything in your vagina** (no tampons, no sexual intercourse), as this can introduce bacteria.\n4. Put on a pad so you can show or describe the color and amount to your healthcare provider.\n\nDo not wait for contractions to start. Please make that call right now so the medical team can guide you on your next steps.",
+  "tokens_in": 52,
+  "tokens_out": 280,
+  "latency_ms": 5395,
+  "timestamp": "2026-12-09T06:12:27+00:00"
+}

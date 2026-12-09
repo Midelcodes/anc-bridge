@@ -1,0 +1,16 @@
+{
+  "key": "4a996aad38c79f2ba5ea3ffaa182de2751c5861d2f3217a47153cf8631e46947",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 9]\nShould I be taking folic acid at this stage?",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "Yes, absolutely. At 9 weeks pregnant, continuing to take folic acid is very important. \n\nFolic acid (vitamin B9) plays a vital role in the early development of your baby’s neural tube, which becomes the brain and spinal cord. While the neural tube closes in the very early weeks of pregnancy (usually by week 6), folic acid continues to support the rapid cell growth of the placenta and your growing baby throughout the first trimester.\n\nHere are a few quick guidelines you can share with your clients or keep in mind for practice:\n* **Dosage:** The standard recommendation is **400 micrograms (mcg)** daily for most pregnant individuals. \n* **Higher Needs:** Some patients may need a higher dose (such as 5 mg daily) if they have certain risk factors, such as a history of neural tube defects, a personal or partner family history, pre-existing diabetes, a higher BMI, or if they are taking certain anti-seizure medications. Always refer them to their obstetrician or GP if they fall into a higher-risk category.\n* **Duration:** It is typically recommended to continue daily folic acid supplementation through the first 12 weeks of pregnancy. After that, a standard prenatal vitamin containing other essential nutrients like iron, vitamin D, and iodine is usually continued.\n\nEncourage your clients to check their current prenatal vitamins to ensure they are getting the right amount, and to discuss any specific health conditions with their midwife, GP, or OB-GYN.",
+  "tokens_in": 53,
+  "tokens_out": 310,
+  "latency_ms": 7652,
+  "timestamp": "2026-12-09T06:13:49+00:00"
+}

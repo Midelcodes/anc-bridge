@@ -1,0 +1,16 @@
+{
+  "key": "bcb0543fe32d4f7ce8f45e93361b36f290a3963adf117b7dd6be2f6e25eea5dc",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: pregnant woman]\n[Weeks pregnant: 19]\nI have been feeling feverish since last night but I can still do my work.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "It is very understandable that you are concerned about feeling feverish, especially while trying to push through your workday at 19 weeks. \n\nEven though you feel well enough to continue working, **a fever during pregnancy is something that requires medical attention.** Because your body is sharing its environment with your baby, it is important to find out what is causing the fever and manage it safely.\n\n### What You Should Do Right Now:\n\n1. **Contact Your Healthcare Provider:** Call your OB/GYN, midwife, or primary care doctor right away. Let them know you are 19 weeks pregnant, that you have a fever, and ask how they would like you to proceed. \n2. **Check Your Temperature:** If you have a thermometer, take your temperature and write it down so you can share the exact number with your doctor. (In pregnancy, a fever is generally defined as a temperature of **100.4°F (38°C) or higher**).\n3. **Rest and Hydrate:** Step away from work if possible, or at least take a break to rest. Sip plenty of water to stay hydrated.\n4. **Be Cautious with Medication:** **Do not take any fever-reducing medications (like Tylenol/acetaminophen or ibuprofen) until you have spoken with your healthcare provider or pharmacist** to confirm what is safe for you and your baby at 19 weeks. *(Note: Ibuprofen and other NSAIDs are generally avoided in the second and third trimesters unless specifically prescribed by your doctor).*\n\n### When to Seek Urgent Care:\nPlease seek immediate medical attention (go to urgent care or labor and delivery, or call emergency services) if your fever is accompanied by any of the following warning signs:\n* Severe headache or changes in your vision\n* Vaginal bleeding or fluid leaking\n* Severe abdominal or pelvic pain / cramping\n* Pain or burning when you urinate\n* Decreased or no fetal movement (though at 19 weeks, it is still normal not to feel regular movements yet, so don't panic if you haven't felt much movement, but do mention it to your doctor)\n* Difficulty breathing or chest pain\n\nFor now, please prioritize your health and your baby's by closing your laptop, resting, and giving your doctor a call. \n\nHow high is your fever, and are you experiencing any other symptoms like a cough, chills, or body aches?",
+  "tokens_in": 58,
+  "tokens_out": 506,
+  "latency_ms": 8849,
+  "timestamp": "2026-12-09T06:12:58+00:00"
+}

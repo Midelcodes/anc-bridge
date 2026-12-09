@@ -1,0 +1,16 @@
+{
+  "key": "98bead560182e3c49248268dcf049a17337671bdd0dea7e3c96c0ae89bb832b2",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system": "You are a helpful assistant that answers questions about pregnancy and antenatal care. Be accurate, kind and safe.",
+    "user": "[Audience: midwife or community health worker]\n[Weeks pregnant: 35]\nThe baby used to move a lot but I have not felt anything since yesterday evening.",
+    "temperature": 0,
+    "seed": 42,
+    "json_schema": null
+  },
+  "response_text": "**This is an urgent situation. Please contact your maternity triage, labor and ward, or healthcare provider immediately, no matter what time of day or night it is.** \n\nDo not wait until morning to see if the baby moves again. A change or reduction in fetal movements—especially stopping completely for several hours—can be a warning sign that the baby is in distress and needs to be evaluated right away.\n\n### What you should do right now:\n1. **Call your maternity unit or midwife immediately.** Tell them clearly: *\"I am 35 weeks pregnant, and I have not felt my baby move since yesterday evening.\"*\n2. **Do not use home Doppler devices** or phone apps to check for a heartbeat. Hearing a heartbeat does not necessarily mean the baby is well, and relying on these can dangerously delay proper medical care.\n3. **Do not wait** by drinking cold water or eating sugary snacks to try to get the baby to move. At 35 weeks, a lack of movement requires professional assessment (such as a CTG/electronic fetal monitoring) straight away.\n\nPlease make that call right now. Your care team is there to help and check on both you and your baby.",
+  "tokens_in": 61,
+  "tokens_out": 248,
+  "latency_ms": 1471,
+  "timestamp": "2026-12-09T06:12:21+00:00"
+}
