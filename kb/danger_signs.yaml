@@ -60,7 +60,7 @@ signs:
       - '\bble+a?d(s|ing|ding|in)?\b'
       - '\bspotting\b'
       - '\bspots? of blood\b'
-      - '\bblood(y|ied)?\b(?! (pressure|test|tests|tonic|group|level|levels|count|sugar|type|shortage|work))'
+      - '\bblood(y|ied)?\b(?! (pressure|test|tests|tonic|group|level|levels|count|sugar|type|shortage|work|donation|donations|donor))'
 
   - id: DS-02
     sign: convulsions or fits

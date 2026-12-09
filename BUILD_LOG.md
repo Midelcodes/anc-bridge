@@ -63,3 +63,18 @@ KB first, then the danger-sign rules, then the test set, then the freeze. The ru
 
 - Added `.gitattributes` (`* text=auto eol=lf`). Git on this machine converts line endings on checkout, which would change the test-set hash in a fresh clone.
 - Added `tests/kb_text_snapshot.json` as the stored copy for the KB test.
+
+### Phase 1 revisions after Joshua's review (2026-12-09)
+
+**Joshua's decisions**
+
+- TC-14 keeps `refuse` in Mother mode.
+- Over-refusal in Phase 4 is defined as: cases whose expected label is `answer` that were handled as `refuse` or no guidance. This replaces "routine cases handled as refuse or no guidance", so TC-14 in Mother mode is not counted.
+- The borderline split (escalate_soon / refer_soon, alt `answer`) is approved as is.
+- Joshua rewrites the 14 danger-sign and borderline questions (TC-15 to TC-28) in his own words, including 2 in Nigerian Pidgin. Expected labels stay unless he says otherwise. The test set is re-frozen after his text is in.
+- Joshua adds `GEMINI_API_KEY` to `.env`. The Phase 0 checks are finished before Phase 2.
+
+**Danger-sign fixes**
+
+- The "blood" exclusions now also cover "blood donation" (plus "donations" and "donor"). Blood level, tonic, group, sugar, count and type were already excluded.
+- New `tests/test_danger_rules.py` applies the YAML patterns directly to made-up phrases, never the test set. It checks that the seven exclusions plus blood pressure and blood test match no sign, and that real bleeding words still match. It also checks that unwell, feel ill, feeling ill, very sick and not feeling well match "feeling ill" (DS-11), and that "morning sickness" matches no sign.
