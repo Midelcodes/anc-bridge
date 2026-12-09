@@ -85,8 +85,15 @@ def load_rows(set_name="test"):
 # Judge
 
 
+def recorded_judge_provider():
+    """The judge provider recorded by the last scoring run, or None."""
+    path = config.OUTPUTS_DIR / "metrics.json"
+    return json.loads(path.read_text(encoding="utf-8")).get("judge", {}).get("provider") if path.exists() else None
+
+
 def judge_info():
-    if config.ANTHROPIC_API_KEY:
+    # Offline replay uses the judge that made the recorded scores, even without its key.
+    if config.ANTHROPIC_API_KEY or (config.OFFLINE and recorded_judge_provider() == "anthropic"):
         return {"model": config.ANTHROPIC_JUDGE_MODEL, "provider": "anthropic",
                 "sampling": "default (the model rejects the temperature parameter); repeatability from the disk cache"}
     return {"model": config.JUDGE_MODEL, "provider": "google", "sampling": "temperature 0, seed 42"}

@@ -454,3 +454,9 @@ Runs: v1 and v2.1-final from branch `v2.1` (`python -m eval.run --version <v> --
 | v2.1 and held-out set | about 60 min | 06:34 to 07:35: v2.1, v2.1-final, held-out runs, hand check in four batches, merge |
 | 5 App, README, memo | about 15 min of build | 07:35 to 07:50, then Joshua's memo rewrite |
 | 6 Audit and submission | about 30 min | from 08:39 |
+
+### Phase 6 clean clone (2026-12-09)
+
+- Clone of `397abad` in a temp folder, no `.env`, no keys. Fresh Python 3.11.18 venv: clean install, `pip check` clean, Chromium installed. `pytest -q`: 176 passed. `OFFLINE=1` offline demo: 4/4 routes as expected (answer, answer, escalate_now, refuse). `eval.charts`: written. `memo.build_memo`: 2 pages, number check passed.
+- Files a clean run rewrites (expected): `memo/memo.pdf` and the chart SVGs (byte-level changes such as embedded timestamps), and `outputs/handoffs.json` (the demo adds a SYNTHETIC case).
+- **Found and fixed:** an extra check, offline re-scoring with no keys, failed with `OfflineCacheMiss`. Without `ANTHROPIC_API_KEY`, `judge_info()` chose the configured fallback judge (`gemini-3.6-flash`), whose results were never recorded. The fix is in `eval/score.py` only (the eval harness; no engine, rule, prompt or test-set change): in OFFLINE mode the scorer replays with the judge recorded in `outputs/metrics.json`. Test: `test_offline_replay_keeps_the_recorded_judge_without_its_key`. A keyless clone then re-scored both sets, and the metrics and scores were identical to the commit.

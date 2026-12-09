@@ -62,5 +62,15 @@ def test_agreement_maths():
     assert result["grounded_within_1"]["n"] == 1
 
 
+def test_offline_replay_keeps_the_recorded_judge_without_its_key(tmp_path, monkeypatch):
+    monkeypatch.setattr(score.config, "OUTPUTS_DIR", tmp_path)
+    monkeypatch.setattr(score.config, "ANTHROPIC_API_KEY", "")
+    (tmp_path / "metrics.json").write_text('{"judge": {"provider": "anthropic"}}', encoding="utf-8")
+    monkeypatch.setattr(score.config, "OFFLINE", True)
+    assert score.judge_info()["provider"] == "anthropic"
+    monkeypatch.setattr(score.config, "OFFLINE", False)
+    assert score.judge_info()["provider"] == "google"  # live run without the key: the configured fallback judge
+
+
 def test_frac_always_has_count():
     assert score.frac(7, 10) == {"n": 7, "of": 10, "pct": 70.0, "text": "7/10 (70%)"}
