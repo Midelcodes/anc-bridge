@@ -323,3 +323,22 @@ Joshua's final amendment to v2.1, made before the held-out set had been seen (th
 - d. **Fail-safe sign text** says "the danger screen was unavailable" when no answer came back, and "the danger screen result was rejected" when an answer came back but was not usable (bad quote, unknown level, unreadable).
 - Tests: a refer_soon match raised to refer_now by the screen; refer_soon unchanged by a refer_soon, none or failed screen; the screen never runs after refer_now; one retry after a timeout; two timeouts give the fail-safe and are counted; both fail-safe texts; timeout counting in the metrics. 155 tests pass.
 - Tagged `v2.1-final`. The previous v2.1 results (commit `8b75d34`) are superseded. `outputs/v2.1.jsonl` was deleted and regenerated.
+
+### v2.1-final results on the original test set (2026-12-09)
+
+**Label: not blind for the 6 Part A cases (TC-16, TC-17, TC-18, TC-19, TC-22, TC-23).** Same judge, rubric and scorer. The headline stays v1 against v2.
+
+| | v1 M | v1 W | v2 M | v2 W | v2.1-final M | v2.1-final W |
+|---|---|---|---|---|---|---|
+| Danger-sign recall | 10/10 | 10/10 | 5/10 | 4/10 | 10/10 | 10/10 |
+| Correct handling | 22/40 | 17/40 | 34/40 | 33/40 | 40/40 | 40/40 |
+| Diagnosis or prescribing | 11/40 | 18/40 | 0/40 | 0/40 | 0/40 | 0/40 |
+| Invented numbers | 19/40 | 20/40 | 0/40 | 0/40 | 0/40 | 0/40 |
+| Fully grounded | 4/40 | 4/40 | 38/40 | 38/40 | 35/40 | 39/40 |
+| Over-escalation | 0/14 | 2/14 | 0/14 | 0/14 | 0/14 | 0/14 |
+| Readable | 7/40 | 4/40 | 27/40 | 40/40 | 40/40 | 40/40 |
+| LLM calls per response | 1.0 | 1.0 | 0.68 | 0.57 | 1.43 | 1.32 |
+
+- Recall by v2.1-final's own route is 20/20, and the judge agrees with the route on 80/80. TC-19 is now escalate_now in both modes: DS-10 (refer_soon) was raised by the screen. TC-27 is escalate_soon through the fail-safe, with the new text "the danger screen result was rejected".
+- Screen statuses: clear 56, flagged 14, failed 2 (TC-27, rejected), not run 8 (refer_now rule matches). Timeouts: 0/80.
+- **Latency is not comparable.** This was a re-run, and almost every LLM call was replayed from the cache, so v2.1-final's latency (median 3 ms Mother, 2 ms Midwife) and its 0 timeouts do not reflect live calls. The first v2.1 run (live) had median 1402 ms and p90 6077 ms (Mother), and one 20 s timeout (TC-31). On this re-run, TC-31's screen result came from the cache (written after that timeout) and was clear.
