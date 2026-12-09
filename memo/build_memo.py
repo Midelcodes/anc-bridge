@@ -37,7 +37,7 @@ CSS = """
 body { font-family: Arial, Helvetica, sans-serif; font-size: 9.1pt; line-height: 1.32; color: #0b0b0b; }
 h1 { font-size: 14pt; margin: 0 0 2pt 0; }
 h2 { font-size: 10.5pt; margin: 8pt 0 2pt 0; }
-p, li { margin: 0 0 4pt 0; }
+p, li { margin: 0 0 3pt 0; }
 ul { margin: 0 0 4pt 0; padding-left: 14pt; }
 img { width: 85%; margin: 2pt auto 0; display: block; }
 .caption { font-size: 7.5pt; color: #52514e; margin: 0 0 4pt 0; }

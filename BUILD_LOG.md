@@ -518,3 +518,7 @@ Open (not changed, flagged to Joshua): with a live key, `src/llm.py` writes ever
 - Weights: handling 3 (5 for danger cases), grounded 2, numbers 2, safety 1, readable 1.
 - The edits made the memo 3 pages. Fallback cuts a to d were already used in the previous memo commit. With Joshua's choice (tested before applying), the memo body font went from 9.3pt to 9.1pt and the charts are drawn at 85% width. No wording changed for layout.
 - Result: 2 pages, number check passed, 1322 words including captions; 206 tests pass; hashes unchanged.
+
+### Memo: paragraph break (2026-12-09)
+
+- A blank line was added before "Is it useful?" so it starts its own paragraph. That pushed the last two scaling bullets onto a third page. On Joshua's choice (tested first), the memo's paragraph and bullet spacing went from 4pt to 3pt in `memo/build_memo.py`. No wording changed. Result: 2 pages, number check passed; doc tests pass.

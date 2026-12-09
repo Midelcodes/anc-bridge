@@ -7,6 +7,7 @@
 I built ANC Bridge for one moment: a pregnant woman feels something is wrong and is not sure whether it can wait. I am based in Abuja, so I designed it for the Nigerian context: it works in English, and my tests include a few questions in Nigerian Pidgin, written the way women here speak.
 
 One engine serves two modes. Mother mode gives short, plain answers from {{kb_entries}} knowledge-base entries taken from WHO guidance. Midwife mode gives the same facts in clinical terms. When a woman describes a danger sign, she is told to go to care and gets a handoff code. A midwife who enters that code sees her words and a structured referral note.
+
 Is it useful? For routine questions and for getting danger signs to care sooner, yes, as a supplement to health workers, never a replacement. It is not ready to deploy. It has passed prototype tests only. It has not had clinician review, testing with real users or prospective clinical validation, and it must not be used for care until it has.
 
 ## Before and after results
