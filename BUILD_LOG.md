@@ -259,3 +259,30 @@ Found by Joshua's Phase 3 gate (own questions, not the test set). Approved by Jo
   - `tests/test_charts.py` checks every bar against `metrics.json` and every confusion table against `scores.csv`.
 - Reproducibility check: `OFFLINE=1 python -m eval.score` reproduced `metrics.json` exactly, except the agreement block, with no API calls.
 - The three worst v2 responses by weighted score are TC-19 Midwife (0.364), TC-16 Midwife (0.455) and TC-16 Mother (0.545). Four others tie at 0.545.
+
+## v2.1: after one more iteration (branch `v2.1`, 2026-12-09)
+
+Asked for by Joshua after Part A. v2 stays frozen on master as the primary result. The brief was to change the design, not the keywords: no pattern in `kb/danger_signs.yaml` was added or edited, and no phrase from the test set was added anywhere.
+
+- **One-way LLM danger screen** (`src/danger.py`: `screen`, `combine`). It runs only when the rules find no sign. Its prompt holds the text of KB-09, KB-10 and KB-11 only. It returns JSON {level, kb_ids, quote}.
+  - The result is rejected (treated as a failed screen) if the quote, normalised, is not a substring of the normalised question, if the output cannot be read, or if the level is unknown.
+  - KB IDs that do not fit the level are dropped; the level decides.
+  - Final level = `combine(rules, screen)`, the higher of the two. The screen never runs after a rule match, so it cannot lower one.
+  - Escalations use the same fixed templates and handoff code, with no generation call.
+  - The 20 s timeout runs in a worker thread.
+- **Offline fail-safe.** If the screen fails, times out, or has no cached result with OFFLINE=1, and the question contains a symptom word, the route is escalate_soon with a handoff code (sign `FAILSAFE`, KB-10). The word list in `danger.SYMPTOM_WORDS` comes from the vocabulary of KB-09, KB-10 and KB-11, plus plain forms of the same words (blood, belly, stomach, kick, move, temperature, unwell), not from the test set.
+- **Mother footer** rewritten from Flesch-Kincaid grade 9.8 to 3.5. Same meaning, the same eight KB-09 and KB-11 signs, and "nearest health facility now".
+- `src/handoff.py`: escalations from the screen or the fail-safe say "Signs flagged", not "Signs matched by rules". `src/engine.py`: new `danger_screen` field in `Response`.
+- **Architecture note** (README): "The LLM can raise caution, never lower it."
+- **Tests** (`tests/test_v2_1.py`):
+  - the screen cannot downgrade a rule match (it is never called);
+  - `combine` only raises;
+  - a valid screen flag escalates with the template and no generation;
+  - an invalid quote is rejected, and with symptom words the fail-safe escalates soon;
+  - offline symptom questions escalate soon with 0 LLM calls;
+  - a screen timeout triggers the fail-safe;
+  - the screen prompt holds only KB-09, KB-10 and KB-11;
+  - the footer is grade 6 or below and keeps the signs.
+  Existing tests were updated only where v2.1 changes behaviour (the fake LLM answers screen calls; the extra screen call is counted; the template test skips the rewritten Mother footer).
+- Live smoke test (own questions): "seeing double since morning and my head is pounding" was flagged refer_now (KB-09) with a valid quote; the tetanus question was screened clear and answered; "What are the danger signs I should teach my clients?" was screened clear and answered.
+- Cost: questions with no rule match now make one more LLM call (the screen).

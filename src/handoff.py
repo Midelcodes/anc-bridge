@@ -57,7 +57,8 @@ def build_note(source, weeks, words, matches, level):
     else:
         situation = f'{stage}. Described by the health worker: "{words}"'
         background = "Entered in ANC Bridge Midwife mode."
-    assessment = f"Signs matched by rules: {signs_text(matches)}. No diagnosis made."
+    by_rules = all(m["id"].startswith("DS-") for m in matches)
+    assessment = f"Signs {'matched by rules' if by_rules else 'flagged'}: {signs_text(matches)}. No diagnosis made."
     if level == "refer_now":
         kb_ids = sorted({m["kb_id"] for m in matches if m["level"] == "refer_now"})
         recommendation = f"Refer now per {' and '.join(kb_ids)}. Clinical assessment required."

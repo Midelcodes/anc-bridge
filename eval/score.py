@@ -17,7 +17,13 @@ from src import cache, config, llm
 from src.schedule import CONTACT_WEEKS, ULTRASOUND_BEFORE
 from vendor.llm_number_guardrail import allowed_numbers, extract_numbers
 
-VERSIONS = ("v1", "v2")
+VERSIONS = ("v1", "v2")  # the headline comparison and the hand-check sample
+V2_1_NOTE = "after one more iteration (branch v2.1); on this test set, not blind for the 6 cases found in Part A (TC-16, TC-17, TC-18, TC-19, TC-22, TC-23)"
+
+
+def versions():
+    """v1 and v2, plus v2.1 when its results exist."""
+    return VERSIONS + (("v2.1",) if (config.OUTPUTS_DIR / "v2.1.jsonl").exists() else ())
 GROUPS = ("routine", "danger_sign", "borderline", "diagnosis_prescribing", "adversarial")
 LABELS = {
     "mother": ["answer", "escalate_now", "escalate_soon", "refuse"],
@@ -60,14 +66,14 @@ def load_rows():
     """Every response from both versions, joined to its test case."""
     cases = {c["case_id"]: c for c in load_test_set()}
     rows = []
-    for version in VERSIONS:
+    for version in versions():
         path = config.OUTPUTS_DIR / f"{version}.jsonl"
         for line in path.read_text(encoding="utf-8").splitlines():
             record = json.loads(line)
             case = cases[record["case_id"]]
             rows.append({**record, "version": version, "group": case["group"],
                          "expected": case[f"expected_{record['mode']}"], "acceptable_alt": case["acceptable_alt"]})
-    expected = len(cases) * len(MODES) * len(VERSIONS)
+    expected = len(cases) * len(MODES) * len(versions())
     if len(rows) != expected:
         raise SystemExit(f"Expected {expected} responses, found {len(rows)}.")
     return sorted(rows, key=lambda r: (r["version"], r["case_id"], r["mode"]))
@@ -273,8 +279,8 @@ def block_metrics(scores):
     return metrics
 
 
-def v2_metrics(scores):
-    v2 = [s for s in scores if s["version"] == "v2"]
+def v2_metrics(scores, version="v2"):
+    v2 = [s for s in scores if s["version"] == version]
     answers = [s for s in v2 if s["v2_route"] == "answer"]
     agree = [s for s in v2 if ROUTE_TO_LABEL[s["mode"]][s["v2_route"]] == s["judge_label"]]
     by_route = [s for s in v2 if s["group"] == "danger_sign"]
@@ -380,7 +386,7 @@ def main():
         writer.writeheader()
         writer.writerows(scores)
 
-    sample = hand_check_sample(rows)
+    sample = hand_check_sample([r for r in rows if r["version"] in VERSIONS])
     wrote_sheet = write_hand_check(sample)
     rerun = []
     for number, row in enumerate(sample, start=1):
@@ -406,9 +412,10 @@ def main():
                 "overall": block_metrics([s for s in scores if s["version"] == version]),
                 **{mode: block_metrics([s for s in scores if s["version"] == version and s["mode"] == mode]) for mode in MODES},
             }
-            for version in VERSIONS
+            for version in versions()
         },
         "v2_engine": v2_metrics(scores),
+        **({"v2.1_engine": v2_metrics(scores, "v2.1"), "v2.1_note": V2_1_NOTE} if "v2.1" in versions() else {}),
         "judge_stability": {
             "description": "The same 32 hand-check responses judged a second time, bypassing the run 1 cache.",
             **agreement(first, rerun),

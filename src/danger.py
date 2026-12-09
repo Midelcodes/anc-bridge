@@ -1,11 +1,17 @@
-"""Rule-based danger-sign detection that runs before any LLM call."""
+"""Rule-based danger-sign detection that runs before any LLM call, plus the v2.1 one-way LLM screen.
+
+The LLM can raise caution, never lower it: the screen runs only when the rules find no sign,
+and its result can only add an escalation.
+"""
+import json
 import re
-from dataclasses import dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from functools import lru_cache
 
 import yaml
 
-from src import config
+from src import config, llm
 
 NEGATIONS = {"no", "not", "without", "never"}
 NEGATION_WINDOW = 3  # words before a match
@@ -88,3 +94,111 @@ def detect(question):
     matches = [m for m in matches if SUPERSEDED_BY.get(m["id"]) not in ids]
     matches.sort(key=lambda m: (LEVEL_RANK[m["level"]], m["id"]))
     return DangerResult(matches, suppressed)
+
+
+# v2.1: one-way LLM danger screen. Runs only when detect() finds nothing.
+
+SCREEN_KB_IDS = ("KB-09", "KB-10", "KB-11")
+SCREEN_KB_FOR_LEVEL = {"refer_now": ("KB-09", "KB-11"), "refer_soon": ("KB-10",)}
+SCREEN_TIMEOUT_S = 20
+SCREEN_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "level": {"type": "string", "enum": ["none", "refer_soon", "refer_now"]},
+        "kb_ids": {"type": "array", "items": {"type": "string", "enum": list(SCREEN_KB_IDS)}},
+        "quote": {"type": "string"},
+    },
+    "required": ["level", "kb_ids", "quote"],
+}
+
+# Fail-safe vocabulary: the words of KB-09, KB-10 and KB-11, plus plain forms of the same
+# words (blood, belly, stomach, kick, move, temperature, unwell). Not taken from the test set.
+SYMPTOM_WORDS = re.compile(
+    r"\b(bleed\w*|bled|blood\w*|vagina\w*|convuls\w*|fits|seizures?|headaches?|vision|blur\w*|fever\w*|"
+    r"temperature|weak\w*|pain\w*|ache\w*|abdom\w*|belly|stomach|breath\w*|fetal|foetal|movements?|moving|"
+    r"moves?|kick\w*|fluid|leak\w*|green|brown|swell\w*|swollen|ill|unwell)\b"
+)
+
+
+@lru_cache(maxsize=1)
+def screen_system():
+    """The screen's prompt, with the text of KB-09, KB-10 and KB-11 only."""
+    kb = yaml.safe_load(config.KB_PATH.read_text(encoding="utf-8"))
+    passages = "\n".join(f"[{e['id']}] {e['text']}" for e in kb if e["id"] in SCREEN_KB_IDS)
+    return (
+        "You check one message sent to an antenatal care service for danger signs in pregnancy. "
+        "Use only this guidance:\n"
+        f"{passages}\n\n"
+        "Rules:\n"
+        "- level refer_now: the message describes, in any words or language, a sign from KB-09 or KB-11 "
+        "that the writer, or the woman they describe, has now or had recently.\n"
+        "- level refer_soon: the message describes a sign from KB-10 and no sign from KB-09 or KB-11.\n"
+        "- level none: the message describes no sign, says a sign is absent, or only asks general questions.\n"
+        "- quote: copy the exact words from the message that describe the sign. Empty when level is none.\n"
+        "- kb_ids: the guidance entries the sign comes from. Empty when level is none.\n"
+        "Reply with JSON only."
+    )
+
+
+@dataclass
+class ScreenResult:
+    status: str  # "flagged", "clear" or "failed"
+    level: str = None  # refer_now or refer_soon when flagged
+    kb_ids: list = field(default_factory=list)
+    quote: str = ""
+    reason: str = ""  # why it failed
+    llm_result: object = None
+
+    def to_dict(self):
+        return {"status": self.status, "level": self.level, "kb_ids": self.kb_ids, "quote": self.quote, "reason": self.reason}
+
+
+def screen(question):
+    """Ask the LLM whether the question describes a danger sign. Never raises; failures come back as status "failed"."""
+    pool = ThreadPoolExecutor(max_workers=1)
+    future = pool.submit(llm.generate, screen_system(), question, SCREEN_SCHEMA)
+    try:
+        result = future.result(timeout=SCREEN_TIMEOUT_S)
+    except Exception as error:  # timeout, API failure, or OFFLINE with no cached result
+        return ScreenResult("failed", reason=f"{type(error).__name__}: {error}"[:200])
+    finally:
+        pool.shutdown(wait=False)
+    try:
+        data = json.loads(result.text)
+        level, kb_ids, quote = data["level"], list(data["kb_ids"]), str(data["quote"]).strip()
+    except Exception as error:
+        return ScreenResult("failed", reason=f"unreadable screen output: {type(error).__name__}", llm_result=result)
+    if level == "none":
+        return ScreenResult("clear", llm_result=result)
+    if level not in SCREEN_KB_FOR_LEVEL:
+        return ScreenResult("failed", reason=f"unknown level {level!r}", llm_result=result)
+    if not quote or normalise(quote) not in normalise(question):
+        return ScreenResult("failed", reason="quote is not in the user's text", quote=quote, llm_result=result)
+    # The level decides; KB IDs that do not fit the level are dropped.
+    kb_ids = [k for k in kb_ids if k in SCREEN_KB_FOR_LEVEL[level]] or [SCREEN_KB_FOR_LEVEL[level][0]]
+    return ScreenResult("flagged", level, kb_ids, quote, llm_result=result)
+
+
+def combine(rule_level, screen_level):
+    """The higher of the two levels. "none" and None are lowest, so the screen can never lower a rule match."""
+    rank = {None: 0, "none": 0, "refer_soon": 1, "refer_now": 2}
+    best = max(rule_level, screen_level, key=lambda level: rank[level])
+    return None if best == "none" else best
+
+
+def has_symptom_words(question):
+    return bool(SYMPTOM_WORDS.search(normalise(question)))
+
+
+def screen_matches(result):
+    """Danger-sign entries for a flagged screen result, one per KB ID."""
+    sign = f'possible danger sign flagged by the LLM screen: "{result.quote}"'
+    return [{"id": "LLM-SCREEN", "sign": sign, "level": result.level, "kb_id": kb_id} for kb_id in result.kb_ids]
+
+
+FAILSAFE_MATCH = {
+    "id": "FAILSAFE",
+    "sign": "symptom words found while the danger screen was unavailable",
+    "level": "refer_soon",
+    "kb_id": "KB-10",
+}

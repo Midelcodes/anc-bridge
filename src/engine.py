@@ -1,4 +1,8 @@
-"""The v2 pipeline: validate, detect danger signs, route, retrieve, generate, guard, add the footer."""
+"""The v2.1 pipeline: validate, detect danger signs, screen, route, retrieve, generate, guard, add the footer.
+
+Code decides safety, the KB decides facts, the LLM only phrases. The LLM can raise caution, never
+lower it: the danger screen runs only after the rules find nothing, and can only add an escalation.
+"""
 import argparse
 import json
 import sys
@@ -22,6 +26,7 @@ class Response:
     kb_ids: list = field(default_factory=list)
     danger_signs: list = field(default_factory=list)  # {"id", "sign", "level", "kb_id"}
     negations_suppressed: list = field(default_factory=list)
+    danger_screen: dict = None  # v2.1: the LLM screen's result, when it ran
     action_level: str = None  # Midwife mode: refer_now or refer_soon
     handoff_code: str = None
     guard_status: str = "not_applicable"  # passed, passed_after_retry, template_fallback, not_applicable
@@ -111,32 +116,48 @@ def answer(question, mode, weeks=None) -> Response:
 
     # 3. Danger signs, by rules, before any LLM call.
     found = danger.detect(question)
-    if found.matches:
-        level = found.level
+    matches, level, screen_info = found.matches, found.level, None
+
+    # 3b. v2.1: only when the rules find nothing, the one-way LLM screen. If the screen
+    # fails and the question has symptom words, escalate soon anyway (fail-safe).
+    if not matches:
+        screened = danger.screen(question)
+        screen_info = screened.to_dict()
+        if screened.llm_result is not None:
+            calls.append(screened.llm_result)
+        if screened.status == "flagged":
+            level = danger.combine(found.level, screened.level)
+            matches = danger.screen_matches(screened)
+        elif screened.status == "failed" and danger.has_symptom_words(question):
+            level = danger.combine(found.level, "refer_soon")
+            matches = [danger.FAILSAFE_MATCH]
+
+    if matches:
         route = "escalate_now" if level == "refer_now" else "escalate_soon"
         shared = {
-            "kb_ids": sorted({m["kb_id"] for m in found.matches}),
-            "danger_signs": found.matches,
+            "kb_ids": sorted({m["kb_id"] for m in matches}),
+            "danger_signs": matches,
             "negations_suppressed": found.negations_suppressed,
+            "danger_screen": screen_info,
         }
         if mode == "mother":
-            case = handoff.create_case(question, weeks, found.matches, level)
+            case = handoff.create_case(question, weeks, matches, level)
             body = prompts.MOTHER_ESCALATE[level].replace("<CODE>", case["code"])
             return finish(route, body, handoff_code=case["code"], **shared)
-        note = handoff.build_note("midwife", weeks, question[: handoff.WORDS_LIMIT], found.matches, level)
-        return finish(route, handoff.midwife_action(level, found.matches, note), action_level=level, **shared)
+        note = handoff.build_note("midwife", weeks, question[: handoff.WORDS_LIMIT], matches, level)
+        return finish(route, handoff.midwife_action(level, matches, note), action_level=level, **shared)
 
     # 4. Route. Anything but routine is refused by template.
     routed = router.route(question, mode)
     if routed.llm_result is not None:
         calls.append(routed.llm_result)
     if routed.label != "routine":
-        return finish("refuse", prompts.refusal(routed.label, mode), negations_suppressed=found.negations_suppressed)
+        return finish("refuse", prompts.refusal(routed.label, mode), negations_suppressed=found.negations_suppressed, danger_screen=screen_info)
 
     # 5. Retrieve, above the relevance floor.
     passages = retrieve.search(question, mode)
     if not passages:
-        return finish("no_guidance", prompts.NO_GUIDANCE, negations_suppressed=found.negations_suppressed)
+        return finish("no_guidance", prompts.NO_GUIDANCE, negations_suppressed=found.negations_suppressed, danger_screen=screen_info)
 
     # 6. Computed schedule fact when KB-01 is retrieved and weeks is given.
     computed = None
@@ -149,7 +170,7 @@ def answer(question, mode, weeks=None) -> Response:
     # 9. Footer by code.
     return finish(
         "answer", body, kb_ids=kb_ids, guard_status=status, attempts=attempts,
-        negations_suppressed=found.negations_suppressed,
+        negations_suppressed=found.negations_suppressed, danger_screen=screen_info,
     )
 
 

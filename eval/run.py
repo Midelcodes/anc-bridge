@@ -28,7 +28,8 @@ def answer_v2(question, mode, weeks):
     }
 
 
-ANSWERERS = {"v1": answer_v1, "v2": answer_v2}
+# On branch v2.1 the engine is v2.1. "v2" results come from the frozen v2 code on master (tag v2-frozen).
+ANSWERERS = {"v1": answer_v1, "v2.1": answer_v2}
 
 
 def load_test_set():
@@ -64,7 +65,7 @@ def done_keys(out_path):
 def run(version, out_path):
     """Answer every case in both modes, appending one line per response. Returns lines written."""
     verify_test_set_hash()
-    if version == "v2":
+    if version != "v1":
         # Eval cases stay in memory. outputs/handoffs.json is for the SYNTHETIC demo only.
         handoff._save_file = lambda: None
     answer = ANSWERERS[version]
