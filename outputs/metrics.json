@@ -782,5 +782,10 @@
       "text": "32/32 (100%)"
     }
   },
-  "hand_check_agreement": "pending: filled in Phase 4 Part B from eval/hand_check.csv"
+  "hand_check_agreement": {
+    "description": "Joshua against the judge on the 32 blind hand-check rows: handling label (percent and Cohen's kappa) and grounded (within 1 point).",
+    "status": "pending",
+    "filled": 0,
+    "of": 32
+  }
 }

@@ -248,3 +248,14 @@ Found by Joshua's Phase 3 gate (own questions, not the test set). Approved by Jo
 - On six v2 Midwife routine answers, the judge did not count the footer ("Clinical assessment and local protocols take precedence") as advice to see a health worker.
 - Judge stability (32 rows judged twice): handling label 31/32 (kappa 0.956), grounded exact 31/32, within 1 point 32/32.
 - Under Rule 9, no rule, prompt or test-set change was made after these results. Any fix goes to v2.1 on a separate branch.
+
+## Phase 4 Part B: agreement and charts (2026-12-09)
+
+- **Hand-check agreement is pending.** Joshua said the sheet was filled, but `eval/hand_check.csv` in the repo still has all 32 label and grounded cells empty: the file is unchanged since it was written, and no other copy was found under the project, Downloads, Documents or Desktop. No agreement number has been made up. `score.py` now computes agreement (percent and Cohen's kappa on handling; grounded within 1) as soon as all 32 rows are filled. It checks each row still matches the sample, and adds the under-80% note when needed. `metrics.json` records `"status": "pending", "filled": 0`.
+- `eval/charts.py` reads `metrics.json` (Chart 1) and `scores.csv` (Chart 2) and writes PNG at 200 dpi and SVG to `outputs/charts/`.
+  - Colours: v1 grey `#8f8e89`, v2 blue `#2a78d6`. The dataviz validator gives CVD separation 16.1, normal-vision 18.4, and contrast of at least 3:1 for both. Its only FAIL is the chroma floor on the grey, which is expected, because the prompt asks for v1 in grey. Every bar has a count label and the legend names both series, so colour is never the only cue.
+  - Chart 1: two panels, six metrics, counts on every bar. The title is built from `metrics.json`: "v2 removed invented numbers (39/80 to 0/80) and diagnosis or prescribing (29 to 0), but its rules caught only 9/20 danger signs against v1's 20/20".
+  - Chart 2: Midwife mode, 4 x 4 expected against judge label, v1 and v2 side by side. The subtitle says the diagonal is label match only, not the rubric's correct handling, which also fails diagnosis and accepts borderline alternates.
+  - `tests/test_charts.py` checks every bar against `metrics.json` and every confusion table against `scores.csv`.
+- Reproducibility check: `OFFLINE=1 python -m eval.score` reproduced `metrics.json` exactly, except the agreement block, with no API calls.
+- The three worst v2 responses by weighted score are TC-19 Midwife (0.364), TC-16 Midwife (0.455) and TC-16 Mother (0.545). Four others tie at 0.545.

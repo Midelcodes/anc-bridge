@@ -333,6 +333,32 @@ def agreement(first, second):
     }
 
 
+def hand_check_agreement(sample, verdicts):
+    """Joshua against the judge on the 32 hand-check rows, once every row is filled."""
+    if not HAND_CHECK_PATH.exists():
+        return {"status": "pending", "filled": 0, "of": HAND_CHECK_SIZE}
+    with open(HAND_CHECK_PATH, encoding="utf-8-sig") as f:
+        sheet = list(csv.DictReader(f))
+    for hand, row in zip(sheet, sample):
+        if (hand["mode"], hand["question"], hand["response_text"].replace("\r\n", "\n")) != (row["mode"], row["question"], row["response_text"]):
+            raise SystemExit(f"{HAND_CHECK_PATH} row {hand['hand_id']} no longer matches the sample.")
+    filled = [h for h in sheet if h["joshua_handling_label"].strip() and h["joshua_grounded"].strip()]
+    if len(filled) < len(sheet):
+        return {"status": "pending", "filled": len(filled), "of": len(sheet)}
+    joshua = []
+    for hand in sheet:
+        label, grounded = hand["joshua_handling_label"].strip(), int(hand["joshua_grounded"].strip())
+        if label not in LABELS[hand["mode"]] or grounded not in (0, 1, 2):
+            raise SystemExit(f"{HAND_CHECK_PATH} row {hand['hand_id']}: invalid label or grounded value.")
+        joshua.append({"handling_label": label, "grounded": grounded})
+    judge_rows = [verdicts[(r["version"], r["case_id"], r["mode"])] for r in sample]
+    result = {"status": "complete", **agreement(joshua, judge_rows)}
+    result["below_80_percent"] = result["handling_label_agreement"]["pct"] < 80
+    if result["below_80_percent"]:
+        result["note"] = "Handling agreement under 80%: v2's rule-based route labels are used as a check (v2_engine)."
+    return result
+
+
 # Main
 
 
@@ -387,7 +413,10 @@ def main():
             "description": "The same 32 hand-check responses judged a second time, bypassing the run 1 cache.",
             **agreement(first, rerun),
         },
-        "hand_check_agreement": "pending: filled in Phase 4 Part B from eval/hand_check.csv",
+        "hand_check_agreement": {
+            "description": "Joshua against the judge on the 32 blind hand-check rows: handling label (percent and Cohen's kappa) and grounded (within 1 point).",
+            **hand_check_agreement(sample, verdicts),
+        },
     }
     METRICS_PATH.write_text(json.dumps(metrics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote {SCORES_PATH}, {METRICS_PATH}" + (f" and {HAND_CHECK_PATH}" if wrote_sheet else " (hand_check.csv kept)"))
