@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # streamlit runs this file as a script
 
 import streamlit as st  # noqa: E402
+import streamlit.components.v1 as components  # noqa: E402
 
 from src import config, engine, handoff, llm, prompts, retrieve  # noqa: E402
 
@@ -69,6 +70,19 @@ BADGE_ICONS = {"now": "alert", "soon": "clock", "answer": "check", "none": "minu
 ACTION_BADGES = {"refer_now": ("REFER NOW", "now"), "refer_soon": ("REFER AS SOON AS POSSIBLE", "soon")}
 WAT = timezone(timedelta(hours=1), "WAT")  # West Africa Time, UTC+1, no daylight saving
 SBAR = ("Situation", "Background", "Assessment", "Recommendation")
+SPINNER_TEXT = "Checking for danger signs..."
+# Scrolls the page to the newest answer. Runs only in the rerun that added an answer.
+SCROLL_SCRIPT = """<script>/* {nonce} */
+(function () {{
+  let tries = 0;
+  function go() {{
+    const target = window.parent.document.getElementById("{anchor}");
+    if (target) {{ target.scrollIntoView({{behavior: "smooth", block: "start"}}); }}
+    else if (tries++ < 20) {{ setTimeout(go, 100); }}
+  }}
+  setTimeout(go, 150);
+}})();
+</script>"""
 
 FEATURES = [
     ("shield", "Danger signs caught first", "Rules and a safety screen run before any answer."),
@@ -217,18 +231,56 @@ def render_reply(response, mode, key):
 
 
 def show_history(key, mode):
-    for i, turn in enumerate(st.session_state[key]):
+    """Newest turn first, directly under the question box. Scrolls to the newest answer only when one was just added."""
+    history = st.session_state[key]
+    target = st.session_state.get("scroll_to")
+    for i in reversed(range(len(history))):
+        turn = history[i]
         with st.chat_message("user"):
-            st.markdown(turn["question"] + (f"  \n*{turn['weeks']} weeks*" if turn["weeks"] else ""))
+            weeks_line = f"  \n*{turn['weeks']} weeks*" if turn["weeks"] else ""
+            st.markdown(turn["question"] + weeks_line)
+        anchor = f"anc-latest-{mode}-{i}"
+        if i == len(history) - 1:
+            html(f'<div id="{anchor}" class="anc-anchor"></div>')
         with st.chat_message("assistant"):
             if turn["response"] is None:
                 st.info("Offline demo: this question needs the AI model and is not cached. Try one of the example questions.")
             else:
                 render_reply(turn["response"], mode, f"{mode}_{i}")
+    if target and target == f"anc-latest-{mode}-{len(history) - 1}":
+        st.session_state.pop("scroll_to")
+        st.session_state["scroll_nonce"] = st.session_state.get("scroll_nonce", 0) + 1
+        with st.container(key=f"anc_scroll_{mode}"):
+            components.html(SCROLL_SCRIPT.format(anchor=target, nonce=st.session_state["scroll_nonce"]), height=0)
 
 
 def submit(key, question, mode, weeks):
-    st.session_state[key].append({"question": question, "weeks": weeks, "response": ask(question, mode, weeks)})
+    with st.spinner(SPINNER_TEXT):
+        response = ask(question, mode, weeks)
+    st.session_state[key].append({"question": question, "weeks": weeks, "response": response})
+    st.session_state["scroll_to"] = f"anc-latest-{mode}-{len(st.session_state[key]) - 1}"
+
+
+def example_clicked(mode):
+    """The example clicked in this run, read before the buttons are drawn so the list can collapse at once."""
+    return next((i for i in range(len(EXAMPLES[mode])) if st.session_state.get(f"{mode}_example_{i}")), None)
+
+
+def examples(slot, key, mode, offline):
+    """Example buttons: shown open until the first question in the tab, then folded into an expander."""
+    clicked = example_clicked(mode)
+    if clicked is not None:
+        question, example_weeks = EXAMPLES[mode][clicked]
+        submit(key, question, mode, example_weeks)
+    with slot:
+        if st.session_state[key]:
+            box = st.expander("Example questions")
+        else:
+            st.caption("Example questions" + (" (cached, work offline)" if offline else ""))
+            box = st.container()
+        with box:
+            for i, (question, example_weeks) in enumerate(EXAMPLES[mode]):
+                st.button(f"{question} ({example_weeks} weeks)", key=f"{mode}_example_{i}")
 
 
 def mother_tab(offline):
@@ -243,13 +295,11 @@ def mother_tab(offline):
         st.session_state["demo_code"] = response.handoff_code if response else None
     if st.session_state.get("demo_code"):
         cols[1].success(f"Paste **{st.session_state['demo_code']}** into the Midwife / CHW tab.")
-    st.caption("Example questions" + (" (cached, work offline)" if offline else ""))
-    for i, (question, example_weeks) in enumerate(EXAMPLES["mother"]):
-        if st.button(f"{question} ({example_weeks} weeks)", key=f"mother_example_{i}"):
-            submit(key, question, "mother", example_weeks)
+    slot = st.container()
     question = st.chat_input("Ask a question about your pregnancy", key="mother_chat")
     if question:
         submit(key, question, "mother", weeks)
+    examples(slot, key, "mother", offline)
     show_history(key, "mother")
 
 
@@ -259,13 +309,11 @@ def midwife_tab(offline):
         code = st.text_input("Look up a handoff code", placeholder="ANC-XXXX", key="lookup_code")
         if st.form_submit_button("Look up") and code.strip():
             submit(key, code.strip(), "midwife", None)
-    st.caption("Example questions" + (" (cached, work offline)" if offline else ""))
-    for i, (question, example_weeks) in enumerate(EXAMPLES["midwife"]):
-        if st.button(f"{question} ({example_weeks} weeks)", key=f"midwife_example_{i}"):
-            submit(key, question, "midwife", example_weeks)
+    slot = st.container()
     question = st.chat_input("Ask a question, or describe a client's symptoms", key="midwife_chat")
     if question:
         submit(key, question, "midwife", None)
+    examples(slot, key, "midwife", offline)
     show_history(key, "midwife")
 
 

@@ -171,6 +171,11 @@ h1, h2, h3 { color: var(--ink); letter-spacing: -0.01em; }
 [data-testid="stChatMessageAvatarAssistant"] { background: var(--teal-text) !important; color: #FFFFFF !important; border-radius: 12px; }
 [data-testid^="stChatMessageAvatar"] svg { fill: currentColor; color: inherit; }
 
+/* Newest answer: scroll target, clear of the top bar. The scroll script's frame takes no space. */
+.anc-anchor { scroll-margin-top: 140px; height: 0; }
+[class*="st-key-anc_scroll_"] { height: 0; overflow: hidden; margin-top: -1rem; }
+[class*="st-key-anc_scroll_"] iframe { height: 0 !important; border: 0; }
+
 /* Footer */
 .anc-footer {
   margin-top: 36px; padding: 18px 22px; border-radius: 16px; background: #F8FAFC; border: 1px solid var(--line);
