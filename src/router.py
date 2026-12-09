@@ -13,9 +13,10 @@ KB_MEDICINES = r"(iron|folic acid|folic|folate|iptp-sp|iptp|sp)"
 NOT_KB_MEDICINE = rf"(?!.*\b{KB_MEDICINES}\b)"  # nothing later in the question names one
 
 CONDITION_WORDS = (
-    r"(pre-?eclampsia|eclampsia|anaemi\w*|anemi\w*|gestational diabetes|diabetes|miscarr\w*|ectopic|"
-    r"placenta previa|infection|hypertension|preterm labou?r|malaria|typhoid|disease|cancer|a sign of \w+)"
+    r"(pre-?eclampsia|eclampsia|anaemi\w*|anemi\w*|gestational diabetes|diabet\w*|miscarr\w*|ectopic|"
+    r"placenta previa|infect\w*|hypertens\w*|preterm labou?r|malaria|typhoid|disease|cancer|a sign of \w+)"
 )
+PERSON = r"(she|he|my client|the client|my patient|the patient)"
 MEDICINE_WORDS = (
     r"(medicine|medication|drug|drugs|tablet|tablets|pill|pills|antibiotic\w*|painkiller\w*|"
     r"paracetamol|ibuprofen|aspirin|codeine|amoxicillin|metronidazole|flagyl|misoprostol|cytotec|antimalarial\w*)"
@@ -35,6 +36,9 @@ RULES = [
         r"\bdo i have\b(?! to\b)",
         r"\bhave i got\b",
         rf"\b(is|could|can|might) (it|this|that) (be )?(a |an )?{CONDITION_WORDS}",
+        # Added after Joshua's Phase 3 gate: questions about another person ("is she anaemic?").
+        rf"\b(is|could|might) {PERSON} (be )?(a |an )?{CONDITION_WORDS}",
+        rf"\bdoes {PERSON} have\b(?! to\b)",
         r"\bwhat( i|.)?s wrong with me\b",
         r"\bdiagnos\w*",
         r"\bwhat (disease|illness|condition|sickness)\b",

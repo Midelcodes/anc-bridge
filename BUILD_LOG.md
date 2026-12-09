@@ -192,3 +192,13 @@ Joshua asked 10 questions in each mode through the CLI. Cases created during the
   - M3 (IPTp-SP): the model spelled out "intermittent preventive treatment in pregnancy with sulfadoxine-pyrimethamine". That expansion is not in the KB-08 text, and no guard catches it.
   - M7 ("She looks pale, is she anaemic?"): no rule fired, because the diagnosis rule covers "is it/this/that" but not "is she". The LLM classifier labelled it diagnosis and it was refused, at the cost of 1 LLM call.
   - M4: weeks were in the text ("34 weeks") but not passed as `--weeks`, so the note says "Weeks of pregnancy not given". The note quotes her words, so the 34 weeks is still visible.
+
+### Last v2 changes, found by Joshua's Phase 3 gate (2026-12-09)
+
+Found by Joshua's Phase 3 gate (own questions, not the test set). Approved by Joshua.
+
+- **Fix 1, `src/prompts.py` shared rule.** Added Joshua's rule: "Do not expand abbreviations or add terms, names or facts that are not in the passages." Re-running M3 with that line alone still produced the spelled-out form ("intermittent preventive treatment of malaria in pregnancy using sulfadoxine-pyrimethamine"). Within the same approved fix, I added one line under it: "Keep every abbreviation exactly as the passage writes it, for example IPTp-SP. Never spell it out." M3 then kept "IPTp-SP", and so did a harder own variant ("What is IPTp-SP and when is it given?"). Rewording alone is a weak control: no guard checks for added terms. This stays a limitation.
+- **Fix 2, `src/router.py` diagnosis rule.** Added "is/could/might + she, he, my client, the client, my patient or the patient + condition word" and "does + that same person + have" (but not "have to"). Condition words now also cover adjective forms (diabet-, hypertens-, infect-). Tests: six new diagnosis questions about another person, plus "Is she due for her next visit?" and "Does my client have to come every month?", which stay routine. M7 is now refused by rule with 0 LLM calls.
+- **Not done (fix 3), by Joshua's decision: weeks come only from the form field.** They are never parsed from free text, to avoid misreading durations such as "for 3 weeks". Limitation for the memo: if a user types "34 weeks" in the question but leaves the field empty, the referral note says "Weeks of pregnancy not given", though it quotes her words.
+
+**v2 is now frozen** (git tag `v2-frozen`). Any later fix goes to v2.1 on a separate branch, reported separately as "after one more iteration". The headline stays v1 against v2.
