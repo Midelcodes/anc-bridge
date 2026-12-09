@@ -7,7 +7,7 @@ Hi Drew,
 Thank you for the case study. My submission:
 
 - Repo: https://github.com/Midelcodes/anc-bridge
-- Live app: [add the Railway link if deployed, or delete this line]
+- Live app: https://anc-bridge.up.railway.app
 - Memo: attached (PDF, 2 pages)
 
 ANC Bridge is an antenatal care assistant for pregnant women in Nigeria and their midwives: rules and a one-way LLM screen catch danger signs, answers come only from a small WHO-based knowledge base, and a handoff code passes urgent cases to a midwife.

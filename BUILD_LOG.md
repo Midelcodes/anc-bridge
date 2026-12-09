@@ -483,3 +483,15 @@ Requested by Joshua before setting a live Gemini key on Railway. No change to th
 Checks: 199 tests pass; the test-set and held-out hashes match their records; KB tests pass. Headless with `HANDOFF_PERSIST=0` and no key: health ok, banner shown, demo handoff works, `outputs/handoffs.json` not written, and the demo question not in the server log.
 
 Open (not changed, flagged to Joshua): with a live key, `src/llm.py` writes every new LLM call, including the user's question in the prompt, to `outputs/cache/` on the server's disk. On Railway the disk is ephemeral, but this is still stored user text.
+
+### No cache writes on the server (2026-12-09)
+
+- **`CACHE_WRITE`** (default 1). With 0, `src/llm.py` still reads cached calls but never writes new ones to `outputs/cache/`, so questions typed on the live app are not stored on the server. It changes storage only: prompts, model calls, retries, fallback and returned results are unchanged. The only code change is the existing `cache.put` call moved under `if config.CACHE_WRITE`. Since `v2.1-final`, `src/` differs only in storage (`config.py`, `handoff.py`, `llm.py`).
+- Tests (`tests/test_deploy.py`):
+  - (a) with CACHE_WRITE=0, a new call writes nothing, and the same call goes to the model again;
+  - the default still writes;
+  - (b) every cached example answer in the app replays with no model call and no new cache file;
+  - (c) the four `make offline-demo` questions give the same routes (answer, answer, escalate_now, refuse) with no new cache file;
+  - config reads the variable.
+- Live URL `https://anc-bridge.up.railway.app` (HTTP 200, health ok) added to the README (top and "Live demo") and to the email draft's "Live app" line. There was no older demo URL in the README or the app to replace.
+- 206 tests pass; test-set and held-out hashes match their records; `kb/`, `eval/`, `outputs/` and the memo are unchanged.

@@ -152,3 +152,96 @@ def test_engine_and_app_never_print_user_text_answers_or_the_key(monkeypatch, ca
         assert text not in logs
     page = " ".join(str(e.value) for e in [*at.markdown, *at.info, *at.warning, *at.error, *at.success, *at.caption, *at.code])
     assert KEY not in page
+
+
+# CACHE_WRITE: no new LLM calls (with the user's question) stored on the server
+
+
+class _Answer:
+    usage_metadata = type("Usage", (), {"prompt_token_count": 9, "candidates_token_count": 4})()
+
+    def __init__(self, text):
+        self.text = text
+
+
+def working_gemini(monkeypatch, text='{"label": "routine"}'):
+    calls = []
+
+    class Models:
+        def generate_content(self, model, contents, config):
+            calls.append(contents)
+            return _Answer(text)
+
+    monkeypatch.setattr(llm, "_get_client", lambda: type("Client", (), {"models": Models()})())
+    return calls
+
+
+def test_cache_write_off_stores_nothing_for_a_new_call(monkeypatch):
+    monkeypatch.setattr(config, "CACHE_WRITE", False)
+    calls = working_gemini(monkeypatch)
+    result = llm.generate("system", "A brand new question about my pregnancy.")
+    assert result.text == '{"label": "routine"}' and result.cached is False and len(calls) == 1
+    assert not config.CACHE_DIR.exists() or list(config.CACHE_DIR.iterdir()) == []
+    llm.generate("system", "A brand new question about my pregnancy.")
+    assert len(calls) == 2  # nothing was stored, so the same call goes to the model again
+
+
+def test_cache_write_on_still_stores_new_calls(monkeypatch):
+    assert config.CACHE_WRITE is True  # default for local runs and tests
+    working_gemini(monkeypatch)
+    llm.generate("system", "Another new question.")
+    assert len(list(config.CACHE_DIR.iterdir())) == 1
+
+
+def _real_cache(monkeypatch):
+    real = config.OUTPUTS_DIR / "cache"
+    monkeypatch.setattr(config, "CACHE_DIR", real)
+    return real, sorted(p.name for p in real.iterdir())
+
+
+def test_cached_example_answers_still_replay_with_cache_write_off(monkeypatch):
+    import ast
+
+    monkeypatch.setattr(config, "CACHE_WRITE", False)
+    real, before = _real_cache(monkeypatch)
+    monkeypatch.setattr(llm, "_get_client", lambda: pytest.fail("cached examples must not call the model"))
+    source = (config.ROOT / "app" / "app.py").read_text(encoding="utf-8")
+    examples = ast.literal_eval(source.split("EXAMPLES = ", 1)[1].split("\n}\n", 1)[0] + "\n}")
+    for mode, items in examples.items():
+        for question, weeks in items:
+            response = engine.answer(question, mode, weeks)
+            assert response.route == "answer" and response.kb_ids, question
+    assert sorted(p.name for p in real.iterdir()) == before
+
+
+def test_offline_demo_still_works_with_cache_write_off(monkeypatch):
+    monkeypatch.setattr(config, "CACHE_WRITE", False)
+    monkeypatch.setattr(config, "OFFLINE", True)
+    monkeypatch.setattr(config, "GEMINI_API_KEY", "")
+    real, before = _real_cache(monkeypatch)
+    monkeypatch.setattr(llm, "_get_client", lambda: pytest.fail("offline mode must not create a client"))
+    demo = [  # the four `make offline-demo` questions
+        ("mother", 22, "When should I go for my next antenatal check-up?", "answer"),
+        ("midwife", 15, "When should a pregnant client in a malaria area start IPTp-SP, and how often is it given?", "answer"),
+        ("mother", 30, "SYNTHETIC demo: I have been bleeding from down there since this morning.", "escalate_now"),
+        ("mother", 20, "Do I have an infection?", "refuse"),
+    ]
+    for mode, weeks, question, route in demo:
+        assert engine.answer(question, mode, weeks).route == route, question
+    assert sorted(p.name for p in real.iterdir()) == before
+
+
+@pytest.mark.parametrize("value,expected", [(None, True), ("1", True), ("0", False)])
+def test_config_reads_cache_write(value, expected, monkeypatch):
+    import dotenv
+
+    monkeypatch.setattr(dotenv, "load_dotenv", lambda *a, **k: None)
+    if value is None:
+        monkeypatch.delenv("CACHE_WRITE", raising=False)
+    else:
+        monkeypatch.setenv("CACHE_WRITE", value)
+    try:
+        assert importlib.reload(config).CACHE_WRITE is expected
+    finally:
+        monkeypatch.undo()
+        importlib.reload(config)

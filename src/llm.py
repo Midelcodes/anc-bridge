@@ -113,14 +113,15 @@ def generate(system, user, json_schema=None) -> LLMResult:
         except errors.APIError as error:
             failures.append(f"{model}: {error}")
             continue
-        request = {
-            "model": model,
-            "system": system,
-            "user": user,
-            "temperature": config.TEMPERATURE,
-            "seed": config.SEED,
-            "json_schema": json_schema,
-        }
-        cache.put(keys[model], request, text, tokens_in, tokens_out, latency_ms)
+        if config.CACHE_WRITE:  # CACHE_WRITE=0 (live deploy): cached calls are still read, new ones never stored
+            request = {
+                "model": model,
+                "system": system,
+                "user": user,
+                "temperature": config.TEMPERATURE,
+                "seed": config.SEED,
+                "json_schema": json_schema,
+            }
+            cache.put(keys[model], request, text, tokens_in, tokens_out, latency_ms)
         return LLMResult(text, model, tokens_in, tokens_out, latency_ms, cached=False)
     raise RuntimeError("Every model failed. " + " | ".join(failures))
