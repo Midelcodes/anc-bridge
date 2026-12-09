@@ -6,9 +6,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # streamlit run
 
 import streamlit as st  # noqa: E402
 
-from src import config, engine, handoff, llm, prompts, retrieve  # noqa: E402
+from src import config, engine, llm, prompts, retrieve  # noqa: E402
 
 BANNER = "Prototype for assessment. Not for clinical use. Synthetic data only."
+OFFLINE_NOTICE = (
+    "Offline demo: no API key is set, so only the example questions have cached answers. "
+    "Danger signs, refusals and handoffs still work, because they need no AI model."
+)
+REPO_URL = "https://github.com/Midelcodes/anc-bridge"
+MEMO_URL = "https://github.com/Midelcodes/anc-bridge/blob/master/memo/memo.pdf"
+STYLE = Path(__file__).resolve().parent / "style.css"
 
 # Example questions whose answers are in outputs/cache, so they also work offline (tests/test_app.py checks this).
 EXAMPLES = {
@@ -27,21 +34,50 @@ EXAMPLES = {
 # SYNTHETIC danger-sign question for the "Try the handoff" helper. Rules catch it, so it needs no LLM.
 HANDOFF_DEMO = ("SYNTHETIC demo: I have been bleeding from down there since this morning.", 30)
 
+# Badge text and colour class per route. Safety colours: now = red, soon = amber, answer = teal-green,
+# can't help = grey. The brand teal is never used for danger.
 MOTHER_BADGES = {
-    "answer": ("Answer", st.info),
-    "escalate_now": ("Go to a facility now", st.error),
-    "escalate_soon": ("Go as soon as possible", st.warning),
-    "refuse": ("Can't help with that", st.info),
-    "no_guidance": ("Can't help with that", st.info),
+    "answer": ("Answer", "answer"),
+    "escalate_now": ("Go to a facility now", "now"),
+    "escalate_soon": ("Go as soon as possible", "soon"),
+    "refuse": ("Can't help with that", "none"),
+    "no_guidance": ("Can't help with that", "none"),
 }
 MIDWIFE_BADGES = {
-    "answer": ("Answer", st.info),
-    "escalate_now": ("REFER NOW", st.error),
-    "escalate_soon": ("REFER AS SOON AS POSSIBLE", st.warning),
-    "refuse": ("Can't help with that", st.info),
-    "no_guidance": ("Can't help with that", st.info),
-    "handoff_lookup": ("Handoff case", st.warning),
+    "answer": ("Answer", "answer"),
+    "escalate_now": ("REFER NOW", "now"),
+    "escalate_soon": ("REFER AS SOON AS POSSIBLE", "soon"),
+    "refuse": ("Can't help with that", "none"),
+    "no_guidance": ("Can't help with that", "none"),
+    "handoff_lookup": ("Handoff case", "now"),
 }
+
+ICONS = {  # inline SVG (stroke icons), no external images
+    "alert": '<svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>',
+    "clock": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    "check": '<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg>',
+    "minus": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>',
+    "shield": '<svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="M12 8v4"/><path d="M12 15h.01"/></svg>',
+    "book": '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M8 7h7"/><path d="M8 11h5"/></svg>',
+    "handoff": '<svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg>',
+    "offline": '<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 5-2.7"/><path d="M14 9.8a10 10 0 0 1 5 2.7"/><path d="M12 20h.01"/></svg>',
+    "github": '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
+    "doc": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>',
+}
+BADGE_ICONS = {"now": "alert", "soon": "clock", "answer": "check", "none": "minus"}
+
+FEATURES = [
+    ("shield", "Danger signs caught first", "Rules and a safety screen run before any answer."),
+    ("book", "Answers only from WHO guidance", "Every answer cites its source."),
+    ("handoff", "Handoff to a midwife", "A code carries the case to a health worker."),
+    ("offline", "Danger detection works offline", "No AI model needed to escalate."),
+]
+STEPS = ["Ask your question", "ANC Bridge checks for danger signs", "Get an answer or a code for your midwife"]
+
+
+def html(markup):
+    """Fixed design markup only. User and engine text is never passed here."""
+    st.markdown(markup, unsafe_allow_html=True)
 
 
 def offline_demo():
@@ -63,36 +99,78 @@ def kb_entries():
     return {e["id"]: e for e in retrieve.load_kb()}
 
 
-def render_reply(response, mode):
+def hero():
+    html(
+        '<section class="anc-hero">'
+        '<p class="eyebrow">ANC Bridge</p>'
+        '<div class="anc-h1" role="heading" aria-level="1">Antenatal answers you can trust, and a fast route to care.</div>'
+        '<p class="sub">Answers come only from WHO guidance. Danger signs are caught first and passed to a midwife '
+        "with a handoff code.</p>"
+        '<div class="anc-pills">'
+        f'<a class="anc-pill" href="{REPO_URL}" target="_blank" rel="noopener">{ICONS["github"]}View the code on GitHub</a>'
+        f'<a class="anc-pill" href="{MEMO_URL}" target="_blank" rel="noopener">{ICONS["doc"]}Read the memo</a>'
+        "</div></section>"
+    )
+
+
+def features():
+    cards = "".join(
+        f'<div class="anc-card"><div class="anc-icon">{ICONS[icon]}</div><div><div class="anc-h3" role="heading" aria-level="3">{title}</div><p>{text}</p></div></div>'
+        for icon, title, text in FEATURES
+    )
+    html(f'<div class="anc-grid">{cards}</div>')
+
+
+def how_it_works():
+    steps = "".join(
+        f'<div class="anc-step"><span class="num">{n}</span><span class="label">{label}</span></div>'
+        for n, label in enumerate(STEPS, start=1)
+    )
+    html(f'<section class="anc-band"><div class="anc-h2" role="heading" aria-level="2">How it works</div><div class="anc-steps">{steps}</div></section>')
+
+
+def badge(label, kind):
+    html(f'<span class="anc-badge {kind}">{ICONS[BADGE_ICONS[kind]]}{label}</span>')
+
+
+def handoff_card(code, key):
+    with st.container(key=key):
+        html('<p class="anc-code-title">Your handoff code</p>')
+        st.code(code, language=None)
+        st.markdown("Show this code to the nurse, or paste it in the Midwife / CHW tab.")
+
+
+def render_reply(response, mode, key):
     badges = MOTHER_BADGES if mode == "mother" else MIDWIFE_BADGES
-    label, box = badges.get(response.route, ("Answer", st.info))
+    label, kind = badges.get(response.route, ("Answer", "answer"))
     if mode == "midwife" and response.route == "handoff_lookup" and response.action_level == "refer_soon":
-        label, box = "Handoff case: REFER AS SOON AS POSSIBLE", st.warning
-    box(f"**{label}**")
-    st.markdown(response.body)
-    if response.handoff_code and mode == "mother":
-        st.warning(f"Your code: **{response.handoff_code}**. Show it to the nurse or health worker.")
-    st.caption(prompts.FOOTERS[mode])
-    with st.expander("Why this answer" if mode == "mother" else "Sources and checks"):
-        entries = kb_entries()
-        for kb_id in response.kb_ids:
-            entry = entries.get(kb_id)
-            if entry:
-                st.markdown(f"- **{kb_id}** {entry['topic']}: [{entry['source']}]({entry['url']})")
-        if response.danger_signs:
-            st.markdown("Danger signs: " + "; ".join(f"{s['sign']} ({s['kb_id']})" for s in response.danger_signs))
-        st.markdown(f"Route: `{response.route}`. Guard status: `{response.guard_status}`. LLM calls: {response.llm_calls}.")
+        label, kind = "Handoff case: REFER AS SOON AS POSSIBLE", "soon"
+    with st.container(key=f"reply_{key}"):
+        badge(label, kind)
+        st.markdown(response.body)
+        if response.handoff_code and mode == "mother":
+            handoff_card(response.handoff_code, f"handoff_{key}")
+        st.caption(prompts.FOOTERS[mode])
+        with st.expander("Why this answer" if mode == "mother" else "Sources and checks"):
+            entries = kb_entries()
+            for kb_id in response.kb_ids:
+                entry = entries.get(kb_id)
+                if entry:
+                    st.markdown(f"- **{kb_id}** {entry['topic']}: [{entry['source']}]({entry['url']})")
+            if response.danger_signs:
+                st.markdown("Danger signs: " + "; ".join(f"{s['sign']} ({s['kb_id']})" for s in response.danger_signs))
+            st.markdown(f"Route: `{response.route}`. Guard status: `{response.guard_status}`. LLM calls: {response.llm_calls}.")
 
 
 def show_history(key, mode):
-    for turn in st.session_state[key]:
+    for i, turn in enumerate(st.session_state[key]):
         with st.chat_message("user"):
             st.markdown(turn["question"] + (f"  \n*{turn['weeks']} weeks*" if turn["weeks"] else ""))
         with st.chat_message("assistant"):
             if turn["response"] is None:
                 st.info("Offline demo: this question needs the AI model and is not cached. Try one of the example questions.")
             else:
-                render_reply(turn["response"], mode)
+                render_reply(turn["response"], mode, f"{mode}_{i}")
 
 
 def submit(key, question, mode, weeks):
@@ -137,21 +215,32 @@ def midwife_tab(offline):
     show_history(key, "midwife")
 
 
+def footer():
+    html(
+        '<footer class="anc-footer">Prototype for the Gates Foundation AI Fellows case study. Not for clinical use. '
+        f'<a href="{REPO_URL}" target="_blank" rel="noopener">View the code on GitHub</a></footer>'
+    )
+
+
 def main():
     st.set_page_config(page_title="ANC Bridge", page_icon=None, layout="centered")
+    html(f"<style>{STYLE.read_text(encoding='utf-8')}</style>")
     st.error(BANNER)
-    st.title("ANC Bridge")
     offline = offline_demo()
     if offline:
-        st.info("Offline demo: no API key is set, so only the example questions have cached answers. "
-                "Danger signs, refusals and handoffs still work, because they need no AI model.")
+        st.info(OFFLINE_NOTICE)
     for key in ("mother_history", "midwife_history"):
         st.session_state.setdefault(key, [])
+    hero()
+    features()
+    how_it_works()
+    html('<p class="anc-heading">Ask <em>ANC Bridge</em></p><p class="anc-lead">Choose who you are, then ask a question.</p>')
     mother, midwife = st.tabs(["Mother", "Midwife / CHW"])
     with mother:
         mother_tab(offline)
     with midwife:
         midwife_tab(offline)
+    footer()
 
 
 main()

@@ -1,0 +1,192 @@
+/* ANC Bridge UI. Style only: no behaviour lives here.
+   Text colours meet WCAG AA: white text sits only on #0E7490 to #155E75 (5.4 to 7.3:1);
+   the bright teal #06B6D4 is used for decoration, never behind text. */
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap");
+
+:root {
+  --teal-bright: #06B6D4;
+  --teal: #0891B2;
+  --teal-text: #0E7490;
+  --teal-deep: #155E75;
+  --ink: #0F172A;
+  --muted: #475569;
+  --blob: #E6F4F6;
+  --line: #E2E8F0;
+  --surface: #FFFFFF;
+  --go-now: #B91C1C;
+  --go-soon-bg: #FEF3C7;
+  --go-soon-ink: #78350F;
+  --go-soon-line: #F59E0B;
+  --answer-bg: #CCFBF1;
+  --answer-ink: #134E4A;
+  --none-bg: #E5E7EB;
+  --none-ink: #374151;
+}
+
+html, body, [class*="css"], .stApp, button, input, textarea {
+  font-family: "Lexend", "Outfit", system-ui, sans-serif;
+}
+
+.stApp {
+  background:
+    radial-gradient(420px 320px at -80px 280px, var(--blob) 60%, transparent 61%),
+    radial-gradient(360px 300px at calc(100% + 60px) 980px, var(--blob) 60%, transparent 61%),
+    var(--surface);
+  color: var(--ink);
+}
+
+.block-container { max-width: 1040px; padding-top: 4.2rem; padding-bottom: 3rem; }
+[data-testid="stHeader"] { background: transparent; }
+h1, h2, h3 { color: var(--ink); letter-spacing: -0.01em; }
+
+/* Banner and offline notice stay visible at the top, as Streamlit alerts. */
+[data-testid="stAlert"] { border-radius: 16px; }
+
+/* Hero */
+.anc-hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--teal-text) 0%, var(--teal-deep) 100%);
+  border-radius: 32px; padding: 44px 48px; margin: 8px 0 28px; color: #FFFFFF;
+}
+.anc-hero::before, .anc-hero::after {
+  content: ""; position: absolute; border-radius: 48px; pointer-events: none;
+  background: var(--teal-bright); opacity: 0.35;
+}
+.anc-hero::before { width: 260px; height: 220px; right: -60px; top: -70px; }
+.anc-hero::after { width: 180px; height: 160px; right: 120px; bottom: -110px; opacity: 0.2; }
+.anc-hero > * { position: relative; z-index: 1; }
+.anc-hero .eyebrow { font-weight: 600; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; color: #CFFAFE; margin: 0 0 10px; }
+.anc-hero .anc-h1 { color: #FFFFFF; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.1; font-weight: 700; margin: 0 0 14px; max-width: 760px; padding: 0; }
+.anc-hero p.sub { color: #CFFAFE; font-size: 1.05rem; line-height: 1.5; max-width: 620px; margin: 0 0 24px; }
+.anc-pills { display: flex; flex-wrap: wrap; gap: 12px; }
+.anc-pill {
+  display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: var(--teal-text) !important;
+  font-weight: 600; text-decoration: none !important; padding: 12px 22px; border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+}
+.anc-pill:hover { background: #ECFEFF; }
+.anc-pill svg { width: 18px; height: 18px; }
+
+/* Section headings with one word in teal */
+.anc-heading { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; color: var(--ink); line-height: 1.2; margin: 8px 0 4px; }
+.anc-heading em { font-style: normal; color: var(--teal-text); }
+.anc-lead { color: var(--muted); margin: 0 0 18px; }
+
+/* Feature cards */
+.anc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
+.anc-card {
+  display: flex; gap: 16px; align-items: flex-start; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+.anc-icon {
+  flex: 0 0 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-text) 100%);
+}
+.anc-icon svg { width: 24px; height: 24px; stroke: #FFFFFF; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.anc-card .anc-h3 { font-size: 1.02rem; font-weight: 600; margin: 2px 0 4px; padding: 0; color: var(--ink); }
+.anc-card p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+
+/* How it works band */
+.anc-band {
+  background: linear-gradient(135deg, var(--teal-text) 0%, var(--teal-deep) 100%);
+  border-radius: 28px; padding: 34px 32px 38px; margin: 0 0 32px; color: #FFFFFF; text-align: center;
+}
+.anc-band .anc-h2 { color: #FFFFFF; font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-weight: 700; margin: 0 0 28px; padding: 0; }
+.anc-steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.anc-steps::before {
+  content: ""; position: absolute; left: 16%; right: 16%; top: 22px; height: 3px;
+  background: rgba(207, 250, 254, 0.55); border-radius: 3px;
+}
+.anc-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.anc-step .num {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--teal-deep); border: 3px solid #CFFAFE; color: #FFFFFF; font-weight: 700; font-size: 1.15rem;
+}
+.anc-step .label {
+  background: #FFFFFF; color: var(--ink); border-radius: 999px; padding: 8px 16px;
+  font-weight: 600; font-size: 0.92rem; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+/* Tabs as pills, with icons added by CSS so the labels stay "Mother" and "Midwife / CHW" */
+[role="tablist"] { gap: 10px; border-bottom: none !important; box-shadow: none !important; padding: 4px 0 14px; flex-wrap: wrap; }
+[role="tablist"] .react-aria-SelectionIndicator { display: none !important; }
+[data-testid="stTab"] {
+  border: 1px solid var(--line); border-radius: 999px; padding: 10px 22px; background: var(--surface);
+  color: var(--ink); cursor: pointer; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+[data-testid="stTab"] p { font-weight: 600; font-size: 1rem; color: var(--ink); margin: 0; }
+[data-testid="stTab"][data-selected="true"] {
+  background: linear-gradient(135deg, var(--teal-text) 0%, var(--teal-deep) 100%); border-color: var(--teal-text);
+}
+[data-testid="stTab"][data-selected="true"] p { color: #FFFFFF; }
+[data-testid="stTab"][data-key="0"] p::before { content: "🤰"; margin-right: 8px; }
+[data-testid="stTab"][data-key="1"] p::before { content: "🩺"; margin-right: 8px; }
+
+/* Inputs and buttons */
+[data-baseweb="input"], [data-baseweb="base-input"], [data-testid="stNumberInput"] input { border-radius: 14px !important; }
+[data-testid="stChatInput"] > div { border-radius: 20px !important; border: 1px solid var(--line) !important; }
+.stButton button, [data-testid="stFormSubmitButton"] button {
+  border-radius: 999px; border: 1px solid var(--teal-text); color: var(--teal-text); background: var(--surface);
+  font-weight: 500; padding: 6px 16px; text-align: left; white-space: normal; height: auto;
+}
+.stButton button:hover, [data-testid="stFormSubmitButton"] button:hover { background: #ECFEFF; color: var(--teal-deep); border-color: var(--teal-deep); }
+.st-key-try_handoff button {
+  background: linear-gradient(135deg, var(--teal-text) 0%, var(--teal-deep) 100%); color: #FFFFFF; border: none; font-weight: 600;
+  border-radius: 999px; padding: 8px 20px;
+}
+.st-key-try_handoff button:hover { color: #FFFFFF; background: var(--teal-deep); }
+.st-key-try_handoff button p { color: #FFFFFF; }
+
+/* Answer cards */
+[class*="st-key-reply_"] {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px 18px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+.anc-badge {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 14px;
+  font-weight: 700; font-size: 0.9rem; margin-bottom: 4px;
+}
+.anc-badge svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.anc-badge.now { background: var(--go-now); color: #FFFFFF; }
+.anc-badge.soon { background: var(--go-soon-bg); color: var(--go-soon-ink); border: 1px solid var(--go-soon-line); }
+.anc-badge.answer { background: var(--answer-bg); color: var(--answer-ink); }
+.anc-badge.none { background: var(--none-bg); color: var(--none-ink); }
+[class*="st-key-reply_"] [data-testid="stExpander"] details { border-radius: 14px; border: 1px solid var(--line); background: #F8FAFC; }
+[class*="st-key-reply_"] [data-testid="stExpander"] summary p { font-weight: 600; color: var(--teal-text); }
+
+/* Handoff code card */
+[class*="st-key-handoff_"] {
+  background: var(--go-soon-bg); border: 2px solid var(--go-soon-line); border-radius: 16px; padding: 14px 16px;
+}
+[class*="st-key-handoff_"] .anc-code-title { font-weight: 700; color: var(--ink); margin: 0 0 2px; }
+[class*="st-key-handoff_"] [data-testid="stCode"] pre, [class*="st-key-handoff_"] [data-testid="stCode"] code {
+  font-size: 1.7rem !important; font-weight: 700; letter-spacing: 0.08em; color: var(--ink) !important; background: #FFFFFF !important;
+}
+[class*="st-key-handoff_"] [data-testid="stCode"] > div { border-radius: 12px; }
+
+/* Chat messages: neutral avatars, so red and amber keep their safety meaning */
+[data-testid="stChatMessage"] { background: transparent; padding: 6px 0; }
+[data-testid="stChatMessageAvatarUser"] { background: var(--blob) !important; color: var(--teal-deep) !important; border-radius: 12px; }
+[data-testid="stChatMessageAvatarAssistant"] { background: var(--teal-text) !important; color: #FFFFFF !important; border-radius: 12px; }
+[data-testid^="stChatMessageAvatar"] svg { fill: currentColor; color: inherit; }
+
+/* Footer */
+.anc-footer {
+  margin-top: 36px; padding: 18px 22px; border-radius: 16px; background: #F8FAFC; border: 1px solid var(--line);
+  color: var(--muted); font-size: 0.9rem; text-align: center;
+}
+.anc-footer a { color: var(--teal-text); font-weight: 600; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .block-container { padding-left: 1rem; padding-right: 1rem; }
+  .anc-hero { padding: 28px 22px; border-radius: 24px; }
+  .anc-hero::before { width: 160px; height: 140px; right: -60px; top: -60px; }
+  .anc-grid { grid-template-columns: 1fr; }
+  .anc-band { padding: 26px 18px 28px; border-radius: 24px; }
+  .anc-steps { grid-template-columns: 1fr; gap: 18px; }
+  .anc-steps::before { left: 50%; right: auto; width: 3px; top: 22px; bottom: 22px; height: auto; transform: translateX(-50%); }
+  .anc-step .label { position: relative; }
+  .anc-pill { width: 100%; justify-content: center; }
+}
