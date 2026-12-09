@@ -495,3 +495,9 @@ Open (not changed, flagged to Joshua): with a live key, `src/llm.py` writes ever
   - config reads the variable.
 - Live URL `https://anc-bridge.up.railway.app` (HTTP 200, health ok) added to the README (top and "Live demo") and to the email draft's "Live app" line. There was no older demo URL in the README or the app to replace.
 - 206 tests pass; test-set and held-out hashes match their records; `kb/`, `eval/`, `outputs/` and the memo are unchanged.
+
+### Memo: scaling plan (2026-12-09)
+
+- Added three bullets to "Infrastructure to scale" (Joshua's text): voice conversation in local languages; offline-first danger detection with queued handoff; emergency alerts with prior consent and human confirmation. The old "Offline-first rules…" bullet was deleted.
+- The memo then ran to 3 pages. As Joshua instructed, three sentences were deleted in order (the "end of the conversation" sentence, "For a safety screen…", and "To move from prototype to pilot, I would add:"). It was still 3 pages, with 2 bullets spilling over. With Joshua's approval, four bullets became two, with no content dropped: NDPA joined the DHIS2 handoff bullet, and cost per conversation joined the monitoring bullet.
+- Result: 2 pages, number check passed, 1138 words including captions; doc tests pass; hashes unchanged.

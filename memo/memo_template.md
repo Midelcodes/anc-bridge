@@ -6,8 +6,7 @@
 
 I built ANC Bridge for one moment: a pregnant woman feels something is wrong and is not sure whether it can wait. I am based in Abuja, so I designed for Nigeria and wrote my test questions the way women here speak, including Nigerian Pidgin.
 
-One engine serves two modes. Mother mode gives short, plain answers from {{kb_entries}} knowledge-base entries taken from WHO guidance. Midwife mode gives the same facts in clinical terms. When a woman describes a danger sign, she is told to go to care and gets a handoff code. A midwife who enters that code sees her words and a structured referral note. I did not want the answer to be the end of the conversation; I wanted the danger sign to reach a health worker.
-
+One engine serves two modes. Mother mode gives short, plain answers from {{kb_entries}} knowledge-base entries taken from WHO guidance. Midwife mode gives the same facts in clinical terms. When a woman describes a danger sign, she is told to go to care and gets a handoff code. A midwife who enters that code sees her words and a structured referral note.
 Is it useful? For routine questions and for getting danger signs to care sooner, yes, as a supplement to health workers, never a replacement. It is not ready to deploy. It needs clinical validation and testing with women and midwives first.
 
 ## Before and after results
@@ -28,8 +27,7 @@ Why these metrics: a missed emergency costs far more than an extra referral, so 
 
 The judge was {{judge_model}}, from a different model family than the system under test. On {{hand_rows}} blind rows, my labels (drafted with AI help, then reviewed and edited by me) agreed with the judge on handling in {{hand_agree}} (kappa {{hand_kappa}}) and on grounding within one point in {{hand_grounded}}. Re-run on the same rows, the judge agreed with itself in {{stability_agree}}. These are small samples: {{danger_per_mode}} danger cases per mode on the test set, so one case moves a rate by ten points.
 
-Latency counts live calls only; cached runs are excluded. On the held-out set in Mother mode, the median was {{lat_v1}} ms for v1 and {{lat_v21}} ms for v2.1 (p90 {{lat_v1_p90}} and {{lat_v21_p90}} ms). v2.1 makes {{calls_v21}} LLM calls per Mother response, because it screens every question the rules do not catch. For a safety screen, I think that cost is worth paying.
-
+Latency counts live calls only; cached runs are excluded. On the held-out set in Mother mode, the median was {{lat_v1}} ms for v1 and {{lat_v21}} ms for v2.1 (p90 {{lat_v1_p90}} and {{lat_v21_p90}} ms). v2.1 makes {{calls_v21}} LLM calls per Mother response, because it screens every question the rules do not catch.
 ## Design choices and trade-offs
 
 - Rules before the LLM for danger signs: recall over flexibility, and no API call when a rule finds a go-now sign. v2 showed that rules alone are not enough.
@@ -52,15 +50,13 @@ Latency counts live calls only; cached runs are excluded. On the held-out set in
 
 ## Infrastructure to scale
 
-To move from prototype to pilot, I would add:
-
 - Channels: WhatsApp, SMS or USSD, not only a web app.
+- Voice conversation in local languages, so women who cannot read or type can speak their questions and hear the answers. Speech recognition must be tested with native speakers, because a misheard symptom could hide a danger sign.
+- Offline-first danger detection: the danger rules run on the phone, so a woman is told to go to care immediately even with no network. The case is queued and sent to her facility as soon as the device reconnects.
+- Emergency alerts: for a go-now danger sign, and only with her consent given in advance, the nearest facility is alerted and a health worker calls her and her chosen emergency contact. A person at the facility confirms each alert before acting, to avoid false alarms.
 - Local languages: Pidgin, Hausa, Yoruba and Igbo, each with native-speaker evaluation of the rules and the screen.
-- Handoff into facility records or DHIS2, with consent.
+- Handoff into facility records or DHIS2, with consent, and data protection under Nigeria's NDPA.
 - Clinical governance: midwife-reviewed danger-sign lists, red-team sets and sign-off before any rule change.
-- Monitoring of escalations, misses and fail-safe triggers.
-- Data protection under Nigeria's NDPA.
-- Cost per conversation tracked with every release.
-- Offline-first rules, so danger detection works without the LLM.
+- Monitoring of escalations, misses, fail-safe triggers and cost per conversation with every release.
 
 {{chart_3}}
