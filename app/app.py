@@ -71,6 +71,11 @@ ACTION_BADGES = {"refer_now": ("REFER NOW", "now"), "refer_soon": ("REFER AS SOO
 WAT = timezone(timedelta(hours=1), "WAT")  # West Africa Time, UTC+1, no daylight saving
 SBAR = ("Situation", "Background", "Assessment", "Recommendation")
 SPINNER_TEXT = "Checking for danger signs..."
+WEEKS_HINT = "Used when you type your own question below."
+EXAMPLES_LABEL = "Example questions (cached, use their own weeks)"
+DEMO_TITLE = "See a danger sign and handoff"
+DEMO_TEXT = ("Runs a sample danger-sign question at 30 weeks and creates a handoff code you can open in the "
+             "Midwife / CHW tab.")
 # Scrolls the page to the newest answer. Runs only in the rerun that added an answer.
 SCROLL_SCRIPT = """<script>/* {nonce} */
 (function () {{
@@ -276,30 +281,39 @@ def examples(slot, key, mode, offline):
         if st.session_state[key]:
             box = st.expander("Example questions")
         else:
-            st.caption("Example questions" + (" (cached, work offline)" if offline else ""))
+            st.caption(EXAMPLES_LABEL)
             box = st.container()
         with box:
             for i, (question, example_weeks) in enumerate(EXAMPLES[mode]):
                 st.button(f"{question} ({example_weeks} weeks)", key=f"{mode}_example_{i}")
 
 
-def mother_tab(offline):
-    key = "mother_history"
-    weeks = st.number_input("Weeks of pregnancy (optional)", min_value=1, max_value=42, value=None, step=1, key="mother_weeks")
-    weeks = int(weeks) if weeks is not None else None
-    cols = st.columns(2)
-    if cols[0].button("Try the handoff", key="try_handoff", help="Sends a SYNTHETIC danger-sign question and makes a code"):
+def demo_card(slot, key):
+    """The handoff demo, kept apart from the question box so it is not mistaken for its submit button."""
+    if st.session_state.get("try_handoff"):  # read before drawing, like the examples
         question, demo_weeks = HANDOFF_DEMO
         submit(key, question, "mother", demo_weeks)
         response = st.session_state[key][-1]["response"]
         st.session_state["demo_code"] = response.handoff_code if response else None
-    if st.session_state.get("demo_code"):
-        cols[1].success(f"Paste **{st.session_state['demo_code']}** into the Midwife / CHW tab.")
-    slot = st.container()
-    question = st.chat_input("Ask a question about your pregnancy", key="mother_chat")
+    with slot, st.container(key="demo_card"):
+        html(f'<p class="anc-demo-tag">Demo</p><p class="anc-demo-title">{DEMO_TITLE}</p><p class="anc-demo-text">{DEMO_TEXT}</p>')
+        st.button("Try the handoff", key="try_handoff")
+        if st.session_state.get("demo_code"):
+            st.success(f"Paste **{st.session_state['demo_code']}** into the Midwife / CHW tab.")
+
+
+def mother_tab(offline):
+    key = "mother_history"
+    examples_slot, demo_slot = st.container(), st.container()
+    with st.container(key="ask_box"):
+        weeks = st.number_input("Weeks of pregnancy (optional)", min_value=1, max_value=42, value=None, step=1, key="mother_weeks")
+        weeks = int(weeks) if weeks is not None else None
+        st.caption(WEEKS_HINT)
+        question = st.chat_input("Ask a question about your pregnancy", key="mother_chat")
     if question:
         submit(key, question, "mother", weeks)
-    examples(slot, key, "mother", offline)
+    demo_card(demo_slot, key)
+    examples(examples_slot, key, "mother", offline)
     show_history(key, "mother")
 
 

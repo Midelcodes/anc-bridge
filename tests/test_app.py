@@ -67,6 +67,28 @@ def test_example_button_answers_offline(offline_app):
     assert "Answer" in _text(at)
 
 
+def test_changing_weeks_creates_no_message_and_no_handoff_code(offline_app):
+    at = offline_app
+    for weeks in (20, 36, 8):
+        at.number_input(key="mother_weeks").set_value(weeks).run()
+        assert not at.exception
+        assert at.session_state["mother_history"] == []
+        assert at.session_state["midwife_history"] == []
+        assert "demo_code" not in at.session_state or not at.session_state["demo_code"]
+        assert handoff._cases == {} and not config.HANDOFFS_PATH.exists()
+        assert "ANC-" not in _text(at)
+    assert "Used when you type your own question below." in _text(at)
+    assert "Example questions (cached, use their own weeks)" in _text(at)
+
+
+def test_demo_card_runs_the_sample_at_30_weeks_whatever_the_weeks_field_says(offline_app):
+    at = offline_app
+    at.number_input(key="mother_weeks").set_value(12).run()
+    at.button(key="try_handoff").click().run()
+    turn = at.session_state["mother_history"][-1]
+    assert turn["weeks"] == 30 and turn["response"].route == "escalate_now" and turn["response"].handoff_code
+
+
 def test_uncached_question_offline_gives_notice_not_error(offline_app):
     at = offline_app
     # No symptom words here. ("paint" would trip the fail-safe's pain\w* pattern offline: a known limitation.)
