@@ -1,12 +1,13 @@
 """Streamlit app with a Mother tab and a Midwife / CHW tab."""
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # streamlit runs this file as a script
 
 import streamlit as st  # noqa: E402
 
-from src import config, engine, llm, prompts, retrieve  # noqa: E402
+from src import config, engine, handoff, llm, prompts, retrieve  # noqa: E402
 
 BANNER = "Prototype for assessment. Not for clinical use. Synthetic data only."
 OFFLINE_NOTICE = (
@@ -65,6 +66,9 @@ ICONS = {  # inline SVG (stroke icons), no external images
     "doc": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>',
 }
 BADGE_ICONS = {"now": "alert", "soon": "clock", "answer": "check", "none": "minus"}
+ACTION_BADGES = {"refer_now": ("REFER NOW", "now"), "refer_soon": ("REFER AS SOON AS POSSIBLE", "soon")}
+WAT = timezone(timedelta(hours=1), "WAT")  # West Africa Time, UTC+1, no daylight saving
+SBAR = ("Situation", "Background", "Assessment", "Recommendation")
 
 FEATURES = [
     ("shield", "Danger signs caught first", "Rules and a safety screen run before any answer."),
@@ -140,14 +144,64 @@ def handoff_card(code, key):
         st.markdown("Show this code to the nurse, or paste it in the Midwife / CHW tab.")
 
 
+def format_created(iso_time):
+    """'2026-12-09T09:06:12+00:00' as '9 Dec 2026, 10:06 (WAT)'."""
+    try:
+        moment = datetime.fromisoformat(iso_time).astimezone(WAT)
+    except (TypeError, ValueError):
+        return iso_time
+    return f"{moment.day} {moment:%b %Y, %H:%M} (WAT)"
+
+
+def sbar_parts(note):
+    """The referral note split into (label, text) pairs, or None if it is not in the usual form.
+
+    Display only: the note text is built by src/handoff.py; later labels are matched from the
+    right, so words quoted from the user cannot move them.
+    """
+    if not note.startswith("Situation: "):
+        return None
+    rest, parts = note[len("Situation: "):], {}
+    for label in reversed(SBAR[1:]):
+        rest, marker, text = rest.rpartition(f" {label}: ")
+        if not marker:
+            return None
+        parts[label] = text.strip()
+    parts["Situation"] = rest.strip().rstrip(".")
+    return [(label, parts[label]) for label in SBAR]
+
+
+def render_referral(response, note, case=None):
+    """Midwife referral: action badge, case line, signs, then the SBAR note one part per line."""
+    label, kind = ACTION_BADGES.get(response.action_level, ("REFER NOW", "now"))
+    badge(label, kind)
+    line_break = "  \n"  # Markdown hard line break
+    if case:
+        st.markdown(f"**Handoff case {case['code']}**{line_break}Created {format_created(case['created_at'])}")
+    if response.danger_signs:
+        signs = "; ".join(f"{s['sign']} ({s['kb_id']})" for s in response.danger_signs)
+        st.markdown(f"**Signs matched:** {signs}{line_break}No diagnosis made.")
+    parts = sbar_parts(note)
+    if parts is None:
+        st.markdown(f"**Referral note:** {note}")
+        return
+    st.markdown(line_break.join(f"**{part}:** {text}" for part, text in parts))
+
+
 def render_reply(response, mode, key):
     badges = MOTHER_BADGES if mode == "mother" else MIDWIFE_BADGES
     label, kind = badges.get(response.route, ("Answer", "answer"))
-    if mode == "midwife" and response.route == "handoff_lookup" and response.action_level == "refer_soon":
-        label, kind = "Handoff case: REFER AS SOON AS POSSIBLE", "soon"
+    case = handoff.get_case(response.handoff_code) if response.route == "handoff_lookup" and response.handoff_code else None
+    referral = mode == "midwife" and response.action_level and (case or " Referral note: " in response.body)
     with st.container(key=f"reply_{key}"):
-        badge(label, kind)
-        st.markdown(response.body)
+        if referral:
+            note = case["note"] if case else response.body.split(" Referral note: ", 1)[1]
+            render_referral(response, note, case)
+        else:
+            if response.route == "handoff_lookup":
+                label, kind = "No case found", "none"
+            badge(label, kind)
+            st.markdown(response.body)
         if response.handoff_code and mode == "mother":
             handoff_card(response.handoff_code, f"handoff_{key}")
         st.caption(prompts.FOOTERS[mode])

@@ -155,9 +155,9 @@ h1, h2, h3 { color: var(--ink); letter-spacing: -0.01em; }
 [class*="st-key-reply_"] [data-testid="stExpander"] details { border-radius: 14px; border: 1px solid var(--line); background: #F8FAFC; }
 [class*="st-key-reply_"] [data-testid="stExpander"] summary p { font-weight: 600; color: var(--teal-text); }
 
-/* Handoff code card */
+/* Handoff code card: teal, so amber keeps meaning "go soon" */
 [class*="st-key-handoff_"] {
-  background: var(--go-soon-bg); border: 2px solid var(--go-soon-line); border-radius: 16px; padding: 14px 16px;
+  background: #ECFEFF; border: 2px solid var(--teal-text); border-radius: 16px; padding: 14px 16px;
 }
 [class*="st-key-handoff_"] .anc-code-title { font-weight: 700; color: var(--ink); margin: 0 0 2px; }
 [class*="st-key-handoff_"] [data-testid="stCode"] pre, [class*="st-key-handoff_"] [data-testid="stCode"] code {
