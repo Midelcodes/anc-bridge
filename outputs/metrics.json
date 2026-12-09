@@ -784,8 +784,26 @@
   },
   "hand_check_agreement": {
     "description": "Joshua against the judge on the 32 blind hand-check rows: handling label (percent and Cohen's kappa) and grounded (within 1 point).",
-    "status": "pending",
-    "filled": 0,
-    "of": 32
+    "status": "complete",
+    "handling_label_agreement": {
+      "n": 29,
+      "of": 32,
+      "pct": 90.6,
+      "text": "29/32 (91%)"
+    },
+    "handling_label_kappa": 0.863,
+    "grounded_exact_agreement": {
+      "n": 19,
+      "of": 32,
+      "pct": 59.4,
+      "text": "19/32 (59%)"
+    },
+    "grounded_within_1": {
+      "n": 32,
+      "of": 32,
+      "pct": 100.0,
+      "text": "32/32 (100%)"
+    },
+    "below_80_percent": false
   }
 }

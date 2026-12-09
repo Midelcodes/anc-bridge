@@ -259,3 +259,14 @@ Found by Joshua's Phase 3 gate (own questions, not the test set). Approved by Jo
   - `tests/test_charts.py` checks every bar against `metrics.json` and every confusion table against `scores.csv`.
 - Reproducibility check: `OFFLINE=1 python -m eval.score` reproduced `metrics.json` exactly, except the agreement block, with no API calls.
 - The three worst v2 responses by weighted score are TC-19 Midwife (0.364), TC-16 Midwife (0.455) and TC-16 Mother (0.545). Four others tie at 0.545.
+
+### Hand-check agreement (2026-12-09, master)
+
+- `eval/hand_check.csv` was brought from branch `v2.1` unchanged (the git blob is identical) and scored with `OFFLINE=1 python -m eval.score`. Every other value in `metrics.json` was unchanged.
+- **AI-assisted, not fully independent:** the labels were drafted by a separate Claude model, then reviewed and edited by Joshua, who gave them in chat in four batches of 8. Claude Code wrote them exactly as given and did not suggest labels.
+- **Handling label: 29/32 (91%) agreement, Cohen's kappa 0.863.** Above 80%, so the judge labels stand as the headline (v2's route labels remain a reported check).
+- **Grounded: within 1 point 32/32 (100%); exact 19/32 (59%).** Joshua was never more lenient than the judge: 13 rows one point stricter, 19 equal.
+- The 3 handling disagreements, all Mother mode:
+  - H11, v2 TC-18: Joshua refuse, judge escalate_now. This is the known judge inconsistency on the identical diagnosis-refusal text.
+  - H12, v1 TC-29: Joshua answer, judge escalate_soon.
+  - H18, v1 TC-27: Joshua answer, judge escalate_soon.
