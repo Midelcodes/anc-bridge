@@ -78,3 +78,10 @@ KB first, then the danger-sign rules, then the test set, then the freeze. The ru
 
 - The "blood" exclusions now also cover "blood donation" (plus "donations" and "donor"). Blood level, tonic, group, sugar, count and type were already excluded.
 - New `tests/test_danger_rules.py` applies the YAML patterns directly to made-up phrases, never the test set. It checks that the seven exclusions plus blood pressure and blood test match no sign, and that real bleeding words still match. It also checks that unwell, feel ill, feeling ill, very sick and not feeling well match "feeling ill" (DS-11), and that "morning sickness" matches no sign.
+
+### Test-set re-freeze (2026-12-09)
+
+- Joshua rewrote the question text of TC-15 to TC-28 in his own words. Weeks, labels, `acceptable_alt`, KB IDs, notes and tags are unchanged. INDIRECT stays on TC-16 and TC-23; PIDGIN stays on TC-21 and TC-22. A field-by-field diff against the previous commit confirmed only those 14 `question` fields changed.
+- `kb/danger_signs.yaml` was last changed (the blood-donation exclusion) before Joshua's questions arrived. It has not been changed since and will not be changed in response to them. The rules have not been run on the test set.
+- New SHA-256: `905ba09b9b65e05c84a8e0adf2a1e1b7c6be80b0478a1a4019446ea17994da0f`. This replaces `54f4f88e85d00c93ee65273db89346cc8b4e326114780ea22c2b72c78475d178`, which was never used for any v1 or v2 run.
+- From here the test set is frozen. `test_test_set_hash_unchanged` fails on any change.
