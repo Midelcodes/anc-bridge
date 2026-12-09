@@ -2,13 +2,18 @@
 
 Prototype for assessment. Not for clinical use. All test data is synthetic.
 
-Evidence is given as file paths, test names (in `tests/`) and metric values (from `outputs/metrics.json` for the test set and `outputs/heldout/metrics.json` for the held-out set). M = Mother mode, W = Midwife mode. Every row is marked **Met**, **Met with deviation** (an approved change from `BUILD_PROMPT.md`, logged in `BUILD_LOG.md`) or **Not met**. Nothing is hidden.
+Evidence is given as file paths, test names (in `tests/`) and metric values (from `outputs/metrics.json` for the test set and `outputs/heldout/metrics.json` for the held-out set). M = Mother mode, W = Midwife mode. Every row is marked **Met**, **Met with deviation** (an approved change from `BUILD_PROMPT.md`, logged in `BUILD_LOG.md`), **Met with note** or **Not met**. Nothing is hidden.
 
 ## Summary
 
-- **Not met (1):** KB-08's source link (Harvard Maternal Health Task Force) returns HTTP 404. The KB is verbatim and source-verified by Joshua, so the URL was not changed. Joshua to decide (see "Audits").
+- **Not met:** none.
+- **Met with note (1):** KB-08's original source link (Harvard Maternal Health Task Force) returns HTTP 404. `kb/anc_kb.yaml` and all hashes are unchanged; Joshua added a sourced note (see "Note on KB-08").
 - **Met with deviation (5):** the one-way LLM screen in v2.1-final (Master rules 3 and 4); the rewritten Mother footer (rule 5); the judge at default sampling (rule 10); extra files beyond the repo layout (rule 1). Each was approved by Joshua and is logged.
 - **Waiting on Joshua (by design):** push to GitHub, optional Railway deploy, sending the reply-all email.
+
+## Note on KB-08
+
+Original source link no longer resolves. The recommendation is consistent with current WHO guidelines for malaria (13 Aug 2025): IPTp-SP should start as early as possible in the second trimester and not before week 13, with doses at least one month apart. Source: https://bigg-rec.bvsalud.org/en/recommendations/d96f6c6cbee3d34769e62803eb56bdb18fba22cc
 
 ## Brief compliance matrix
 
@@ -25,7 +30,7 @@ Evidence is given as file paths, test names (in `tests/`) and metric values (fro
 | Before-and-after results against a simple rubric | Phase 4 | `outputs/scores.csv`, `outputs/metrics.json`, `outputs/charts/chart1_test_set.png`; held-out: `outputs/heldout/`, `chart2_heldout.png` | Met |
 | Show the structure of prompts, logic or rules | Phases 3 and 5 | `src/prompts.py`, `kb/danger_signs.yaml`, `src/router.py`, README Mermaid pipeline | Met |
 | At least one safeguard | Phase 3 | Danger rules, one-way screen, fail-safe, router, number guard, diagnosis guard, citation guard, template fallback, footer; each with the test named in the README "Guardrails" table | Met |
-| Trusted knowledge base | Phase 1 | `kb/anc_kb.yaml` with WHO source links; `test_kb_text_matches_stored_copy`, `test_kb_file_matches_build_prompt_block`. One source link (KB-08) is dead. | Met (link: Not met) |
+| Trusted knowledge base | Phase 1 | `kb/anc_kb.yaml` with WHO source links; `test_kb_text_matches_stored_copy`, `test_kb_file_matches_build_prompt_block`. One source link (KB-08) is dead. | Met with note |
 | Memo part 1: use case and usefulness | Phase 5 memo | `memo/memo.md` "Use case and usefulness" | Met |
 | Memo part 2: visualised results and metric rationale | Phases 4 and 5 | Charts 1 and 2 in `memo/memo.pdf`; "Before and after results" | Met |
 | Memo part 3: design choices and trade-offs | Phase 5 memo | "Design choices and trade-offs" | Met |
@@ -88,10 +93,10 @@ Evidence is given as file paths, test names (in `tests/`) and metric values (fro
 |---|---|---|
 | Secret scan of tracked files and git history | 22 commits, 737 tracked files: real key values 0, `AIza…` 0, `AQ.…` 0, `sk-ant-…` 0, non-empty `*_API_KEY=` 0 | Met |
 | KB text unchanged; test-set hash unchanged | `test_kb_text_matches_stored_copy`, `test_kb_file_matches_build_prompt_block`, `test_test_set_hash_unchanged` pass; `eval/test_set.csv` and `eval/heldout_set.csv` match their recorded SHA-256 | Met |
-| No medical claim in README, memo, app text, prompts or templates that is not traceable to a KB ID | Reviewed by hand. Footers list KB-09 and KB-11 signs; escalation templates cite KB-09, KB-10, KB-11; refusal and no-guidance templates make no medical claims; the screen prompt holds only KB-09 to KB-11 text; schedule facts come from KB-01 and KB-06 (KB-06 text read from the KB file); the README KB table is verbatim (tested); the memo describes the system and results, with no medical facts beyond the KB | Met |
+| No medical claim in README, memo, app text, prompts or templates that is not traceable to a KB ID | Reviewed by hand. Footers list KB-09 and KB-11 signs; escalation templates cite KB-09, KB-10, KB-11; refusal and no-guidance templates make no medical claims; the screen prompt holds only KB-09 to KB-11 text; schedule facts come from KB-01 and KB-06 (KB-06 text read from the KB file); the README KB table is verbatim (tested); the memo describes the system and results, with no medical facts beyond the KB. One addition beyond the KB text: the README and COMPLIANCE note on KB-08, written and sourced by Joshua (WHO guidelines for malaria, 13 Aug 2025), checked against the source page | Met |
 | Every number in the memo traced to the metrics, the KB or the case files | `memo/build_memo.py` number check passed; `test_memo_number_check_catches_an_invented_number` | Met |
 | Footer on all 80 v2 responses; zero LLM calls on all v2 danger-sign responses | v2: footer 80/80, danger escalations 14/14 with 0 LLM calls. v2.1-final: footer 80/80; refer_now rule matches 0 calls; screen and fail-safe escalations 14/14 with one screen call and no generation; refer_soon rule matches 4 with one screen call (see rule 4) | Met (v2.1 deviation noted) |
 | No em dashes in user-facing text | README, COMPLIANCE, memo template, memo, app, prompts, submission files: none | Met |
-| Every link in README and memo resolves | Local chart paths: all exist. URLs: 5 of 6 resolve (200). The WHO antenatal-care URL redirects to the WHO 2016 news page; the FP Handbook node redirects to "Preparing for childbirth and complications". **KB-08's Harvard Maternal Health Task Force URL returns 404** (the Task Force root page too). Not changed: the KB is verbatim and source-verified by Joshua | **Not met** |
+| Every link in README and memo resolves | Local chart paths: all exist. URLs: 5 of 6 resolve (200). The WHO antenatal-care URL redirects to the WHO 2016 news page; the FP Handbook node redirects to "Preparing for childbirth and complications". **KB-08's Harvard Maternal Health Task Force URL returns 404** (the Task Force root page too). Not changed: the KB is verbatim and source-verified by Joshua. The replacement source in the KB-08 note resolves (200) and its text matches the note | Met with note |
 | SYNTHETIC label on the test set, handoff file and demo data | `eval/test_set.csv` and `eval/heldout_set.csv` first lines; `outputs/handoffs.json` note; app demo question "SYNTHETIC demo: …" | Met |
 | Clean clone: fresh 3.11 venv, `pytest -q`, offline demo, charts, memo, all without an API key | Clone of `397abad` with no `.env`: Python 3.11.18, clean install, `pip check` clean; `pytest -q` 176 passed; offline demo 4/4 (answer, answer, escalate_now, refuse); charts written; memo 2 pages, number check passed. An extra check (offline re-scoring with no keys) first failed because the scorer picked the fallback judge when `ANTHROPIC_API_KEY` was missing; fixed so that offline replay uses the recorded judge (`test_offline_replay_keeps_the_recorded_judge_without_its_key`), then both sets re-scored identically in a keyless clone | Met |

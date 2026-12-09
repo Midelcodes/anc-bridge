@@ -88,6 +88,8 @@ The only medical content in the system. Copied verbatim and checked by a test.
 | KB-10 | Danger signs, go as soon as possible | mother, midwife | Go to the health centre as soon as possible for any of these: fever; abdominal pain; feeling ill; swelling of fingers, face and legs. | [WHO counselling guidance for maternal and newborn health care (NCBI Bookshelf NBK304178)](https://www.ncbi.nlm.nih.gov/books/NBK304178/) |
 | KB-11 | Danger signs, baby and waters | mother, midwife | Get emergency care immediately for decreased or no fetal movements, or green or brown fluid leaking from the vagina. | [WHO Family Planning Handbook](https://fphandbook.org/node/2592) |
 
+**Note on KB-08:** Original source link no longer resolves. The recommendation is consistent with current WHO guidelines for malaria (13 Aug 2025): IPTp-SP should start as early as possible in the second trimester and not before week 13, with doses at least one month apart. Source: https://bigg-rec.bvsalud.org/en/recommendations/d96f6c6cbee3d34769e62803eb56bdb18fba22cc
+
 ## Evaluation
 
 - **Versions.** v1 is one generic prompt with no rules (`src/v1_naive.py`). v2 is the rules-first engine (tag `v2-frozen`). v2.1-final adds the one-way screen, the fail-safe and a readable footer (tag `v2.1-final`, shipped). All use `gemini-3.5-flash-lite` at temperature 0 and seed 42, through the same cache.

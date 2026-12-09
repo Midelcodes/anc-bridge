@@ -32,7 +32,7 @@ Latency counts live calls only; cached runs are excluded. On the held-out set in
 
 ## Design choices and trade-offs
 
-- Rules before the LLM for danger signs: recall over flexibility, and no API call on the danger path. v2 showed that rules alone are not enough.
+- Rules before the LLM for danger signs: recall over flexibility, and no API call when a rule finds a go-now sign. v2 showed that rules alone are not enough.
 - A one-way LLM screen: it must quote the woman's own words, it can only raise the level, and escalations still use fixed templates. Recall over cost.
 - A small curated knowledge base with citations: coverage over breadth. Every number must come from the knowledge base, the question or code.
 - Safety text added by code: consistency over fluency.
